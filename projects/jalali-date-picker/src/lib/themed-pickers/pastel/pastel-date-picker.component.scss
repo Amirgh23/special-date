@@ -1,0 +1,15 @@
+/**
+ * Pastel Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/pastel-theme';
+
+/* Additional Pastel Specific Styles */
+.jalali-date-picker.pastel-theme {
+  /* Custom overrides here */
+}

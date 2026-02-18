@@ -1,0 +1,15 @@
+/**
+ * Luxury Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/luxury-theme';
+
+/* Additional Luxury Specific Styles */
+.jalali-date-picker.luxury-theme {
+  /* Custom overrides here */
+}

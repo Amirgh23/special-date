@@ -1,0 +1,187 @@
+/**
+ * ORGANIC Theme
+ * Features: Irregular shapes, Ink blots, Fluid forms, Nature-inspired
+ */
+
+.organic-theme {
+  /* Color Variables */
+  --primary-color: #06d6a0;
+  --secondary-color: #118ab2;
+  --accent-color: #ef476f;
+  --background-color: #ffd166;
+  --text-color: #073b4c;
+  --text-muted: #073b4c99;
+  --border-color: #06d6a04d;
+  
+  font-family: 'Quicksand', sans-serif;
+  background: var(--background-color);
+  color: var(--text-color);
+}
+
+/* Input Field */
+.organic-theme .date-input {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 2px solid var(--border-color) !important;
+  border-radius: 24px !important;
+  padding: 12px 16px !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: var(--text-color) !important;
+  
+  transition: all 0.3s ease !important;
+  
+  &:hover {
+    border-color: var(--primary-color) !important;
+    
+  }
+  
+  &:focus {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 3px #06d6a033 !important;
+    outline: none !important;
+  }
+}
+
+/* Buttons */
+.organic-theme .date-input-btn,
+.organic-theme .theme-btn,
+.organic-theme .nav-btn {
+  background: var(--primary-color) !important;
+  border: none !important;
+  border-radius: 24px !important;
+  padding: 10px 18px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #ffffff !important;
+  
+  transition: all 0.2s ease !important;
+  cursor: pointer;
+  
+  &:hover {
+    background: var(--secondary-color) !important;
+    
+    transform: translateY(-2px);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* Today Button */
+.organic-theme .today-btn {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+  border: none !important;
+  border-radius: 24px !important;
+  padding: 12px 24px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  
+  transition: all 0.3s ease !important;
+  
+  &:hover {
+    transform: translateY(-3px) scale(1.05);
+    
+  }
+}
+
+/* Calendar Container */
+.organic-theme .calendar-container {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 32px !important;
+  
+  padding: 20px !important;
+}
+
+/* Calendar Days */
+.organic-theme .calendar-day {
+  background: rgba(0, 0, 0, 0.03) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 50% !important;
+  padding: 10px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--text-color) !important;
+  
+  transition: all 0.2s ease !important;
+  cursor: pointer;
+  
+  &:hover {
+    background: var(--primary-color) !important;
+    color: #ffffff !important;
+    
+    transform: scale(1.1);
+  }
+  
+  &.selected {
+    background: var(--accent-color) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    
+  }
+  
+  &.today {
+    border: 2px solid var(--primary-color) !important;
+    font-weight: 700 !important;
+  }
+  
+  &.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    
+    &:hover {
+      transform: none;
+      background: rgba(0, 0, 0, 0.03) !important;
+    }
+  }
+}
+
+/* Weekday Headers */
+.organic-theme .calendar-weekday {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: var(--text-muted) !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 8px !important;
+}
+
+/* Month/Year Selector */
+.organic-theme .month-year-selector {
+  background: var(--primary-color) !important;
+  border: none !important;
+  border-radius: 24px !important;
+  padding: 10px 16px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  transition: all 0.2s ease !important;
+  
+  &:hover {
+    background: var(--secondary-color) !important;
+  }
+}
+
+/* Popup Animation */
+.organic-theme .calendar-popup {
+  animation: organic-appear 0.3s ease;
+}
+
+@keyframes organic-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.9) rotate(5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Accessibility */
+.organic-theme *:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}

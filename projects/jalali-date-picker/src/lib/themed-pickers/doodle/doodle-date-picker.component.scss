@@ -1,0 +1,15 @@
+/**
+ * Doodle Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/doodle-theme';
+
+/* Additional Doodle Specific Styles */
+.jalali-date-picker.doodle-theme {
+  /* Custom overrides here */
+}

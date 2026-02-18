@@ -1,0 +1,361 @@
+/**
+ * Material Design Theme (Google Style)
+ * استایل رسمی گوگل با رنگ‌های پر انرژی و کارت‌های بزرگ
+ */
+
+.material-theme {
+  /* Color Variables */
+  --primary-color: #1976d2;
+  --secondary-color: #dc004e;
+  --accent-color: #9c27b0;
+  --background-color: #fafafa;
+  --background-light: #ffffff;
+  --text-color: rgba(0, 0, 0, 0.87);
+  --text-muted: rgba(0, 0, 0, 0.6);
+  --border-color: rgba(0, 0, 0, 0.12);
+  --shadow-color: rgba(0, 0, 0, 0.2);
+  --hover-color: rgba(25, 118, 210, 0.04);
+  --selected-color: #1976d2;
+  --selected-text: #ffffff;
+  
+  /* Elevation Shadows */
+  --elevation-1: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --elevation-2: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+  --elevation-3: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+  --elevation-4: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+  --elevation-5: 0 19px 38px rgba(0, 0, 0, 0.30), 0 15px 12px rgba(0, 0, 0, 0.22);
+  
+  /* Border Radius */
+  --border-radius-sm: 4px;
+  --border-radius-md: 4px;
+  --border-radius-lg: 4px;
+  
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  background: var(--background-color);
+  color: var(--text-color);
+}
+
+/* Input Field - Material Style */
+.material-theme .date-input {
+  background: var(--background-light) !important;
+  border: none !important;
+  border-bottom: 2px solid var(--border-color) !important;
+  border-radius: var(--border-radius-sm) var(--border-radius-sm) 0 0 !important;
+  padding: 16px 12px 8px !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  color: var(--text-color) !important;
+  box-shadow: none !important;
+  transition: all var(--transition-fast) !important;
+  position: relative;
+  
+  &:hover {
+    background: rgba(0, 0, 0, 0.02) !important;
+    border-bottom-color: rgba(0, 0, 0, 0.42) !important;
+  }
+  
+  &:focus {
+    background: var(--background-light) !important;
+    border-bottom-color: var(--primary-color) !important;
+    outline: none !important;
+    
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+  
+  /* Animated underline */
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--primary-color);
+    transform: scaleX(0);
+    transition: transform var(--transition-fast);
+  }
+  
+  &::placeholder {
+    color: var(--text-muted);
+  }
+}
+
+/* Label - Floating Style */
+.material-theme .input-label {
+  position: absolute;
+  top: 16px;
+  left: 12px;
+  font-size: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: all var(--transition-fast);
+  
+  &.active {
+    top: 4px;
+    font-size: 12px;
+    color: var(--primary-color);
+  }
+}
+
+/* Buttons - Material Style */
+.material-theme .date-input-btn,
+.material-theme .theme-btn,
+.material-theme .nav-btn {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 50% !important;
+  padding: 12px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--text-color) !important;
+  box-shadow: none !important;
+  transition: all var(--transition-fast) !important;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  
+  &:hover {
+    background: var(--hover-color) !important;
+  }
+  
+  &:active {
+    background: rgba(25, 118, 210, 0.12) !important;
+  }
+  
+  /* Ripple effect */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(25, 118, 210, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+  
+  &:active::before {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+/* Raised Button - Today Button */
+.material-theme .today-btn {
+  background: var(--primary-color) !important;
+  border: none !important;
+  border-radius: var(--border-radius-sm) !important;
+  padding: 10px 24px !important;
+  min-height: 36px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--selected-text) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: var(--elevation-2) !important;
+  transition: all var(--transition-fast) !important;
+  
+  &:hover {
+    background: #1565c0 !important;
+    box-shadow: var(--elevation-3) !important;
+  }
+  
+  &:active {
+    box-shadow: var(--elevation-4) !important;
+  }
+}
+
+/* Calendar Container - Card Style */
+.material-theme .calendar-container {
+  background: var(--background-light) !important;
+  border: none !important;
+  border-radius: var(--border-radius-sm) !important;
+  box-shadow: var(--elevation-5) !important;
+  padding: 16px !important;
+  overflow: hidden;
+}
+
+/* Calendar Header */
+.material-theme .calendar-header {
+  padding: 16px 8px;
+  margin-bottom: 16px;
+  background: var(--primary-color);
+  color: var(--selected-text);
+  border-radius: var(--border-radius-sm);
+  box-shadow: var(--elevation-1);
+}
+
+/* Calendar Days */
+.material-theme .calendar-day {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  width: 40px !important;
+  height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--text-color) !important;
+  transition: all var(--transition-fast) !important;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  
+  &:hover {
+    background: var(--hover-color) !important;
+  }
+  
+  &.selected {
+    background: var(--selected-color) !important;
+    color: var(--selected-text) !important;
+    font-weight: 500 !important;
+    box-shadow: var(--elevation-2) !important;
+  }
+  
+  &.today {
+    border: 2px solid var(--primary-color) !important;
+    font-weight: 500 !important;
+  }
+  
+  &.disabled {
+    color: var(--text-muted) !important;
+    opacity: 0.38;
+    cursor: not-allowed;
+    
+    &:hover {
+      background: transparent !important;
+    }
+  }
+  
+  /* Ripple effect */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(25, 118, 210, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+  
+  &:active::before {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+/* Weekday Headers */
+.material-theme .calendar-weekday {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--text-muted) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 12px 8px !important;
+}
+
+/* Month/Year Selector */
+.material-theme .month-year-selector {
+  background: transparent !important;
+  border: none !important;
+  border-radius: var(--border-radius-sm) !important;
+  padding: 8px 16px !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  color: var(--text-color) !important;
+  transition: all var(--transition-fast) !important;
+  
+  &:hover {
+    background: var(--hover-color) !important;
+  }
+}
+
+/* Popup Animation */
+.material-theme .calendar-popup {
+  animation: material-scale-in 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: top left;
+}
+
+@keyframes material-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Fab Button Style */
+.material-theme .fab-btn {
+  background: var(--secondary-color) !important;
+  border: none !important;
+  border-radius: 50% !important;
+  width: 56px !important;
+  height: 56px !important;
+  box-shadow: var(--elevation-3) !important;
+  transition: all var(--transition-fast) !important;
+  
+  &:hover {
+    box-shadow: var(--elevation-4) !important;
+    transform: scale(1.05);
+  }
+  
+  &:active {
+    box-shadow: var(--elevation-5) !important;
+  }
+}
+
+/* Dark Mode Support */
+.material-theme.dark-mode {
+  --primary-color: #90caf9;
+  --secondary-color: #f48fb1;
+  --accent-color: #ce93d8;
+  --background-color: #121212;
+  --background-light: #1e1e1e;
+  --text-color: rgba(255, 255, 255, 0.87);
+  --text-muted: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(255, 255, 255, 0.12);
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  --hover-color: rgba(144, 202, 249, 0.08);
+}
+
+/* Accessibility */
+.material-theme *:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Typography Scale */
+.material-theme {
+  .headline-1 { font-size: 96px; font-weight: 300; }
+  .headline-2 { font-size: 60px; font-weight: 300; }
+  .headline-3 { font-size: 48px; font-weight: 400; }
+  .headline-4 { font-size: 34px; font-weight: 400; }
+  .headline-5 { font-size: 24px; font-weight: 400; }
+  .headline-6 { font-size: 20px; font-weight: 500; }
+  .subtitle-1 { font-size: 16px; font-weight: 400; }
+  .subtitle-2 { font-size: 14px; font-weight: 500; }
+  .body-1 { font-size: 16px; font-weight: 400; }
+  .body-2 { font-size: 14px; font-weight: 400; }
+  .button-text { font-size: 14px; font-weight: 500; text-transform: uppercase; }
+  .caption { font-size: 12px; font-weight: 400; }
+  .overline { font-size: 10px; font-weight: 400; text-transform: uppercase; }
+}

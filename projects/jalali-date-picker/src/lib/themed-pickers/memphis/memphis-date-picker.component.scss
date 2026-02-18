@@ -1,0 +1,15 @@
+/**
+ * Memphis Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/memphis-theme';
+
+/* Additional Memphis Specific Styles */
+.jalali-date-picker.memphis-theme {
+  /* Custom overrides here */
+}

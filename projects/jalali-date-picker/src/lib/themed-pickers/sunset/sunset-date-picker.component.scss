@@ -1,0 +1,15 @@
+/**
+ * Sunset Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/sunset-theme';
+
+/* Additional Sunset Specific Styles */
+.jalali-date-picker.sunset-theme {
+  /* Custom overrides here */
+}

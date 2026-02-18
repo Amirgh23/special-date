@@ -1,0 +1,15 @@
+/**
+ * Forest Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/forest-theme';
+
+/* Additional Forest Specific Styles */
+.jalali-date-picker.forest-theme {
+  /* Custom overrides here */
+}

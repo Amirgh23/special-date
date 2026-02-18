@@ -1,0 +1,1655 @@
+/* Theme-Specific Component Styles
+ * این فایل استایل‌های خاص هر تم را برای کامپوننت‌ها تعریف می‌کند
+ * با تغییر تم، شکل، border-radius، سایه‌ها و انیمیشن‌ها تغییر می‌کنند
+ */
+
+/* ============================================
+   WIN95 THEME - Windows 95 Style Components
+   ============================================ */
+
+/* Win95 Input */
+.date-input-win95 {
+  border-top: 2px solid #808080 !important;
+  border-left: 2px solid #808080 !important;
+  border-right: 2px solid #ffffff !important;
+  border-bottom: 2px solid #ffffff !important;
+  border-radius: 0 !important;
+  font-family: 'MS Sans Serif', Arial, sans-serif !important;
+  font-size: 11px !important;
+  padding: 3px 6px !important;
+  
+  &:focus {
+    outline: 1px dotted #000000 !important;
+    outline-offset: -3px !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Win95 Buttons */
+.date-input-btn-win95,
+.theme-btn-win95,
+.nav-btn-win95,
+.today-btn-win95 {
+  border-top: 2px solid #ffffff !important;
+  border-left: 2px solid #ffffff !important;
+  border-right: 2px solid #000000 !important;
+  border-bottom: 2px solid #000000 !important;
+  border-radius: 0 !important;
+  font-family: 'MS Sans Serif', Arial, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  min-width: 75px;
+  padding: 4px 12px !important;
+  box-shadow: none !important;
+  
+  &:hover {
+    background: #d0d0d0 !important;
+  }
+  
+  &:active {
+    border-top: 2px solid #000000 !important;
+    border-left: 2px solid #000000 !important;
+    border-right: 2px solid #ffffff !important;
+    border-bottom: 2px solid #ffffff !important;
+    padding-top: 6px !important;
+    padding-left: 14px !important;
+  }
+}
+
+/* Win95 Calendar Container */
+.calendar-container-win95 {
+  border-top: 2px solid #ffffff !important;
+  border-left: 2px solid #ffffff !important;
+  border-right: 2px solid #000000 !important;
+  border-bottom: 2px solid #000000 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 8px !important;
+}
+
+/* Win95 Calendar Days */
+.calendar-day-win95 {
+  border-top: 2px solid #ffffff !important;
+  border-left: 2px solid #ffffff !important;
+  border-right: 2px solid #808080 !important;
+  border-bottom: 2px solid #808080 !important;
+  border-radius: 0 !important;
+  font-family: 'MS Sans Serif', Arial, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  min-height: 32px !important;
+  
+  &:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  
+  &:active {
+    border-top: 2px solid #808080 !important;
+    border-left: 2px solid #808080 !important;
+    border-right: 2px solid #ffffff !important;
+    border-bottom: 2px solid #ffffff !important;
+  }
+  
+  &.selected {
+    border-top: 2px solid #ffffff !important;
+    border-left: 2px solid #ffffff !important;
+    border-right: 2px solid #000000 !important;
+    border-bottom: 2px solid #000000 !important;
+  }
+}
+
+/* Win95 Popup */
+.calendar-popup-win95 {
+  border-top: 3px solid #ffffff !important;
+  border-left: 3px solid #ffffff !important;
+  border-right: 3px solid #000000 !important;
+  border-bottom: 3px solid #000000 !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3) !important;
+}
+
+/* ============================================
+   TERMINAL THEME - CRT Terminal Style
+   ============================================ */
+
+/* Terminal Input */
+.date-input-terminal {
+  background: rgba(10, 10, 46, 0.6) !important;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(34, 197, 94, 0.25) !important;
+  border-radius: 0 !important;
+  font-family: 'Courier New', 'Monaco', monospace !important;
+  font-size: 14px !important;
+  letter-spacing: 0.5px !important;
+  text-shadow: 0 0 3px rgba(187, 247, 208, 0.5) !important;
+  
+  &::before {
+    content: '> ';
+    color: var(--primary-color);
+  }
+}
+
+/* Terminal Buttons */
+.date-input-btn-terminal,
+.theme-btn-terminal,
+.nav-btn-terminal {
+  background: rgba(10, 10, 46, 0.6) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--primary-color) !important;
+  border-radius: 0 !important;
+  font-family: 'Courier New', 'Monaco', monospace !important;
+  text-shadow: 0 0 3px rgba(34, 197, 94, 0.5) !important;
+  
+  &:hover {
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.6) !important;
+  }
+}
+
+.today-btn-terminal {
+  border: 1px solid var(--primary-color) !important;
+  border-radius: 0 !important;
+  font-family: 'Courier New', 'Monaco', monospace !important;
+  text-shadow: 0 0 3px rgba(34, 197, 94, 0.5) !important;
+  
+  &::before {
+    content: '> ';
+  }
+}
+
+/* Terminal Calendar Container */
+.calendar-container-terminal {
+  border: 2px solid var(--primary-color) !important;
+  border-radius: 0 !important;
+  box-shadow: 
+    0 0 20px rgba(34, 197, 94, 0.3),
+    inset 0 0 40px rgba(34, 197, 94, 0.05) !important;
+  position: relative;
+  
+  /* Scanline effect */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(34, 197, 94, 0.03) 2px,
+      rgba(34, 197, 94, 0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+/* Terminal Calendar Days */
+.calendar-day-terminal {
+  background: rgba(10, 10, 46, 0.4) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(34, 197, 94, 0.25) !important;
+  border-radius: 0 !important;
+  font-family: 'Courier New', 'Monaco', monospace !important;
+  text-shadow: 0 0 3px rgba(187, 247, 208, 0.5) !important;
+  
+  &:hover {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.4) !important;
+    
+    &::before {
+      content: '[';
+      position: absolute;
+      left: 2px;
+      color: var(--primary-color);
+    }
+    
+    &::after {
+      content: ']';
+      position: absolute;
+      right: 2px;
+      color: var(--primary-color);
+    }
+  }
+}
+
+/* ============================================
+   LUXURY THEME - Gold & Elegant Style
+   ============================================ */
+
+/* Luxury Input */
+.date-input-luxury {
+  background: linear-gradient(135deg, rgba(42, 36, 32, 0.8) 0%, rgba(26, 22, 20, 0.8) 100%) !important;
+  border: 2px solid rgba(212, 175, 55, 0.3) !important;
+  border-radius: 16px !important;
+  font-family: 'Playfair Display', 'Georgia', serif !important;
+  box-shadow: 
+    inset 0 2px 8px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(212, 175, 55, 0.1) !important;
+}
+
+/* Luxury Buttons */
+.date-input-btn-luxury,
+.theme-btn-luxury,
+.nav-btn-luxury {
+  background: linear-gradient(135deg, rgba(42, 36, 32, 0.8) 0%, rgba(26, 22, 20, 0.8) 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.3) !important;
+  border-radius: 8px !important;
+  font-family: 'Cinzel', 'Trajan Pro', serif !important;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(212, 175, 55, 0.2) !important;
+  
+  &:hover {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+    box-shadow: 
+      0 8px 24px rgba(212, 175, 55, 0.4),
+      0 0 30px rgba(212, 175, 55, 0.3) !important;
+  }
+}
+
+.today-btn-luxury {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+  border-radius: 8px !important;
+  font-family: 'Cinzel', serif !important;
+  letter-spacing: 2px !important;
+  box-shadow: 
+    0 6px 20px rgba(212, 175, 55, 0.4),
+    0 0 30px rgba(212, 175, 55, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Luxury Calendar Days */
+.calendar-day-luxury {
+  background: linear-gradient(135deg, rgba(42, 36, 32, 0.6) 0%, rgba(26, 22, 20, 0.6) 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.3) !important;
+  border-radius: 16px !important;
+  font-family: 'Playfair Display', serif !important;
+  
+  &:hover {
+    transform: translateY(-4px) scale(1.05) !important;
+    box-shadow: 
+      0 12px 32px rgba(0, 0, 0, 0.4),
+      0 0 30px rgba(212, 175, 55, 0.4) !important;
+  }
+}
+
+/* ============================================
+   NEON THEME - Cyberpunk Glow Style
+   ============================================ */
+
+/* Neon Input */
+.date-input-neon {
+  background: rgba(26, 31, 53, 0.9) !important;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(19, 255, 170, 0.15) !important;
+  border-radius: 8px !important;
+  font-family: 'Orbitron', 'Rajdhani', sans-serif !important;
+  text-shadow: 0 0 5px rgba(248, 250, 252, 0.5) !important;
+  
+  &:focus {
+    box-shadow: 
+      0 0 30px rgba(168, 85, 247, 0.5),
+      0 0 50px rgba(34, 211, 238, 0.2) !important;
+  }
+}
+
+/* Neon Buttons */
+.date-input-btn-neon,
+.theme-btn-neon,
+.nav-btn-neon {
+  background: rgba(26, 31, 53, 0.6) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(19, 255, 170, 0.15) !important;
+  border-radius: 4px !important;
+  font-family: 'Orbitron', sans-serif !important;
+  text-shadow: 0 0 5px rgba(34, 211, 238, 0.5) !important;
+  
+  &:hover {
+    box-shadow: 0 0 25px rgba(255, 0, 255, 0.6) !important;
+  }
+}
+
+.today-btn-neon {
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color)) !important;
+  border-radius: 4px !important;
+  font-family: 'Orbitron', sans-serif !important;
+  letter-spacing: 2px !important;
+  box-shadow: 
+    0 0 30px rgba(168, 85, 247, 0.6),
+    0 0 50px rgba(34, 211, 238, 0.4) !important;
+}
+
+/* Neon Calendar Days */
+.calendar-day-neon {
+  background: rgba(26, 31, 53, 0.4) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(19, 255, 170, 0.15) !important;
+  border-radius: 4px !important;
+  font-family: 'Orbitron', sans-serif !important;
+  text-shadow: 0 0 5px rgba(248, 250, 252, 0.3) !important;
+  
+  &:hover {
+    box-shadow: 
+      0 0 25px rgba(168, 85, 247, 0.6),
+      0 0 50px rgba(34, 211, 238, 0.3) !important;
+    transform: scale(1.15) !important;
+  }
+}
+
+/* ============================================
+   PAPER THEME - Notebook Style
+   ============================================ */
+
+/* Paper Input */
+.date-input-paper {
+  background: white !important;
+  border: 2px solid #fcd34d !important;
+  border-radius: 6px !important;
+  font-family: 'Kalam', 'Patrick Hand', cursive !important;
+  box-shadow: 
+    inset 0 1px 3px rgba(0, 0, 0, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--primary-color);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+  
+  &:focus::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Paper Buttons */
+.date-input-btn-paper,
+.theme-btn-paper,
+.nav-btn-paper {
+  background: white !important;
+  border: 2px solid #fcd34d !important;
+  border-radius: 3px !important;
+  font-family: 'Kalam', cursive !important;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.1) !important;
+  
+  &:hover {
+    transform: translateY(-2px) rotate(-1deg) !important;
+    box-shadow: 0 6px 16px rgba(217, 119, 6, 0.2) !important;
+  }
+}
+
+.today-btn-paper {
+  background: var(--primary-color) !important;
+  border-radius: 3px !important;
+  font-family: 'Kalam', cursive !important;
+  box-shadow: 
+    0 3px 8px rgba(44, 95, 141, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Paper Calendar Days */
+.calendar-day-paper {
+  background: white !important;
+  border: 1px solid #fcd34d !important;
+  border-radius: 6px !important;
+  font-family: 'Kalam', cursive !important;
+  box-shadow: 0 2px 4px rgba(217, 119, 6, 0.06) !important;
+  
+  &:hover {
+    transform: translateY(-2px) rotate(-1deg) !important;
+    box-shadow: 
+      0 8px 20px rgba(217, 119, 6, 0.2),
+      0 4px 8px rgba(217, 119, 6, 0.12) !important;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 20%;
+      right: 20%;
+      height: 2px;
+      background: var(--primary-color);
+      opacity: 0.3;
+      transform: rotate(-1deg);
+    }
+  }
+}
+
+/* ============================================
+   AURORA THEME - Northern Lights Style
+   ============================================ */
+
+/* Aurora Input */
+.date-input-aurora {
+  background: rgba(10, 10, 46, 0.6) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(19, 255, 170, 0.15) !important;
+  border-radius: 12px !important;
+  box-shadow: 
+    0 0 20px rgba(19, 255, 170, 0.3),
+    0 0 40px rgba(19, 255, 170, 0.1) !important;
+}
+
+/* Aurora Buttons */
+.date-input-btn-aurora,
+.theme-btn-aurora,
+.nav-btn-aurora {
+  background: rgba(10, 10, 46, 0.6) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(19, 255, 170, 0.15) !important;
+  border-radius: 8px !important;
+  
+  &:hover {
+    box-shadow: 0 0 15px rgba(19, 255, 170, 0.3) !important;
+  }
+}
+
+.today-btn-aurora {
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color)) !important;
+  border-radius: 8px !important;
+  box-shadow: 
+    0 4px 15px rgba(19, 255, 170, 0.4),
+    0 0 30px rgba(19, 255, 170, 0.2) !important;
+}
+
+/* Aurora Calendar Days */
+.calendar-day-aurora {
+  background: rgba(10, 10, 46, 0.4) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(19, 255, 170, 0.15) !important;
+  border-radius: 8px !important;
+  
+  &:hover {
+    box-shadow: 
+      0 0 20px rgba(19, 255, 170, 0.4),
+      0 0 40px rgba(167, 139, 250, 0.2) !important;
+    transform: translateY(-3px) scale(1.05) !important;
+  }
+}
+
+/* ============================================
+   DESERT THEME - Sand Dunes Style
+   ============================================ */
+
+/* Desert Input */
+.date-input-desert {
+  background: white !important;
+  border: 2px solid #fcd34d !important;
+  border-radius: 16px !important;
+  box-shadow: 
+    inset 0 2px 4px rgba(217, 119, 6, 0.05),
+    0 2px 8px rgba(217, 119, 6, 0.08) !important;
+}
+
+/* Desert Buttons */
+.date-input-btn-desert,
+.theme-btn-desert,
+.nav-btn-desert {
+  background: white !important;
+  border: 2px solid #fcd34d !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.1) !important;
+  
+  &:hover {
+    transform: translateY(-2px) rotate(-1deg) !important;
+    box-shadow: 0 6px 16px rgba(217, 119, 6, 0.2) !important;
+  }
+}
+
+.today-btn-desert {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+  border-radius: 12px !important;
+  box-shadow: 
+    0 4px 12px rgba(217, 119, 6, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Desert Calendar Days */
+.calendar-day-desert {
+  background: white !important;
+  border: 1px solid #fcd34d !important;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 4px rgba(217, 119, 6, 0.06) !important;
+  
+  &:hover {
+    transform: translateY(-4px) rotate(-1deg) !important;
+    box-shadow: 
+      0 8px 20px rgba(217, 119, 6, 0.2),
+      0 4px 8px rgba(217, 119, 6, 0.12) !important;
+  }
+}
+
+/* ============================================
+   COMMON THEME UTILITIES
+   ============================================ */
+
+/* Disable transitions for theme-specific elements during theme change */
+.theme-transitioning * {
+  transition: none !important;
+}
+
+/* Ensure theme-specific styles take precedence */
+[class*="-win95"],
+[class*="-terminal"],
+[class*="-luxury"],
+[class*="-neon"],
+[class*="-paper"],
+[class*="-aurora"],
+[class*="-desert"] {
+  transition: all 0.3s ease !important;
+}
+
+/* ============================================
+   FOREST THEME - Nature & Organic Style
+   ============================================ */
+
+/* Forest Input */
+.date-input-forest {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 253, 244, 0.95) 100%) !important;
+  border: 2px solid rgba(34, 197, 94, 0.3) !important;
+  border-radius: 20px !important;
+  font-family: 'Nunito', 'Quicksand', sans-serif !important;
+  box-shadow: 
+    0 4px 12px rgba(34, 197, 94, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  
+  &:focus {
+    border-color: rgba(34, 197, 94, 0.5) !important;
+    box-shadow: 
+      0 0 0 4px rgba(34, 197, 94, 0.1),
+      0 4px 12px rgba(34, 197, 94, 0.2) !important;
+  }
+}
+
+/* Forest Buttons */
+.date-input-btn-forest,
+.theme-btn-forest,
+.nav-btn-forest {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 253, 244, 0.9) 100%) !important;
+  border: 2px solid rgba(34, 197, 94, 0.3) !important;
+  border-radius: 16px !important;
+  font-family: 'Nunito', sans-serif !important;
+  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.15) !important;
+  
+  &:hover {
+    background: linear-gradient(135deg, rgba(240, 253, 244, 1) 0%, rgba(220, 252, 231, 1) 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 16px rgba(34, 197, 94, 0.25) !important;
+  }
+}
+
+.today-btn-forest {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+  border-radius: 16px !important;
+  font-family: 'Nunito', sans-serif !important;
+  font-weight: 600 !important;
+  box-shadow: 
+    0 4px 12px rgba(34, 197, 94, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Forest Calendar Days */
+.calendar-day-forest {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(240, 253, 244, 0.8) 100%) !important;
+  border: 1px solid rgba(34, 197, 94, 0.2) !important;
+  border-radius: 20px !important;
+  font-family: 'Nunito', sans-serif !important;
+  
+  &:hover {
+    background: linear-gradient(135deg, rgba(220, 252, 231, 1) 0%, rgba(187, 247, 208, 1) 100%) !important;
+    transform: translateY(-3px) scale(1.05) !important;
+    box-shadow: 
+      0 8px 20px rgba(34, 197, 94, 0.2),
+      0 0 20px rgba(34, 197, 94, 0.1) !important;
+  }
+}
+
+/* ============================================
+   OCEAN THEME - Calm Water Style
+   ============================================ */
+
+/* Ocean Input */
+.date-input-ocean {
+  background: linear-gradient(135deg, rgba(240, 249, 255, 0.95) 0%, rgba(224, 242, 254, 0.95) 100%) !important;
+  border: 2px solid rgba(14, 165, 233, 0.3) !important;
+  border-radius: 24px !important;
+  font-family: 'Poppins', 'Inter', sans-serif !important;
+  box-shadow: 
+    0 4px 16px rgba(14, 165, 233, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  
+  &:focus {
+    box-shadow: 
+      0 0 0 4px rgba(14, 165, 233, 0.1),
+      0 8px 24px rgba(14, 165, 233, 0.2) !important;
+  }
+}
+
+/* Ocean Buttons */
+.date-input-btn-ocean,
+.theme-btn-ocean,
+.nav-btn-ocean {
+  background: linear-gradient(135deg, rgba(240, 249, 255, 0.9) 0%, rgba(224, 242, 254, 0.9) 100%) !important;
+  border: 2px solid rgba(14, 165, 233, 0.3) !important;
+  border-radius: 20px !important;
+  font-family: 'Poppins', sans-serif !important;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.15) !important;
+  
+  &:hover {
+    background: linear-gradient(135deg, rgba(224, 242, 254, 1) 0%, rgba(186, 230, 253, 1) 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.25) !important;
+  }
+}
+
+.today-btn-ocean {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+  border-radius: 20px !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 600 !important;
+  box-shadow: 
+    0 4px 16px rgba(14, 165, 233, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Ocean Calendar Days */
+.calendar-day-ocean {
+  background: linear-gradient(135deg, rgba(240, 249, 255, 0.8) 0%, rgba(224, 242, 254, 0.8) 100%) !important;
+  border: 1px solid rgba(14, 165, 233, 0.2) !important;
+  border-radius: 24px !important;
+  font-family: 'Poppins', sans-serif !important;
+  
+  &:hover {
+    background: linear-gradient(135deg, rgba(186, 230, 253, 1) 0%, rgba(125, 211, 252, 1) 100%) !important;
+    transform: translateY(-3px) scale(1.05) !important;
+    box-shadow: 
+      0 8px 24px rgba(14, 165, 233, 0.2),
+      0 0 20px rgba(14, 165, 233, 0.15) !important;
+  }
+}
+
+/* ============================================
+   GLASSMORPHISM THEME - Frosted Glass Style
+   ============================================ */
+
+/* Glassmorphism Input */
+.date-input-glassmorphism {
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 16px !important;
+  font-family: 'Inter', 'SF Pro Display', sans-serif !important;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+  
+  &:focus {
+    background: rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.15),
+      0 0 0 3px rgba(255, 255, 255, 0.2) !important;
+  }
+}
+
+/* Glassmorphism Buttons */
+.date-input-btn-glassmorphism,
+.theme-btn-glassmorphism,
+.nav-btn-glassmorphism {
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 12px !important;
+  font-family: 'Inter', sans-serif !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15) !important;
+  }
+}
+
+.today-btn-glassmorphism {
+  background: rgba(var(--primary-rgb), 0.3) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border-radius: 12px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Glassmorphism Calendar Days */
+.calendar-day-glassmorphism {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(15px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(15px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 16px !important;
+  font-family: 'Inter', sans-serif !important;
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+    transform: translateY(-3px) scale(1.05) !important;
+    box-shadow: 
+      0 12px 32px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  }
+}
+
+/* ============================================
+   HUD THEME - Heads-Up Display Style
+   ============================================ */
+
+/* HUD Input */
+.date-input-hud {
+  background: rgba(0, 20, 40, 0.8) !important;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(0, 255, 255, 0.3) !important;
+  border-radius: 0 !important;
+  font-family: 'Share Tech Mono', 'Roboto Mono', monospace !important;
+  font-size: 14px !important;
+  letter-spacing: 1px !important;
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.5) !important;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px) !important;
+  
+  &::before {
+    content: '[ ';
+    color: var(--primary-color);
+  }
+  
+  &::after {
+    content: ' ]';
+    color: var(--primary-color);
+  }
+}
+
+/* HUD Buttons */
+.date-input-btn-hud,
+.theme-btn-hud,
+.nav-btn-hud {
+  background: rgba(0, 20, 40, 0.6) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 255, 255, 0.3) !important;
+  border-radius: 0 !important;
+  font-family: 'Share Tech Mono', monospace !important;
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.5) !important;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px) !important;
+  
+  &:hover {
+    box-shadow: 
+      0 0 20px rgba(0, 255, 255, 0.4),
+      inset 0 0 20px rgba(0, 255, 255, 0.1) !important;
+  }
+}
+
+.today-btn-hud {
+  background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(0, 150, 255, 0.2)) !important;
+  border: 1px solid var(--primary-color) !important;
+  border-radius: 0 !important;
+  font-family: 'Share Tech Mono', monospace !important;
+  letter-spacing: 2px !important;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.8) !important;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px) !important;
+  box-shadow: 
+    0 0 30px rgba(0, 255, 255, 0.5),
+    inset 0 0 20px rgba(0, 255, 255, 0.2) !important;
+}
+
+/* HUD Calendar Days */
+.calendar-day-hud {
+  background: rgba(0, 20, 40, 0.4) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 255, 255, 0.2) !important;
+  border-radius: 0 !important;
+  font-family: 'Share Tech Mono', monospace !important;
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.3) !important;
+  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px) !important;
+  
+  &:hover {
+    box-shadow: 
+      0 0 25px rgba(0, 255, 255, 0.5),
+      inset 0 0 15px rgba(0, 255, 255, 0.2) !important;
+    transform: scale(1.1) !important;
+  }
+}
+
+/* ============================================
+   SCI-FI THEME - Futuristic Holographic Style
+   ============================================ */
+
+/* Sci-Fi Input */
+.date-input-scifi {
+  background: rgba(10, 10, 46, 0.7) !important;
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(139, 92, 246, 0.3) !important;
+  border-radius: 4px !important;
+  font-family: 'Exo 2', 'Audiowide', sans-serif !important;
+  text-shadow: 0 0 8px rgba(167, 139, 250, 0.6) !important;
+  box-shadow: 
+    0 0 20px rgba(139, 92, 246, 0.2),
+    inset 0 0 20px rgba(139, 92, 246, 0.05) !important;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, transparent 30%, rgba(139, 92, 246, 0.3) 50%, transparent 70%);
+    background-size: 200% 200%;
+    animation: hologram-scan 3s linear infinite;
+    border-radius: 4px;
+    z-index: -1;
+  }
+}
+
+/* Sci-Fi Buttons */
+.date-input-btn-scifi,
+.theme-btn-scifi,
+.nav-btn-scifi {
+  background: rgba(10, 10, 46, 0.6) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+  border-radius: 2px !important;
+  font-family: 'Exo 2', sans-serif !important;
+  text-shadow: 0 0 6px rgba(167, 139, 250, 0.5) !important;
+  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px) !important;
+  
+  &:hover {
+    box-shadow: 
+      0 0 25px rgba(139, 92, 246, 0.5),
+      inset 0 0 15px rgba(139, 92, 246, 0.2) !important;
+  }
+}
+
+.today-btn-scifi {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(167, 139, 250, 0.3)) !important;
+  border: 1px solid var(--primary-color) !important;
+  border-radius: 2px !important;
+  font-family: 'Exo 2', sans-serif !important;
+  letter-spacing: 2px !important;
+  text-shadow: 0 0 10px rgba(167, 139, 250, 0.8) !important;
+  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px) !important;
+  box-shadow: 
+    0 0 30px rgba(139, 92, 246, 0.6),
+    inset 0 0 20px rgba(139, 92, 246, 0.2) !important;
+}
+
+/* Sci-Fi Calendar Days */
+.calendar-day-scifi {
+  background: rgba(10, 10, 46, 0.4) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(139, 92, 246, 0.2) !important;
+  border-radius: 2px !important;
+  font-family: 'Exo 2', sans-serif !important;
+  text-shadow: 0 0 6px rgba(167, 139, 250, 0.4) !important;
+  clip-path: polygon(3px 0, 100% 0, 100% calc(100% - 3px), calc(100% - 3px) 100%, 0 100%, 0 3px) !important;
+  
+  &:hover {
+    box-shadow: 
+      0 0 25px rgba(139, 92, 246, 0.5),
+      inset 0 0 15px rgba(139, 92, 246, 0.2) !important;
+    transform: scale(1.1) !important;
+  }
+}
+
+@keyframes hologram-scan {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================
+   MODERN THEME - Clean Contemporary Style
+   ============================================ */
+
+/* Modern Input */
+.date-input-modern {
+  background: white !important;
+  border: 2px solid rgba(99, 102, 241, 0.2) !important;
+  border-radius: 12px !important;
+  font-family: 'Inter', 'SF Pro Display', sans-serif !important;
+  font-size: 15px !important;
+  box-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    0 0 0 0 rgba(99, 102, 241, 0) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  
+  &:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 
+      0 1px 3px rgba(0, 0, 0, 0.05),
+      0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+  }
+}
+
+/* Modern Buttons */
+.date-input-btn-modern,
+.theme-btn-modern,
+.nav-btn-modern {
+  background: white !important;
+  border: 2px solid rgba(99, 102, 241, 0.2) !important;
+  border-radius: 10px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  
+  &:hover {
+    background: rgba(99, 102, 241, 0.05) !important;
+    border-color: var(--primary-color) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15) !important;
+  }
+}
+
+.today-btn-modern {
+  background: var(--primary-color) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+  box-shadow: 
+    0 4px 12px rgba(99, 102, 241, 0.25),
+    0 1px 3px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Modern Calendar Days */
+.calendar-day-modern {
+  background: white !important;
+  border: 1px solid rgba(99, 102, 241, 0.1) !important;
+  border-radius: 12px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500 !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  
+  &:hover {
+    background: rgba(99, 102, 241, 0.05) !important;
+    border-color: var(--primary-color) !important;
+    transform: translateY(-2px) scale(1.05) !important;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.15) !important;
+  }
+}
+
+/* ============================================
+   DARK THEME - Deep Dark Style
+   ============================================ */
+
+/* Dark Input */
+.date-input-dark {
+  background: rgba(30, 30, 46, 0.95) !important;
+  border: 2px solid rgba(148, 163, 184, 0.2) !important;
+  border-radius: 10px !important;
+  font-family: 'Inter', 'Segoe UI', sans-serif !important;
+  color: rgba(248, 250, 252, 0.95) !important;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  
+  &:focus {
+    border-color: rgba(148, 163, 184, 0.4) !important;
+    box-shadow: 
+      0 0 0 3px rgba(148, 163, 184, 0.1),
+      0 4px 12px rgba(0, 0, 0, 0.4) !important;
+  }
+}
+
+/* Dark Buttons */
+.date-input-btn-dark,
+.theme-btn-dark,
+.nav-btn-dark {
+  background: rgba(30, 30, 46, 0.9) !important;
+  border: 2px solid rgba(148, 163, 184, 0.2) !important;
+  border-radius: 8px !important;
+  font-family: 'Inter', sans-serif !important;
+  color: rgba(248, 250, 252, 0.95) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+  
+  &:hover {
+    background: rgba(51, 65, 85, 0.9) !important;
+    border-color: rgba(148, 163, 184, 0.3) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+  }
+}
+
+.today-btn-dark {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Dark Calendar Days */
+.calendar-day-dark {
+  background: rgba(30, 30, 46, 0.8) !important;
+  border: 1px solid rgba(148, 163, 184, 0.15) !important;
+  border-radius: 10px !important;
+  font-family: 'Inter', sans-serif !important;
+  color: rgba(248, 250, 252, 0.95) !important;
+  
+  &:hover {
+    background: rgba(51, 65, 85, 0.9) !important;
+    border-color: rgba(148, 163, 184, 0.3) !important;
+    transform: translateY(-2px) scale(1.05) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4) !important;
+  }
+}
+
+/* ============================================
+   MINIMAL THEME - Ultra Clean Style
+   ============================================ */
+
+/* Minimal Input */
+.date-input-minimal {
+  background: white !important;
+  border: 1px solid rgba(226, 232, 240, 1) !important;
+  border-radius: 6px !important;
+  font-family: 'Inter', 'Helvetica Neue', sans-serif !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+  transition: all 0.15s ease !important;
+  
+  &:focus {
+    border-color: rgba(148, 163, 184, 1) !important;
+    box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.2) !important;
+  }
+}
+
+/* Minimal Buttons */
+.date-input-btn-minimal,
+.theme-btn-minimal,
+.nav-btn-minimal {
+  background: white !important;
+  border: 1px solid rgba(226, 232, 240, 1) !important;
+  border-radius: 6px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  box-shadow: none !important;
+  transition: all 0.15s ease !important;
+  
+  &:hover {
+    background: rgba(248, 250, 252, 1) !important;
+    border-color: rgba(203, 213, 225, 1) !important;
+  }
+}
+
+.today-btn-minimal {
+  background: rgba(15, 23, 42, 1) !important;
+  border: 1px solid rgba(15, 23, 42, 1) !important;
+  border-radius: 6px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: white !important;
+  box-shadow: none !important;
+  transition: all 0.15s ease !important;
+  
+  &:hover {
+    background: rgba(30, 41, 59, 1) !important;
+  }
+}
+
+/* Minimal Calendar Days */
+.calendar-day-minimal {
+  background: white !important;
+  border: 1px solid rgba(241, 245, 249, 1) !important;
+  border-radius: 6px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  transition: all 0.15s ease !important;
+  
+  &:hover {
+    background: rgba(248, 250, 252, 1) !important;
+    border-color: rgba(226, 232, 240, 1) !important;
+  }
+}
+
+/* ============================================
+   LIGHT THEME - Bright & Airy Style
+   ============================================ */
+
+/* Light Input */
+.date-input-light {
+  background: white !important;
+  border: 2px solid rgba(226, 232, 240, 1) !important;
+  border-radius: 8px !important;
+  font-family: 'Inter', 'Segoe UI', sans-serif !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  
+  &:focus {
+    border-color: rgba(99, 102, 241, 0.5) !important;
+    box-shadow: 
+      0 0 0 3px rgba(99, 102, 241, 0.1),
+      0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  }
+}
+
+/* Light Buttons */
+.date-input-btn-light,
+.theme-btn-light,
+.nav-btn-light {
+  background: white !important;
+  border: 2px solid rgba(226, 232, 240, 1) !important;
+  border-radius: 8px !important;
+  font-family: 'Inter', sans-serif !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  
+  &:hover {
+    background: rgba(248, 250, 252, 1) !important;
+    border-color: rgba(203, 213, 225, 1) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+  }
+}
+
+.today-btn-light {
+  background: var(--primary-color) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2) !important;
+}
+
+/* Light Calendar Days */
+.calendar-day-light {
+  background: white !important;
+  border: 1px solid rgba(241, 245, 249, 1) !important;
+  border-radius: 8px !important;
+  font-family: 'Inter', sans-serif !important;
+  
+  &:hover {
+    background: rgba(248, 250, 252, 1) !important;
+    border-color: rgba(226, 232, 240, 1) !important;
+    transform: translateY(-2px) scale(1.05) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important;
+  }
+}
+
+/* ============================================
+   GRADIENT THEME - Vibrant Color Transitions
+   ============================================ */
+
+/* Gradient Input */
+.date-input-gradient {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(243, 244, 246, 0.95) 100%) !important;
+  border: 2px solid transparent !important;
+  border-radius: 16px !important;
+  font-family: 'Poppins', 'Inter', sans-serif !important;
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.08),
+    inset 0 0 0 2px rgba(99, 102, 241, 0.1) !important;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+    border-radius: 16px;
+    z-index: -1;
+    opacity: 0.6;
+  }
+  
+  &:focus::before {
+    opacity: 1;
+  }
+}
+
+/* Gradient Buttons */
+.date-input-btn-gradient,
+.theme-btn-gradient,
+.nav-btn-gradient {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(243, 244, 246, 0.9) 100%) !important;
+  border: 2px solid transparent !important;
+  border-radius: 12px !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 600 !important;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    border-radius: 12px;
+    z-index: -1;
+    opacity: 0.5;
+  }
+  
+  &:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3) !important;
+    
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+.today-btn-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+  box-shadow: 
+    0 8px 24px rgba(102, 126, 234, 0.4),
+    0 0 40px rgba(118, 75, 162, 0.2) !important;
+}
+
+/* Gradient Calendar Days */
+.calendar-day-gradient {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(243, 244, 246, 0.8) 100%) !important;
+  border: 2px solid transparent !important;
+  border-radius: 16px !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 600 !important;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    border-radius: 16px;
+    z-index: -1;
+    opacity: 0.3;
+  }
+  
+  &:hover {
+    transform: translateY(-3px) scale(1.05) !important;
+    box-shadow: 0 12px 32px rgba(102, 126, 234, 0.3) !important;
+    
+    &::before {
+      opacity: 0.8;
+    }
+  }
+}
+
+/* ============================================
+   MONOCHROME THEME - Black & White Style
+   ============================================ */
+
+/* Monochrome Input */
+.date-input-mono {
+  background: white !important;
+  border: 2px solid #000000 !important;
+  border-radius: 0 !important;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace !important;
+  font-size: 14px !important;
+  letter-spacing: 0.5px !important;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.2s ease !important;
+  
+  &:focus {
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.2) !important;
+    transform: translate(-2px, -2px) !important;
+  }
+}
+
+/* Monochrome Buttons */
+.date-input-btn-mono,
+.theme-btn-mono,
+.nav-btn-mono {
+  background: white !important;
+  border: 2px solid #000000 !important;
+  border-radius: 0 !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 1) !important;
+  transition: all 0.2s ease !important;
+  
+  &:hover {
+    transform: translate(-2px, -2px) !important;
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 1) !important;
+  }
+  
+  &:active {
+    transform: translate(1px, 1px) !important;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 1) !important;
+  }
+}
+
+.today-btn-mono {
+  background: #000000 !important;
+  border: 2px solid #000000 !important;
+  border-radius: 0 !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  color: white !important;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3) !important;
+  transition: all 0.2s ease !important;
+  
+  &:hover {
+    transform: translate(-2px, -2px) !important;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.3) !important;
+  }
+}
+
+/* Monochrome Calendar Days */
+.calendar-day-mono {
+  background: white !important;
+  border: 2px solid #000000 !important;
+  border-radius: 0 !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 1) !important;
+  transition: all 0.2s ease !important;
+  
+  &:hover {
+    transform: translate(-2px, -2px) !important;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 1) !important;
+  }
+  
+  &.selected {
+    background: #000000 !important;
+    color: white !important;
+  }
+}
+
+/* ============================================
+   PASTEL THEME - Soft Colors Style
+   ============================================ */
+
+/* Pastel Input */
+.date-input-pastel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 252, 232, 0.95) 100%) !important;
+  border: 2px solid rgba(251, 207, 232, 0.4) !important;
+  border-radius: 20px !important;
+  font-family: 'Quicksand', 'Comfortaa', sans-serif !important;
+  box-shadow: 
+    0 4px 16px rgba(251, 207, 232, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  
+  &:focus {
+    border-color: rgba(251, 207, 232, 0.6) !important;
+    box-shadow: 
+      0 0 0 4px rgba(251, 207, 232, 0.15),
+      0 4px 16px rgba(251, 207, 232, 0.25) !important;
+  }
+}
+
+/* Pastel Buttons */
+.date-input-btn-pastel,
+.theme-btn-pastel,
+.nav-btn-pastel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(254, 252, 232, 0.9) 100%) !important;
+  border: 2px solid rgba(251, 207, 232, 0.4) !important;
+  border-radius: 16px !important;
+  font-family: 'Quicksand', sans-serif !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 8px rgba(251, 207, 232, 0.2) !important;
+  
+  &:hover {
+    background: linear-gradient(135deg, rgba(254, 252, 232, 1) 0%, rgba(253, 230, 138, 0.5) 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(251, 207, 232, 0.3) !important;
+  }
+}
+
+.today-btn-pastel {
+  background: linear-gradient(135deg, rgba(251, 207, 232, 0.8) 0%, rgba(253, 230, 138, 0.8) 100%) !important;
+  border: 2px solid rgba(251, 207, 232, 0.5) !important;
+  border-radius: 16px !important;
+  font-family: 'Quicksand', sans-serif !important;
+  font-weight: 700 !important;
+  box-shadow: 
+    0 4px 16px rgba(251, 207, 232, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Pastel Calendar Days */
+.calendar-day-pastel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(254, 252, 232, 0.8) 100%) !important;
+  border: 1px solid rgba(251, 207, 232, 0.3) !important;
+  border-radius: 20px !important;
+  font-family: 'Quicksand', sans-serif !important;
+  font-weight: 600 !important;
+  
+  &:hover {
+    background: linear-gradient(135deg, rgba(253, 230, 138, 0.6) 0%, rgba(251, 207, 232, 0.6) 100%) !important;
+    transform: translateY(-3px) scale(1.05) !important;
+    box-shadow: 
+      0 8px 24px rgba(251, 207, 232, 0.25),
+      0 0 20px rgba(253, 230, 138, 0.2) !important;
+  }
+}
+
+/* ============================================
+   ROSE THEME - Pink & Romantic Style
+   ============================================ */
+
+/* Rose Input */
+.date-input-rose {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 241, 242, 0.95) 100%) !important;
+  border: 2px solid rgba(244, 114, 182, 0.3) !important;
+  border-radius: 18px !important;
+  font-family: 'Nunito', 'Quicksand', sans-serif !important;
+  box-shadow: 
+    0 4px 16px rgba(244, 114, 182, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  
+  &:focus {
+    border-color: rgba(244, 114, 182, 0.5) !important;
+    box-shadow: 
+      0 0 0 4px rgba(244, 114, 182, 0.1),
+      0 4px 16px rgba(244, 114, 182, 0.2) !important;
+  }
+}
+
+/* Rose Buttons */
+.date-input-btn-rose,
+.theme-btn-rose,
+.nav-btn-rose {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 241, 242, 0.9) 100%) !important;
+  border: 2px solid rgba(244, 114, 182, 0.3) !important;
+  border-radius: 14px !important;
+  font-family: 'Nunito', sans-serif !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 8px rgba(244, 114, 182, 0.15) !important;
+  
+  &:hover {
+    background: linear-gradient(135deg, rgba(255, 241, 242, 1) 0%, rgba(252, 231, 243, 1) 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(244, 114, 182, 0.25) !important;
+  }
+}
+
+.today-btn-rose {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+  border: none !important;
+  border-radius: 14px !important;
+  font-family: 'Nunito', sans-serif !important;
+  font-weight: 700 !important;
+  box-shadow: 
+    0 4px 16px rgba(244, 114, 182, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Rose Calendar Days */
+.calendar-day-rose {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 241, 242, 0.8) 100%) !important;
+  border: 1px solid rgba(244, 114, 182, 0.25) !important;
+  border-radius: 18px !important;
+  font-family: 'Nunito', sans-serif !important;
+  font-weight: 600 !important;
+  
+  &:hover {
+    background: linear-gradient(135deg, rgba(252, 231, 243, 1) 0%, rgba(251, 207, 232, 1) 100%) !important;
+    transform: translateY(-3px) scale(1.05) !important;
+    box-shadow: 
+      0 8px 24px rgba(244, 114, 182, 0.2),
+      0 0 20px rgba(244, 114, 182, 0.15) !important;
+  }
+}
+
+/* ============================================
+   SUNSET THEME - Warm Orange/Pink Style
+   ============================================ */
+
+/* Sunset Input */
+.date-input-sunset {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 243, 199, 0.95) 100%) !important;
+  border: 2px solid rgba(251, 146, 60, 0.3) !important;
+  border-radius: 20px !important;
+  font-family: 'Poppins', 'Nunito', sans-serif !important;
+  box-shadow: 
+    0 4px 16px rgba(251, 146, 60, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  
+  &:focus {
+    border-color: rgba(251, 146, 60, 0.5) !important;
+    box-shadow: 
+      0 0 0 4px rgba(251, 146, 60, 0.1),
+      0 4px 16px rgba(251, 146, 60, 0.25) !important;
+  }
+}
+
+/* Sunset Buttons */
+.date-input-btn-sunset,
+.theme-btn-sunset,
+.nav-btn-sunset {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(254, 243, 199, 0.9) 100%) !important;
+  border: 2px solid rgba(251, 146, 60, 0.3) !important;
+  border-radius: 16px !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 8px rgba(251, 146, 60, 0.15) !important;
+  
+  &:hover {
+    background: linear-gradient(135deg, rgba(254, 243, 199, 1) 0%, rgba(254, 215, 170, 1) 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(251, 146, 60, 0.3) !important;
+  }
+}
+
+.today-btn-sunset {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+  border: none !important;
+  border-radius: 16px !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 700 !important;
+  box-shadow: 
+    0 4px 16px rgba(251, 146, 60, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Sunset Calendar Days */
+.calendar-day-sunset {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(254, 243, 199, 0.8) 100%) !important;
+  border: 1px solid rgba(251, 146, 60, 0.25) !important;
+  border-radius: 20px !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 600 !important;
+  
+  &:hover {
+    background: linear-gradient(135deg, rgba(254, 215, 170, 1) 0%, rgba(253, 186, 116, 1) 100%) !important;
+    transform: translateY(-3px) scale(1.05) !important;
+    box-shadow: 
+      0 8px 24px rgba(251, 146, 60, 0.25),
+      0 0 20px rgba(251, 146, 60, 0.2) !important;
+  }
+}
+
+/* ============================================
+   MIDNIGHT THEME - Deep Blue Night Style
+   ============================================ */
+
+/* Midnight Input */
+.date-input-midnight {
+  background: rgba(15, 23, 42, 0.95) !important;
+  border: 2px solid rgba(59, 130, 246, 0.3) !important;
+  border-radius: 12px !important;
+  font-family: 'Inter', 'Segoe UI', sans-serif !important;
+  color: rgba(226, 232, 240, 0.95) !important;
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(59, 130, 246, 0.1) !important;
+  
+  &:focus {
+    border-color: rgba(59, 130, 246, 0.5) !important;
+    box-shadow: 
+      0 0 0 3px rgba(59, 130, 246, 0.15),
+      0 4px 16px rgba(0, 0, 0, 0.6),
+      0 0 30px rgba(59, 130, 246, 0.2) !important;
+  }
+}
+
+/* Midnight Buttons */
+.date-input-btn-midnight,
+.theme-btn-midnight,
+.nav-btn-midnight {
+  background: rgba(15, 23, 42, 0.9) !important;
+  border: 2px solid rgba(59, 130, 246, 0.3) !important;
+  border-radius: 10px !important;
+  font-family: 'Inter', sans-serif !important;
+  color: rgba(226, 232, 240, 0.95) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+  
+  &:hover {
+    background: rgba(30, 41, 59, 0.9) !important;
+    border-color: rgba(59, 130, 246, 0.5) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 
+      0 4px 12px rgba(0, 0, 0, 0.5),
+      0 0 20px rgba(59, 130, 246, 0.2) !important;
+  }
+}
+
+.today-btn-midnight {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+  box-shadow: 
+    0 4px 16px rgba(59, 130, 246, 0.4),
+    0 0 30px rgba(59, 130, 246, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Midnight Calendar Days */
+.calendar-day-midnight {
+  background: rgba(15, 23, 42, 0.8) !important;
+  border: 1px solid rgba(59, 130, 246, 0.2) !important;
+  border-radius: 12px !important;
+  font-family: 'Inter', sans-serif !important;
+  color: rgba(226, 232, 240, 0.95) !important;
+  
+  &:hover {
+    background: rgba(30, 41, 59, 0.9) !important;
+    border-color: rgba(59, 130, 246, 0.4) !important;
+    transform: translateY(-2px) scale(1.05) !important;
+    box-shadow: 
+      0 8px 24px rgba(0, 0, 0, 0.5),
+      0 0 20px rgba(59, 130, 246, 0.3) !important;
+  }
+}

@@ -1,0 +1,15 @@
+/**
+ * Dark Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/dark-theme';
+
+/* Additional Dark Specific Styles */
+.jalali-date-picker.dark-theme {
+  /* Custom overrides here */
+}

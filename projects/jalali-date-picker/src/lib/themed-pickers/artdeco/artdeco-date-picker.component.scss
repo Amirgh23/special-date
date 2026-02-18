@@ -1,0 +1,15 @@
+/**
+ * Art Deco Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/artdeco-theme';
+
+/* Additional Art Deco Specific Styles */
+.jalali-date-picker.artdeco-theme {
+  /* Custom overrides here */
+}

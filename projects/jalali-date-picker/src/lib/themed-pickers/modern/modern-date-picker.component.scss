@@ -1,0 +1,15 @@
+/**
+ * Modern Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/modern-theme';
+
+/* Additional Modern Specific Styles */
+.jalali-date-picker.modern-theme {
+  /* Custom overrides here */
+}

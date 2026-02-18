@@ -1,0 +1,15 @@
+/**
+ * Rose Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/rose-theme';
+
+/* Additional Rose Specific Styles */
+.jalali-date-picker.rose-theme {
+  /* Custom overrides here */
+}

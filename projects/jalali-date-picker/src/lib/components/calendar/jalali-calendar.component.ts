@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, OnInit, SimpleChanges, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { JalaliDateService } from '../../core/services/jalali-date.service';
 import { HolidaysService } from '../../core/services/holidays.service';
@@ -9,13 +9,16 @@ import { DateRange, SelectionMode } from '../../core/models/jalali-date.model';
 @Component({
   selector: 'jalali-calendar',
   standalone: true,
+  encapsulation: ViewEncapsulation.None,
   imports: [CommonModule],
   template: `
-    <div class="calendar-container" role="grid" [attr.aria-label]="'Calendar for ' + currentMonthName + ' ' + currentYear">
+    <div class="calendar-container" 
+         role="grid" 
+         [attr.aria-label]="'Calendar for ' + currentMonthName + ' ' + currentYear">
       <div class="calendar-header">
         <div class="header-left">
           <button 
-            class="nav-btn" 
+            class="nav-btn"
             (click)="previousMonth()"
             [attr.aria-label]="'Previous month'"
             aria-keyshortcuts="ArrowLeft">
@@ -24,7 +27,7 @@ import { DateRange, SelectionMode } from '../../core/models/jalali-date.model';
           <span class="current-month" aria-live="polite">{{ currentMonthName }}</span>
           <span class="current-year">{{ currentYear }}</span>
           <button 
-            class="nav-btn" 
+            class="nav-btn"
             (click)="nextMonth()"
             [attr.aria-label]="'Next month'"
             aria-keyshortcuts="ArrowRight">
@@ -34,7 +37,7 @@ import { DateRange, SelectionMode } from '../../core/models/jalali-date.model';
         
         <div class="header-right">
           <button 
-            class="today-btn" 
+            class="today-btn"
             (click)="goToToday()"
             [attr.aria-label]="'Go to today'">
             امروز
@@ -44,7 +47,7 @@ import { DateRange, SelectionMode } from '../../core/models/jalali-date.model';
       
       <div class="calendar-days" role="rowgroup">
         <div 
-          class="calendar-day header"
+          class="calendar-weekday"
           role="columnheader"
           *ngFor="let day of weekDays"
           [attr.aria-label]="getWeekDayFullName(day)">
@@ -312,6 +315,7 @@ export class JalaliCalendarComponent implements OnInit, OnChanges {
   @Input() selectedDates: Date[] = [];
   @Input() minDate: Date | null = null;
   @Input() maxDate: Date | null = null;
+  @Input() currentTheme: string = 'modern';
   @Output() dateSelect = new EventEmitter<Date>();
   @Output() monthChange = new EventEmitter<{ year: number; month: number }>();
 

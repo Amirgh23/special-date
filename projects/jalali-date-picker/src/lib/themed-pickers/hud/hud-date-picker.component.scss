@@ -1,0 +1,15 @@
+/**
+ * HUD Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/hud-theme';
+
+/* Additional HUD Specific Styles */
+.jalali-date-picker.hud-theme {
+  /* Custom overrides here */
+}

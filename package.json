@@ -1,13 +1,23 @@
 {
-  "name": "date-ng-jalali",
-  "version": "0.0.0",
+  "name": "jalali-date-picker",
+  "version": "1.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:lib": "ng build jalali-date-picker",
+    "build:demo": "ng build demo",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:coverage": "npm test -- --run --coverage",
+    "test:watch": "npm test -- --watch",
+    "format": "prettier --write \"projects/**/*.{ts,html,scss,css,json}\"",
+    "format:check": "prettier --check \"projects/**/*.{ts,html,scss,css,json}\"",
+    "pack": "npm run build:lib && cd dist/jalali-date-picker && npm pack"
   },
+  "files": [
+    "dist"
+  ],
   "prettier": {
     "printWidth": 100,
     "singleQuote": true,

@@ -8,6 +8,7 @@ import {
   OnInit,
   Output,
   ViewChild,
+  ViewEncapsulation,
   forwardRef,
   inject,
 } from '@angular/core';
@@ -34,6 +35,7 @@ import { ThemeSelectorComponent } from '../theme-selector/theme-selector.compone
 @Component({
   selector: 'jalali-date-picker',
   standalone: true,
+  encapsulation: ViewEncapsulation.None,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -52,6 +54,7 @@ import { ThemeSelectorComponent } from '../theme-selector/theme-selector.compone
   template: `
     <div
       class="jalali-date-picker date-picker-container"
+      [class]="currentTheme?.name + '-theme'"
       [attr.data-theme]="currentTheme?.name"
       [style.--primary-color]="currentPalette?.primary"
       [style.--secondary-color]="currentPalette?.secondary"

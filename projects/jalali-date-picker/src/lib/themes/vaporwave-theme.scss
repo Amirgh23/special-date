@@ -1,0 +1,417 @@
+/**
+ * VAPORWAVE Theme - A E S T H E T I C
+ * Pink/purple dreamy, Greek statues, Old computers, Japanese aesthetic
+ */
+
+.vaporwave-theme {
+  /* Color Variables */
+  --primary-color: #ff71ce;
+  --secondary-color: #01cdfe;
+  --accent-color: #05ffa1;
+  --background-color: #b967ff;
+  --background-light: #d896ff;
+  --text-color: #fffb96;
+  --text-muted: #ffd6a5;
+  --border-color: rgba(255, 113, 206, 0.5);
+  --pink-neon: #ff71ce;
+  --cyan-neon: #01cdfe;
+  --mint-neon: #05ffa1;
+  --yellow-soft: #fffb96;
+  
+  font-family: 'VT323', 'Press Start 2P', 'Courier New', monospace;
+  background: linear-gradient(180deg, #b967ff 0%, #8a2be2 50%, #9370db 100%);
+  color: var(--text-color);
+  position: relative;
+  
+  /* Vaporwave grid */
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60%;
+    background-image: 
+      linear-gradient(rgba(255, 113, 206, 0.2) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(1, 205, 254, 0.2) 1px, transparent 1px);
+    background-size: 40px 40px;
+    transform: perspective(500px) rotateX(60deg);
+    transform-origin: center bottom;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  
+  /* Sun/Moon gradient */
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, 
+      rgba(255, 113, 206, 0.8) 0%,
+      rgba(1, 205, 254, 0.6) 30%,
+      rgba(5, 255, 161, 0.4) 60%,
+      transparent 100%);
+    border-radius: 50%;
+    filter: blur(30px);
+    pointer-events: none;
+    animation: vaporwave-sun-pulse 4s ease-in-out infinite;
+  }
+}
+
+/* Input - Dreamy aesthetic */
+.vaporwave-theme .date-input {
+  background: rgba(255, 113, 206, 0.15) !important;
+  backdrop-filter: blur(10px) saturate(150%);
+  border: 2px solid var(--pink-neon) !important;
+  border-radius: 0 !important;
+  padding: 12px 16px !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  color: var(--text-color) !important;
+  text-shadow: 
+    0 0 10px rgba(255, 251, 150, 0.8),
+    0 0 20px rgba(255, 113, 206, 0.5) !important;
+  box-shadow: 
+    0 0 20px rgba(255, 113, 206, 0.5),
+    0 0 40px rgba(1, 205, 254, 0.3),
+    inset 0 0 20px rgba(255, 113, 206, 0.1) !important;
+  transition: all 0.3s ease !important;
+  letter-spacing: 2px;
+  
+  &:hover {
+    border-color: var(--cyan-neon) !important;
+    box-shadow: 
+      0 0 30px rgba(1, 205, 254, 0.7),
+      0 0 50px rgba(255, 113, 206, 0.4),
+      inset 0 0 30px rgba(1, 205, 254, 0.15) !important;
+  }
+  
+  &:focus {
+    border-color: var(--mint-neon) !important;
+    box-shadow: 
+      0 0 40px rgba(5, 255, 161, 0.8),
+      0 0 60px rgba(255, 113, 206, 0.5),
+      inset 0 0 30px rgba(5, 255, 161, 0.2) !important;
+    outline: none !important;
+  }
+  
+  &::placeholder {
+    color: var(--text-muted);
+    text-shadow: 0 0 5px rgba(255, 214, 165, 0.5);
+  }
+}
+
+/* Buttons - Aesthetic style */
+.vaporwave-theme .date-input-btn,
+.vaporwave-theme .theme-btn,
+.vaporwave-theme .nav-btn {
+  background: rgba(1, 205, 254, 0.2) !important;
+  backdrop-filter: blur(8px) saturate(150%);
+  border: 2px solid var(--cyan-neon) !important;
+  border-radius: 0 !important;
+  padding: 10px 18px !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--text-color) !important;
+  text-shadow: 0 0 10px rgba(255, 251, 150, 0.8) !important;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  box-shadow: 
+    0 0 15px rgba(1, 205, 254, 0.5),
+    inset 0 0 15px rgba(1, 205, 254, 0.1) !important;
+  transition: all 0.3s ease !important;
+  cursor: pointer;
+  
+  &:hover {
+    background: rgba(255, 113, 206, 0.3) !important;
+    border-color: var(--pink-neon) !important;
+    text-shadow: 0 0 15px rgba(255, 251, 150, 1) !important;
+    box-shadow: 
+      0 0 25px rgba(255, 113, 206, 0.7),
+      0 0 50px rgba(1, 205, 254, 0.4),
+      inset 0 0 20px rgba(255, 113, 206, 0.2) !important;
+    transform: translateY(-2px);
+  }
+  
+  &:active {
+    transform: translateY(0);
+    box-shadow: 
+      0 0 20px rgba(255, 113, 206, 0.5),
+      inset 0 0 25px rgba(255, 113, 206, 0.3) !important;
+  }
+}
+
+/* Today Button - Bright aesthetic */
+.vaporwave-theme .today-btn {
+  background: linear-gradient(135deg, var(--pink-neon), var(--cyan-neon), var(--mint-neon)) !important;
+  background-size: 200% 200%;
+  border: 2px solid var(--yellow-soft) !important;
+  border-radius: 0 !important;
+  padding: 12px 24px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #000000 !important;
+  text-shadow: 
+    0 0 10px rgba(255, 255, 255, 0.8),
+    1px 1px 0 rgba(255, 251, 150, 0.5) !important;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  box-shadow: 
+    0 0 30px rgba(255, 113, 206, 0.8),
+    0 0 50px rgba(1, 205, 254, 0.6),
+    0 0 70px rgba(5, 255, 161, 0.4),
+    inset 0 0 20px rgba(255, 255, 255, 0.3) !important;
+  animation: vaporwave-gradient-shift 3s ease infinite;
+  
+  &:hover {
+    box-shadow: 
+      0 0 40px rgba(255, 113, 206, 1),
+      0 0 70px rgba(1, 205, 254, 0.8),
+      0 0 100px rgba(5, 255, 161, 0.6),
+      inset 0 0 30px rgba(255, 255, 255, 0.4) !important;
+    transform: translateY(-3px) scale(1.05);
+  }
+}
+
+/* Calendar Container - Dreamy box */
+.vaporwave-theme .calendar-container {
+  background: rgba(185, 103, 255, 0.3) !important;
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 3px solid var(--pink-neon) !important;
+  border-radius: 0 !important;
+  box-shadow: 
+    0 0 40px rgba(255, 113, 206, 0.6),
+    0 0 80px rgba(1, 205, 254, 0.4),
+    0 0 120px rgba(5, 255, 161, 0.2),
+    inset 0 0 50px rgba(255, 113, 206, 0.1) !important;
+  padding: 20px !important;
+  position: relative;
+  overflow: hidden;
+  
+  /* Japanese text decoration */
+  &::before {
+    content: 'ヴェイパーウェイヴ';
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    font-size: 10px;
+    color: rgba(255, 251, 150, 0.5);
+    text-shadow: 0 0 10px rgba(255, 251, 150, 0.8);
+    letter-spacing: 2px;
+    font-family: 'MS Gothic', monospace;
+  }
+  
+  /* Aesthetic text */
+  &::after {
+    content: 'Ａ Ｅ Ｓ Ｔ Ｈ Ｅ Ｔ Ｉ Ｃ';
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 8px;
+    color: rgba(1, 205, 254, 0.5);
+    text-shadow: 0 0 10px rgba(1, 205, 254, 0.8);
+    letter-spacing: 4px;
+  }
+}
+
+/* Calendar Days - Dreamy tiles */
+.vaporwave-theme .calendar-day {
+  background: rgba(255, 113, 206, 0.15) !important;
+  backdrop-filter: blur(8px) saturate(150%);
+  border: 1px solid var(--pink-neon) !important;
+  border-radius: 0 !important;
+  padding: 10px !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--text-color) !important;
+  text-shadow: 0 0 10px rgba(255, 251, 150, 0.8) !important;
+  box-shadow: 
+    0 0 10px rgba(255, 113, 206, 0.3),
+    inset 0 0 10px rgba(255, 113, 206, 0.05) !important;
+  transition: all 0.3s ease !important;
+  cursor: pointer;
+  position: relative;
+  
+  &:hover {
+    background: rgba(1, 205, 254, 0.25) !important;
+    border-color: var(--cyan-neon) !important;
+    color: var(--yellow-soft) !important;
+    text-shadow: 
+      0 0 15px rgba(255, 251, 150, 1),
+      0 0 25px rgba(1, 205, 254, 0.8) !important;
+    box-shadow: 
+      0 0 25px rgba(1, 205, 254, 0.7),
+      0 0 50px rgba(255, 113, 206, 0.4),
+      inset 0 0 20px rgba(1, 205, 254, 0.2) !important;
+    transform: translateY(-3px) scale(1.1);
+  }
+  
+  &.selected {
+    background: linear-gradient(135deg, var(--pink-neon), var(--cyan-neon)) !important;
+    background-size: 200% 200%;
+    border-color: var(--mint-neon) !important;
+    color: #000000 !important;
+    text-shadow: 
+      0 0 10px rgba(255, 255, 255, 0.8),
+      1px 1px 0 rgba(255, 251, 150, 0.5) !important;
+    font-weight: 700 !important;
+    box-shadow: 
+      0 0 30px rgba(255, 113, 206, 0.8),
+      0 0 50px rgba(1, 205, 254, 0.6),
+      inset 0 0 20px rgba(255, 255, 255, 0.3) !important;
+    animation: vaporwave-gradient-shift 3s ease infinite;
+  }
+  
+  &.today {
+    border: 2px solid var(--mint-neon) !important;
+    box-shadow: 
+      0 0 20px rgba(5, 255, 161, 0.8),
+      0 0 40px rgba(5, 255, 161, 0.4),
+      inset 0 0 15px rgba(5, 255, 161, 0.1) !important;
+    font-weight: 700 !important;
+    
+    &::before {
+      content: '▶';
+      position: absolute;
+      left: 2px;
+      color: var(--mint-neon);
+      text-shadow: 0 0 10px rgba(5, 255, 161, 1);
+    }
+    
+    &::after {
+      content: '◀';
+      position: absolute;
+      right: 2px;
+      color: var(--mint-neon);
+      text-shadow: 0 0 10px rgba(5, 255, 161, 1);
+    }
+  }
+  
+  &.disabled {
+    background: rgba(138, 43, 226, 0.1) !important;
+    color: rgba(255, 251, 150, 0.3) !important;
+    text-shadow: none !important;
+    border-color: rgba(255, 113, 206, 0.2) !important;
+    box-shadow: none !important;
+    cursor: not-allowed;
+    opacity: 0.4;
+    
+    &:hover {
+      transform: none;
+      box-shadow: none !important;
+    }
+  }
+}
+
+/* Weekday Headers - Aesthetic style */
+.vaporwave-theme .calendar-weekday {
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  color: var(--cyan-neon) !important;
+  text-shadow: 0 0 10px rgba(1, 205, 254, 0.8) !important;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  padding: 8px !important;
+  background: rgba(1, 205, 254, 0.1);
+  border: 1px solid rgba(1, 205, 254, 0.3);
+}
+
+/* Month/Year Selector - Dreamy dropdown */
+.vaporwave-theme .month-year-selector {
+  background: rgba(255, 113, 206, 0.2) !important;
+  backdrop-filter: blur(10px) saturate(150%);
+  border: 2px solid var(--pink-neon) !important;
+  border-radius: 0 !important;
+  padding: 10px 16px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--text-color) !important;
+  text-shadow: 0 0 10px rgba(255, 251, 150, 0.8) !important;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  box-shadow: 
+    0 0 20px rgba(255, 113, 206, 0.5),
+    inset 0 0 15px rgba(255, 113, 206, 0.1) !important;
+  transition: all 0.3s ease !important;
+  
+  &:hover {
+    border-color: var(--cyan-neon) !important;
+    box-shadow: 
+      0 0 30px rgba(1, 205, 254, 0.7),
+      inset 0 0 20px rgba(1, 205, 254, 0.2) !important;
+  }
+}
+
+/* Animations */
+@keyframes vaporwave-sun-pulse {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes vaporwave-gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Popup Animation */
+.vaporwave-theme .calendar-popup {
+  animation: vaporwave-dreamy-appear 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes vaporwave-dreamy-appear {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Glitch effect on hover */
+@keyframes vaporwave-glitch {
+  0%, 100% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+}
+
+.vaporwave-theme .calendar-day:active {
+  animation: vaporwave-glitch 0.3s;
+}
+
+/* Accessibility */
+.vaporwave-theme *:focus-visible {
+  outline: 2px solid var(--mint-neon);
+  outline-offset: 3px;
+  box-shadow: 0 0 20px rgba(5, 255, 161, 0.8);
+}

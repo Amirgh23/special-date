@@ -185,6 +185,217 @@ export const DEFAULT_THEME: ThemeConfig = {
 };
 
 export const THEMES: ThemePreset[] = [
+  // System & Material Themes
+  {
+    name: 'fluent',
+    displayName: 'Fluent Design',
+    isDark: false,
+    description: 'استایل Windows 11 با Acrylic',
+    preview: '🪟',
+    colors: {
+      primary: '#0078d4',
+      secondary: '#106ebe',
+      accent: '#0086f0',
+      background: '#f3f3f3',
+      text: '#201f1e',
+      gradient: 'linear-gradient(135deg, #0078d4 0%, #106ebe 100%)',
+      shadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+      border: 'rgba(0, 0, 0, 0.08)'
+    },
+    typography: DEFAULT_TYPOGRAPHY,
+    spacing: DEFAULT_SPACING,
+    shadows: DEFAULT_SHADOWS,
+    animations: DEFAULT_ANIMATIONS
+  },
+  {
+    name: 'material',
+    displayName: 'Material Design',
+    isDark: false,
+    description: 'استایل Google Material',
+    preview: '🎨',
+    colors: {
+      primary: '#1976d2',
+      secondary: '#dc004e',
+      accent: '#9c27b0',
+      background: '#fafafa',
+      text: 'rgba(0, 0, 0, 0.87)',
+      gradient: 'linear-gradient(135deg, #1976d2 0%, #dc004e 100%)',
+      shadow: '0 10px 20px rgba(0, 0, 0, 0.19)',
+      border: 'rgba(0, 0, 0, 0.12)'
+    },
+    typography: DEFAULT_TYPOGRAPHY,
+    spacing: DEFAULT_SPACING,
+    shadows: DEFAULT_SHADOWS,
+    animations: DEFAULT_ANIMATIONS
+  },
+  {
+    name: 'material-you',
+    displayName: 'Material You',
+    isDark: false,
+    description: 'Dynamic colors',
+    preview: '🌈',
+    colors: {
+      primary: '#6750a4',
+      secondary: '#625b71',
+      accent: '#7d5260',
+      background: '#fffbfe',
+      text: '#1c1b1f',
+      gradient: 'linear-gradient(135deg, #6750a4 0%, #625b71 100%)',
+      shadow: '0 8px 24px rgba(103, 80, 164, 0.18)',
+      border: 'rgba(103, 80, 164, 0.12)'
+    },
+    typography: DEFAULT_TYPOGRAPHY,
+    spacing: DEFAULT_SPACING,
+    shadows: DEFAULT_SHADOWS,
+    animations: DEFAULT_ANIMATIONS
+  },
+  {
+    name: 'hig',
+    displayName: 'Human Interface',
+    isDark: false,
+    description: 'استایل Apple iOS',
+    preview: '🍎',
+    colors: {
+      primary: '#007aff',
+      secondary: '#5856d6',
+      accent: '#ff9500',
+      background: '#ffffff',
+      text: '#000000',
+      gradient: 'linear-gradient(135deg, #007aff 0%, #5856d6 100%)',
+      shadow: '0 4px 16px rgba(0, 0, 0, 0.15)',
+      border: 'rgba(0, 0, 0, 0.1)'
+    },
+    typography: DEFAULT_TYPOGRAPHY,
+    spacing: DEFAULT_SPACING,
+    shadows: DEFAULT_SHADOWS,
+    animations: DEFAULT_ANIMATIONS
+  },
+  {
+    name: 'neumorphism',
+    displayName: 'Neumorphism',
+    isDark: false,
+    description: 'Soft 3D',
+    preview: '🔘',
+    colors: {
+      primary: '#6366f1',
+      secondary: '#8b5cf6',
+      accent: '#a78bfa',
+      background: '#e0e5ec',
+      text: '#4a5568',
+      gradient: 'linear-gradient(145deg, #6366f1, #8b5cf6)',
+      shadow: '8px 8px 16px #a3b1c6',
+      border: 'transparent'
+    },
+    typography: DEFAULT_TYPOGRAPHY,
+    spacing: DEFAULT_SPACING,
+    shadows: DEFAULT_SHADOWS,
+    animations: DEFAULT_ANIMATIONS
+  },
+  {
+    name: 'claymorphism',
+    displayName: 'Claymorphism',
+    isDark: false,
+    description: 'Clay-like',
+    preview: '🎭',
+    colors: {
+      primary: '#ff6b6b',
+      secondary: '#4ecdc4',
+      accent: '#ffe66d',
+      background: '#f7f7f7',
+      text: '#2d3436',
+      gradient: 'linear-gradient(145deg, #ff6b6b, #4ecdc4)',
+      shadow: '8px 8px 16px rgba(0, 0, 0, 0.25)',
+      border: 'transparent'
+    },
+    typography: DEFAULT_TYPOGRAPHY,
+    spacing: DEFAULT_SPACING,
+    shadows: DEFAULT_SHADOWS,
+    animations: DEFAULT_ANIMATIONS
+  },
+  {
+    name: 'synthwave',
+    displayName: 'Synthwave',
+    isDark: true,
+    description: '80s sunset',
+    preview: '🌆',
+    colors: {
+      primary: '#ff006e',
+      secondary: '#8338ec',
+      accent: '#ffbe0b',
+      background: '#0a0e27',
+      text: '#f72585',
+      gradient: 'linear-gradient(135deg, #ff006e 0%, #8338ec 100%)',
+      shadow: '0 0 40px rgba(255, 0, 110, 0.6)',
+      border: 'rgba(255, 0, 110, 0.3)'
+    },
+    typography: DEFAULT_TYPOGRAPHY,
+    spacing: DEFAULT_SPACING,
+    shadows: DEFAULT_DARK_SHADOWS,
+    animations: DEFAULT_ANIMATIONS
+  },
+  {
+    name: 'cyberpunk',
+    displayName: 'Cyberpunk',
+    isDark: true,
+    description: 'Glitch effects',
+    preview: '🤖',
+    colors: {
+      primary: '#00ffff',
+      secondary: '#ff0055',
+      accent: '#ffff00',
+      background: '#0d0221',
+      text: '#00ffff',
+      gradient: 'linear-gradient(135deg, #00ffff 0%, #ff0055 100%)',
+      shadow: '0 0 50px rgba(0, 255, 255, 0.6)',
+      border: 'rgba(0, 255, 255, 0.3)'
+    },
+    typography: DEFAULT_TYPOGRAPHY,
+    spacing: DEFAULT_SPACING,
+    shadows: DEFAULT_DARK_SHADOWS,
+    animations: DEFAULT_ANIMATIONS
+  },
+  {
+    name: 'vaporwave',
+    displayName: 'Vaporwave',
+    isDark: true,
+    description: 'A E S T H E T I C',
+    preview: '🌸',
+    colors: {
+      primary: '#ff71ce',
+      secondary: '#01cdfe',
+      accent: '#05ffa1',
+      background: '#b967ff',
+      text: '#fffb96',
+      gradient: 'linear-gradient(135deg, #ff71ce 0%, #01cdfe 100%)',
+      shadow: '0 0 40px rgba(255, 113, 206, 0.6)',
+      border: 'rgba(255, 113, 206, 0.5)'
+    },
+    typography: DEFAULT_TYPOGRAPHY,
+    spacing: DEFAULT_SPACING,
+    shadows: DEFAULT_DARK_SHADOWS,
+    animations: DEFAULT_ANIMATIONS
+  },
+  {
+    name: 'y2k',
+    displayName: 'Y2K',
+    isDark: true,
+    description: 'Chrome millennium',
+    preview: '💿',
+    colors: {
+      primary: '#c0c0c0',
+      secondary: '#00ff00',
+      accent: '#ff00ff',
+      background: '#000000',
+      text: '#00ff00',
+      gradient: 'linear-gradient(180deg, #e8e8e8 0%, #c0c0c0 50%, #a0a0a0 100%)',
+      shadow: '0 0 20px rgba(0, 255, 0, 0.8)',
+      border: 'rgba(192, 192, 192, 0.3)'
+    },
+    typography: DEFAULT_TYPOGRAPHY,
+    spacing: DEFAULT_SPACING,
+    shadows: DEFAULT_DARK_SHADOWS,
+    animations: DEFAULT_ANIMATIONS
+  },
   {
     name: 'scifi',
     displayName: 'Sci-Fi',

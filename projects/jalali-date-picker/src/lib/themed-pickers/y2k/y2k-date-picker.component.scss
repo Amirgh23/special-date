@@ -1,0 +1,15 @@
+/**
+ * Y2K Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/y2k-theme';
+
+/* Additional Y2K Specific Styles */
+.jalali-date-picker.y2k-theme {
+  /* Custom overrides here */
+}

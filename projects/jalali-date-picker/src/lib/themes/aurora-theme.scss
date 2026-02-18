@@ -1,27 +1,32 @@
-/* Aurora theme with green/purple gradient inspired by northern lights */
+/* Aurora Theme - Inspired by Northern Lights
+ * Based on research from CSS Aurora effects and gradient animations
+ * Features: Multi-layer animated gradients, ethereal glow, flowing colors
+ */
 
 [data-theme="aurora"],
 .aurora-theme {
-  --primary-color: #34d399;
-  --secondary-color: #60a5fa;
-  --accent-color: #a78bfa;
-  --background: #071427;
-  --background-light: #0f1e35;
+  /* Color Palette - Aurora Borealis colors */
+  --primary-color: #13FFAA;      // Bright aurora green
+  --secondary-color: #60a5fa;    // Sky blue
+  --accent-color: #a78bfa;       // Purple aurora
+  --accent-pink: #f472b6;        // Pink aurora
+  --background: #05051f;         // Deep night sky
+  --background-light: #0a0a2e;   // Lighter night
   --text-color: #e5e7eb;
   --text-muted: #9ca3af;
-  --border-color: rgba(96, 165, 250, 0.22);
+  --border-color: rgba(19, 255, 170, 0.15);
   
   /* Typography */
-  --font-family: 'Vazirmatn', 'Segoe UI', system-ui, sans-serif;
+  --font-family: 'Vazirmatn', 'Inter', system-ui, sans-serif;
   --font-size-base: 16px;
   --font-size-sm: 14px;
   --font-size-lg: 18px;
-  --font-size-xl: 20px;
+  --font-size-xl: 22px;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-bold: 700;
   --line-height: 1.6;
-  --letter-spacing: 0;
+  --letter-spacing: 0.3px;
   
   /* Spacing */
   --spacing-xs: 4px;
@@ -31,36 +36,33 @@
   --spacing-xl: 32px;
   
   /* Border radius */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
   
   /* Transitions */
-  --transition-fast: 0.15s;
-  --transition-normal: 0.3s;
-  --transition-slow: 0.5s;
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
   
-  /* Shadows */
-  --shadow-sm: 0 4px 12px rgba(52, 211, 153, 0.1);
-  --shadow-md: 0 10px 40px rgba(52, 211, 153, 0.15);
-  --shadow-lg: 0 20px 60px rgba(52, 211, 153, 0.2);
-  
-  /* Custom Scrollbar */
-  --scrollbar-bg: #071427;
-  --scrollbar-thumb: rgba(52, 211, 153, 0.5);
-  --scrollbar-thumb-hover: rgba(52, 211, 153, 0.8);
-  --scrollbar-track: rgba(15, 30, 53, 0.8);
+  /* Shadows with aurora glow */
+  --shadow-sm: 0 4px 12px rgba(19, 255, 170, 0.1);
+  --shadow-md: 0 10px 40px rgba(19, 255, 170, 0.15);
+  --shadow-lg: 0 20px 60px rgba(19, 255, 170, 0.2);
+  --shadow-aurora: 0 0 40px rgba(19, 255, 170, 0.3), 0 0 80px rgba(167, 139, 250, 0.2);
   
   .calendar-container {
-    background: linear-gradient(135deg, rgba(7, 20, 39, 0.95), rgba(15, 30, 53, 0.95));
+    background: var(--background);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-aurora);
     position: relative;
     overflow: hidden;
     font-family: var(--font-family);
+    padding: var(--spacing-lg);
     
+    /* Aurora background layers - simulating northern lights */
     &::before {
       content: '';
       position: absolute;
@@ -68,160 +70,357 @@
       left: -50%;
       width: 200%;
       height: 200%;
-      background: radial-gradient(circle, rgba(52, 211, 153, 0.1) 0%, transparent 70%);
-      animation: aurora-wave 8s ease-in-out infinite;
+      background: 
+        radial-gradient(ellipse at 30% 20%, rgba(19, 255, 170, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 60%, rgba(167, 139, 250, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(96, 165, 250, 0.1) 0%, transparent 50%);
+      animation: aurora-wave 15s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    /* Second aurora layer for depth */
+    &::after {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -30%;
+      width: 160%;
+      height: 160%;
+      background: 
+        radial-gradient(ellipse at 60% 40%, rgba(244, 114, 182, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 70%, rgba(19, 255, 170, 0.1) 0%, transparent 50%);
+      animation: aurora-wave-reverse 20s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    > * {
+      position: relative;
+      z-index: 1;
     }
   }
   
+  /* Aurora wave animations */
   @keyframes aurora-wave {
     0%, 100% {
-      transform: translate(0, 0) rotate(0deg);
+      transform: translate(0, 0) rotate(0deg) scale(1);
+      opacity: 1;
+    }
+    25% {
+      transform: translate(5%, 5%) rotate(90deg) scale(1.05);
+      opacity: 0.9;
+    }
+    50% {
+      transform: translate(10%, -5%) rotate(180deg) scale(1.1);
+      opacity: 0.8;
+    }
+    75% {
+      transform: translate(-5%, 10%) rotate(270deg) scale(1.05);
+      opacity: 0.9;
+    }
+  }
+  
+  @keyframes aurora-wave-reverse {
+    0%, 100% {
+      transform: translate(0, 0) rotate(0deg) scale(1);
+      opacity: 0.8;
     }
     33% {
-      transform: translate(10%, 10%) rotate(120deg);
+      transform: translate(-8%, 8%) rotate(-120deg) scale(1.08);
+      opacity: 0.7;
     }
     66% {
-      transform: translate(-10%, 10%) rotate(240deg);
+      transform: translate(8%, -8%) rotate(-240deg) scale(1.12);
+      opacity: 0.6;
     }
   }
   
   .calendar-popup {
-    background: linear-gradient(135deg, rgba(7, 20, 39, 0.98), rgba(15, 30, 53, 0.98));
+    background: rgba(5, 5, 31, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-aurora);
     font-family: var(--font-family);
+    overflow: hidden;
+    
+    /* Subtle aurora glow on popup */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--primary-color) 20%,
+        var(--accent-color) 50%,
+        var(--secondary-color) 80%,
+        transparent 100%
+      );
+      background-size: 200% 100%;
+      animation: aurora-shimmer 4s linear infinite;
+    }
+  }
+  
+  @keyframes aurora-shimmer {
+    0% {
+      background-position: -100% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
   }
   
   .date-input {
-    background: var(--background-light);
+    background: rgba(10, 10, 46, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
     color: var(--text-color);
     font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    padding: var(--spacing-md);
+    transition: all var(--transition-normal);
     
     &:focus {
       border-color: var(--primary-color);
-      box-shadow: 0 0 15px rgba(52, 211, 153, 0.3);
+      box-shadow: 
+        0 0 20px rgba(19, 255, 170, 0.3),
+        0 0 40px rgba(19, 255, 170, 0.1);
+      outline: none;
+      background: rgba(10, 10, 46, 0.8);
+    }
+    
+    &::placeholder {
+      color: var(--text-muted);
     }
   }
   
   .calendar-day {
-    background: rgba(15, 30, 53, 0.6);
+    background: rgba(10, 10, 46, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
     color: var(--text-color);
-    backdrop-filter: blur(10px);
-    transition: all var(--transition-normal);
     font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
     
-    &:hover {
-      background: rgba(52, 211, 153, 0.15);
+    /* Aurora glow effect on hover */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: radial-gradient(
+        circle,
+        rgba(19, 255, 170, 0.3) 0%,
+        rgba(167, 139, 250, 0.2) 50%,
+        transparent 70%
+      );
+      transform: translate(-50%, -50%);
+      transition: all var(--transition-normal);
+      border-radius: 50%;
+    }
+    
+    &:hover:not(.other-month):not(.header) {
+      background: rgba(19, 255, 170, 0.15);
       border-color: var(--primary-color);
-      box-shadow: 0 0 15px rgba(52, 211, 153, 0.3);
+      box-shadow: 
+        0 0 20px rgba(19, 255, 170, 0.4),
+        0 0 40px rgba(167, 139, 250, 0.2);
+      transform: translateY(-3px) scale(1.05);
+      
+      &::before {
+        width: 150%;
+        height: 150%;
+      }
+    }
+    
+    &.header {
+      background: transparent;
+      border: none;
+      color: var(--primary-color);
+      font-weight: var(--font-weight-bold);
+      font-size: var(--font-size-sm);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px rgba(19, 255, 170, 0.5);
+    }
+    
+    &.other-month {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+      opacity: 0.3;
     }
   }
   
   .theme-btn,
   .date-input-btn,
   .nav-btn {
-    background: rgba(15, 30, 53, 0.6);
+    background: rgba(10, 10, 46, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
     color: var(--text-color);
     font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    padding: var(--spacing-sm) var(--spacing-md);
+    transition: all var(--transition-normal);
     
     &:hover {
-      background: rgba(52, 211, 153, 0.15);
+      background: rgba(19, 255, 170, 0.15);
       border-color: var(--primary-color);
+      box-shadow: 0 0 15px rgba(19, 255, 170, 0.3);
+      transform: translateY(-2px);
+    }
+    
+    &:active {
+      transform: translateY(0);
     }
   }
   
   .today-btn {
     background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-    color: white;
     border: none;
     border-radius: var(--radius-sm);
+    color: var(--background);
     font-family: var(--font-family);
-    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    box-shadow: 
+      0 4px 15px rgba(19, 255, 170, 0.4),
+      0 0 30px rgba(19, 255, 170, 0.2);
+    transition: all var(--transition-normal);
     
     &:hover {
-      box-shadow: 0 0 20px rgba(52, 211, 153, 0.5);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 
+        0 6px 25px rgba(19, 255, 170, 0.6),
+        0 0 50px rgba(167, 139, 250, 0.3);
     }
   }
   
   .selected {
     background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-    border-color: var(--secondary-color);
-    box-shadow: 0 0 20px rgba(52, 211, 153, 0.5);
+    color: var(--background);
+    border-color: var(--primary-color);
+    box-shadow: 
+      0 0 25px rgba(19, 255, 170, 0.6),
+      0 0 50px rgba(167, 139, 250, 0.3);
+    font-weight: var(--font-weight-bold);
+    transform: scale(1.05);
+    animation: aurora-pulse 2s ease-in-out infinite;
+  }
+  
+  @keyframes aurora-pulse {
+    0%, 100% {
+      box-shadow: 
+        0 0 25px rgba(19, 255, 170, 0.6),
+        0 0 50px rgba(167, 139, 250, 0.3);
+    }
+    50% {
+      box-shadow: 
+        0 0 35px rgba(19, 255, 170, 0.8),
+        0 0 70px rgba(167, 139, 250, 0.5);
+    }
   }
   
   .today {
     border: 2px solid var(--secondary-color);
-    box-shadow: 0 0 10px rgba(96, 165, 250, 0.4);
+    background: rgba(96, 165, 250, 0.15);
+    box-shadow: 
+      0 0 15px rgba(96, 165, 250, 0.4),
+      inset 0 0 15px rgba(96, 165, 250, 0.1);
+    font-weight: var(--font-weight-bold);
   }
   
   .holiday {
     background: rgba(167, 139, 250, 0.2);
     border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(167, 139, 250, 0.3);
   }
   
   .official-holiday {
-    background: rgba(52, 211, 153, 0.2);
+    background: rgba(19, 255, 170, 0.2);
     border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(19, 255, 170, 0.3);
   }
   
   .holiday-dot {
     background: var(--accent-color);
+    box-shadow: 0 0 8px var(--accent-color);
+    width: 6px;
+    height: 6px;
   }
   
   .current-month,
   .current-year {
+    font-family: var(--font-family);
+    font-size: var(--font-size-xl);
     font-weight: var(--font-weight-bold);
     color: var(--text-color);
+    text-shadow: 
+      0 0 20px rgba(19, 255, 170, 0.6),
+      0 0 40px rgba(167, 139, 250, 0.3);
+    animation: aurora-text-glow 4s ease-in-out infinite;
+  }
+  
+  @keyframes aurora-text-glow {
+    0%, 100% {
+      text-shadow: 
+        0 0 20px rgba(19, 255, 170, 0.6),
+        0 0 40px rgba(167, 139, 250, 0.3);
+    }
+    50% {
+      text-shadow: 
+        0 0 30px rgba(19, 255, 170, 0.8),
+        0 0 60px rgba(167, 139, 250, 0.5);
+    }
   }
   
   /* Aurora scrollbar */
   ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+    width: 12px;
+    height: 12px;
+    background: var(--background);
   }
   
   ::-webkit-scrollbar-track {
-    background: var(--scrollbar-track);
-    border-radius: var(--radius-sm);
+    background: rgba(10, 10, 46, 0.6);
     border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
   }
   
   ::-webkit-scrollbar-thumb {
-    background: var(--scrollbar-thumb);
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
     border-radius: var(--radius-sm);
+    box-shadow: 0 0 10px rgba(19, 255, 170, 0.5);
     
     &:hover {
-      background: var(--scrollbar-thumb-hover);
-      box-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
+      box-shadow: 0 0 20px rgba(19, 255, 170, 0.8);
     }
-  }
-  
-  ::-webkit-scrollbar-corner {
-    background: var(--scrollbar-bg);
   }
   
   /* Firefox scrollbar */
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-  }
-  
-  /* Theme panel scrollbar */
-  .theme-panel {
-    &::-webkit-scrollbar {
-      width: 6px;
-    }
-    
-    &::-webkit-scrollbar-thumb {
-      background: var(--scrollbar-thumb);
-      border-radius: 3px;
-    }
+    scrollbar-color: var(--primary-color) rgba(10, 10, 46, 0.6);
   }
 }

@@ -1,0 +1,15 @@
+/**
+ * Swiss Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/swiss-theme';
+
+/* Additional Swiss Specific Styles */
+.jalali-date-picker.swiss-theme {
+  /* Custom overrides here */
+}

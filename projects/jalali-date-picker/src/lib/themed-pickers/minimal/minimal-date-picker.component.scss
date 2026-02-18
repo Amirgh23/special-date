@@ -1,0 +1,15 @@
+/**
+ * Minimal Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/minimal-theme';
+
+/* Additional Minimal Specific Styles */
+.jalali-date-picker.minimal-theme {
+  /* Custom overrides here */
+}

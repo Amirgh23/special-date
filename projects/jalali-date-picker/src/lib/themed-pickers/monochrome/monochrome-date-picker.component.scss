@@ -1,0 +1,15 @@
+/**
+ * Monochrome Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/monochrome-theme';
+
+/* Additional Monochrome Specific Styles */
+.jalali-date-picker.monochrome-theme {
+  /* Custom overrides here */
+}

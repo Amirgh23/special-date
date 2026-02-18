@@ -1,6 +1,7 @@
 # Files to ignore when publishing to npm
 
 # Source files
+projects/
 src/
 *.ts
 !*.d.ts
@@ -12,6 +13,7 @@ test/
 tests/
 __tests__/
 coverage/
+vitest.config.ts
 
 # Build files
 tsconfig.json
@@ -31,6 +33,7 @@ docs/
 *.swp
 *.swo
 *~
+.editorconfig
 
 # OS
 .DS_Store
@@ -60,3 +63,9 @@ yarn.lock
 .env
 .env.local
 .env.*.local
+.prettierrc
+.angular/
+
+# Scripts
+*.js
+!dist/**/*.js

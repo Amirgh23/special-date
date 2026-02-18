@@ -12,6 +12,9 @@ export * from './lib/components/theme-selector/theme-selector.component';
 export * from './lib/components/color-picker/color-picker.component';
 export * from './lib/components/day-info-modal/day-info-modal.component';
 
+// Themed Components (NEW - هر تم یک کامپوننت مستقل)
+export * from './lib/themed-pickers';
+
 // Services
 export * from './lib/core/services/jalali-date.service';
 export * from './lib/core/services/theme.service';

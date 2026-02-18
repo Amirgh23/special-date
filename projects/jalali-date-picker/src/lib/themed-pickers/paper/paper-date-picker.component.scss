@@ -1,0 +1,15 @@
+/**
+ * Paper Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/paper-theme';
+
+/* Additional Paper Specific Styles */
+.jalali-date-picker.paper-theme {
+  /* Custom overrides here */
+}

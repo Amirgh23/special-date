@@ -67,8 +67,8 @@
 
 ```bash
 # Clone کردن repository
-git clone https://github.com/username/date-ng-jalali.git
-cd date-ng-jalali
+git clone https://github.com/your-username/jalali-date-picker.git
+cd jalali-date-picker
 
 # نصب dependencies
 npm install
@@ -210,8 +210,8 @@ interface tc {}
 ```bash
 # Fork کردن repository در GitHub
 # سپس clone کردن fork خود
-git clone https://github.com/your-username/date-ng-jalali.git
-cd date-ng-jalali
+git clone https://github.com/your-username/jalali-date-picker.git
+cd jalali-date-picker
 ```
 
 ### 2. ایجاد Branch

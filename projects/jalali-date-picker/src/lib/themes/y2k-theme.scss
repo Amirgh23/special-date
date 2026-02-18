@@ -1,0 +1,378 @@
+/**
+ * Y2K Theme - Early 2000s Millennium Aesthetic
+ * Chrome, Matrix green, Metallic effects, Old tech vibes
+ */
+
+.y2k-theme {
+  /* Color Variables */
+  --primary-color: #c0c0c0;
+  --secondary-color: #00ff00;
+  --accent-color: #ff00ff;
+  --background-color: #000000;
+  --background-light: #1a1a1a;
+  --text-color: #00ff00;
+  --text-muted: #008800;
+  --border-color: rgba(192, 192, 192, 0.3);
+  --chrome-light: #e8e8e8;
+  --chrome-dark: #808080;
+  --matrix-green: #00ff00;
+  --cyber-magenta: #ff00ff;
+  
+  font-family: 'Tahoma', 'Arial', 'MS Sans Serif', sans-serif;
+  background: #000000;
+  color: var(--text-color);
+  position: relative;
+  
+  /* Matrix rain effect background */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 255, 0, 0.03) 2px,
+        rgba(0, 255, 0, 0.03) 4px
+      );
+    pointer-events: none;
+    animation: y2k-matrix-scroll 20s linear infinite;
+  }
+}
+
+/* Input - Chrome metallic style */
+.y2k-theme .date-input {
+  background: linear-gradient(180deg, #e8e8e8 0%, #c0c0c0 50%, #a0a0a0 100%) !important;
+  border: 2px solid #808080 !important;
+  border-top-color: #ffffff !important;
+  border-left-color: #ffffff !important;
+  border-radius: 3px !important;
+  padding: 8px 12px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #000000 !important;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 
+    inset 1px 1px 2px rgba(0, 0, 0, 0.3),
+    0 0 10px rgba(0, 255, 0, 0.3) !important;
+  transition: all 0.2s !important;
+  
+  &:hover {
+    box-shadow: 
+      inset 1px 1px 2px rgba(0, 0, 0, 0.3),
+      0 0 15px rgba(0, 255, 0, 0.5) !important;
+  }
+  
+  &:focus {
+    background: linear-gradient(180deg, #ffffff 0%, #e0e0e0 50%, #c0c0c0 100%) !important;
+    box-shadow: 
+      inset 1px 1px 2px rgba(0, 0, 0, 0.2),
+      0 0 20px rgba(0, 255, 0, 0.7),
+      0 0 30px rgba(255, 0, 255, 0.3) !important;
+    outline: none !important;
+  }
+}
+
+/* Buttons - Chrome 3D style */
+.y2k-theme .date-input-btn,
+.y2k-theme .theme-btn,
+.y2k-theme .nav-btn {
+  background: linear-gradient(180deg, #f0f0f0 0%, #c0c0c0 50%, #a0a0a0 100%) !important;
+  border: 2px solid #808080 !important;
+  border-top-color: #ffffff !important;
+  border-left-color: #ffffff !important;
+  border-bottom-color: #404040 !important;
+  border-right-color: #404040 !important;
+  border-radius: 3px !important;
+  padding: 6px 14px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #000000 !important;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  transition: all 0.1s !important;
+  cursor: pointer;
+  
+  &:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #d0d0d0 50%, #b0b0b0 100%) !important;
+    box-shadow: 
+      0 2px 6px rgba(0, 0, 0, 0.6),
+      0 0 15px rgba(0, 255, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+  
+  &:active {
+    background: linear-gradient(180deg, #a0a0a0 0%, #c0c0c0 50%, #e0e0e0 100%) !important;
+    border-top-color: #404040 !important;
+    border-left-color: #404040 !important;
+    border-bottom-color: #ffffff !important;
+    border-right-color: #ffffff !important;
+    box-shadow: 
+      inset 0 2px 4px rgba(0, 0, 0, 0.4),
+      0 0 10px rgba(0, 255, 0, 0.3) !important;
+    transform: translateY(1px);
+  }
+}
+
+/* Today Button - Matrix green glow */
+.y2k-theme .today-btn {
+  background: linear-gradient(180deg, #00ff00 0%, #00cc00 50%, #009900 100%) !important;
+  border: 2px solid #00ff00 !important;
+  border-radius: 3px !important;
+  padding: 8px 18px !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  color: #000000 !important;
+  text-shadow: 
+    0 0 5px rgba(0, 255, 0, 0.8),
+    1px 1px 0 rgba(255, 255, 255, 0.5) !important;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: 
+    0 0 20px rgba(0, 255, 0, 0.8),
+    0 0 40px rgba(0, 255, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+  animation: y2k-pulse 2s ease-in-out infinite;
+  
+  &:hover {
+    background: linear-gradient(180deg, #00ff00 0%, #00ff00 50%, #00cc00 100%) !important;
+    box-shadow: 
+      0 0 30px rgba(0, 255, 0, 1),
+      0 0 60px rgba(0, 255, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+  }
+}
+
+/* Calendar Container - Chrome frame */
+.y2k-theme .calendar-container {
+  background: linear-gradient(180deg, #1a1a1a 0%, #000000 100%) !important;
+  border: 3px solid #808080 !important;
+  border-top-color: #ffffff !important;
+  border-left-color: #ffffff !important;
+  border-bottom-color: #404040 !important;
+  border-right-color: #404040 !important;
+  border-radius: 5px !important;
+  box-shadow: 
+    0 0 30px rgba(0, 255, 0, 0.5),
+    0 0 60px rgba(255, 0, 255, 0.3),
+    inset 0 0 50px rgba(0, 255, 0, 0.05) !important;
+  padding: 16px !important;
+  position: relative;
+  
+  /* Chrome reflection */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    right: 3px;
+    height: 30%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+    border-radius: 3px 3px 0 0;
+    pointer-events: none;
+  }
+  
+  /* Matrix code effect */
+  &::after {
+    content: '01001101 01000001 01010100 01010010 01001001 01011000';
+    position: absolute;
+    bottom: 5px;
+    left: 10px;
+    font-size: 6px;
+    color: rgba(0, 255, 0, 0.3);
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+  }
+}
+
+/* Calendar Days - Metallic tiles */
+.y2k-theme .calendar-day {
+  background: linear-gradient(135deg, #e0e0e0 0%, #c0c0c0 50%, #a0a0a0 100%) !important;
+  border: 1px solid #808080 !important;
+  border-top-color: #ffffff !important;
+  border-left-color: #ffffff !important;
+  border-radius: 2px !important;
+  padding: 8px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #000000 !important;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  transition: all 0.15s !important;
+  cursor: pointer;
+  position: relative;
+  
+  &:hover {
+    background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 50%, #c0c0c0 100%) !important;
+    box-shadow: 
+      0 2px 6px rgba(0, 0, 0, 0.5),
+      0 0 15px rgba(0, 255, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+    transform: translateY(-2px) scale(1.05);
+  }
+  
+  &:active {
+    background: linear-gradient(135deg, #a0a0a0 0%, #c0c0c0 50%, #e0e0e0 100%) !important;
+    box-shadow: 
+      inset 0 2px 4px rgba(0, 0, 0, 0.4),
+      0 0 10px rgba(0, 255, 0, 0.4) !important;
+    transform: translateY(0) scale(1);
+  }
+  
+  &.selected {
+    background: linear-gradient(135deg, #00ff00 0%, #00cc00 50%, #009900 100%) !important;
+    border-color: #00ff00 !important;
+    color: #000000 !important;
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.8) !important;
+    font-weight: 900 !important;
+    box-shadow: 
+      0 0 20px rgba(0, 255, 0, 0.8),
+      0 0 40px rgba(0, 255, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+  }
+  
+  &.today {
+    border: 2px solid var(--cyber-magenta) !important;
+    box-shadow: 
+      0 0 15px rgba(255, 0, 255, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+    
+    &::before {
+      content: '>';
+      position: absolute;
+      left: 2px;
+      color: var(--cyber-magenta);
+      font-weight: 900;
+    }
+    
+    &::after {
+      content: '<';
+      position: absolute;
+      right: 2px;
+      color: var(--cyber-magenta);
+      font-weight: 900;
+    }
+  }
+  
+  &.disabled {
+    background: linear-gradient(135deg, #606060 0%, #505050 50%, #404040 100%) !important;
+    color: #808080 !important;
+    text-shadow: none !important;
+    opacity: 0.5;
+    cursor: not-allowed;
+    
+    &:hover {
+      transform: none;
+      box-shadow: 
+        0 1px 3px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+    }
+  }
+}
+
+/* Weekday Headers - Matrix style */
+.y2k-theme .calendar-weekday {
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  color: var(--matrix-green) !important;
+  text-shadow: 0 0 8px rgba(0, 255, 0, 0.8) !important;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 8px !important;
+  background: rgba(0, 255, 0, 0.05);
+  border: 1px solid rgba(0, 255, 0, 0.2);
+  border-radius: 2px;
+}
+
+/* Month/Year Selector - Chrome dropdown */
+.y2k-theme .month-year-selector {
+  background: linear-gradient(180deg, #e8e8e8 0%, #c0c0c0 50%, #a0a0a0 100%) !important;
+  border: 2px solid #808080 !important;
+  border-top-color: #ffffff !important;
+  border-left-color: #ffffff !important;
+  border-radius: 3px !important;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #000000 !important;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5) !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  transition: all 0.2s !important;
+  
+  &:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #d0d0d0 50%, #b0b0b0 100%) !important;
+    box-shadow: 
+      0 2px 6px rgba(0, 0, 0, 0.6),
+      0 0 15px rgba(0, 255, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+}
+
+/* Animations */
+@keyframes y2k-pulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 20px rgba(0, 255, 0, 0.8),
+      0 0 40px rgba(0, 255, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  50% {
+    box-shadow: 
+      0 0 30px rgba(0, 255, 0, 1),
+      0 0 60px rgba(0, 255, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+}
+
+@keyframes y2k-matrix-scroll {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+
+/* Popup Animation */
+.y2k-theme .calendar-popup {
+  animation: y2k-chrome-appear 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes y2k-chrome-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) rotateX(-10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateX(0);
+  }
+}
+
+/* Chrome reflection effect */
+.y2k-theme .calendar-day::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+  border-radius: 2px 2px 0 0;
+  pointer-events: none;
+}
+
+/* Accessibility */
+.y2k-theme *:focus-visible {
+  outline: 2px solid var(--matrix-green);
+  outline-offset: 2px;
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.8);
+}

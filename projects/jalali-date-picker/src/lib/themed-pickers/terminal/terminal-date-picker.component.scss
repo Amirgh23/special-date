@@ -1,0 +1,15 @@
+/**
+ * Terminal Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/terminal-theme';
+
+/* Additional Terminal Specific Styles */
+.jalali-date-picker.terminal-theme {
+  /* Custom overrides here */
+}

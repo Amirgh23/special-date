@@ -1,0 +1,15 @@
+/**
+ * Vintage Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/vintage-theme';
+
+/* Additional Vintage Specific Styles */
+.jalali-date-picker.vintage-theme {
+  /* Custom overrides here */
+}

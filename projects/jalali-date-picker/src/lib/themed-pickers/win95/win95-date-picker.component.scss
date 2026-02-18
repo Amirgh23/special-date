@@ -1,0 +1,15 @@
+/**
+ * Windows 95 Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/win95-theme';
+
+/* Additional Windows 95 Specific Styles */
+.jalali-date-picker.win95-theme {
+  /* Custom overrides here */
+}

@@ -1,59 +1,297 @@
-/* Desert theme with earthy and warm colors */
+/* Desert Theme - Inspired by Sand Dunes and Warm Earth Tones
+ * Based on research from desert color palettes and sand textures
+ * Features: Warm gradients, sand texture, earth tones, heat shimmer
+ */
 
-[data-theme="desert"] {
-  --primary-color: #b45309;
-  --secondary-color: #d97706;
-  --accent-color: #84cc16;
-  --background: #fffbeb;
-  --background-light: #fef3c7;
-  --text-color: #451a03;
-  --text-muted: #78350f;
-  --border-color: #fde68a;
+[data-theme="desert"],
+.desert-theme {
+  /* Color Palette - Desert colors */
+  --primary-color: #d97706;      // Golden sand
+  --secondary-color: #f59e0b;    // Bright sand
+  --accent-color: #84cc16;       // Desert plant green
+  --terracotta: #c2410c;         // Terracotta red
+  --background: #fffbeb;         // Light sand
+  --background-light: #fef3c7;   // Lighter sand
+  --background-dark: #fde68a;    // Darker sand
+  --text-color: #451a03;         // Dark brown
+  --text-muted: #78350f;         // Medium brown
+  --border-color: #fcd34d;
+  
+  /* Typography - Warm and organic */
+  --font-family: 'Vazirmatn', 'Nunito', 'Quicksand', sans-serif;
+  --font-size-base: 16px;
+  --font-size-sm: 14px;
+  --font-size-lg: 18px;
+  --font-size-xl: 22px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-height: 1.6;
+  --letter-spacing: 0.2px;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  /* Border radius - Soft like sand dunes */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  
+  /* Transitions - Slow like desert heat */
+  --transition-fast: 0.3s ease-out;
+  --transition-normal: 0.5s ease-out;
+  --transition-slow: 0.8s ease-out;
+  
+  /* Shadows - Warm and soft */
+  --shadow-sm: 0 4px 12px rgba(217, 119, 6, 0.12);
+  --shadow-md: 0 10px 30px rgba(217, 119, 6, 0.16);
+  --shadow-lg: 0 20px 50px rgba(217, 119, 6, 0.2);
   
   .calendar-container {
-    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    background: 
+      linear-gradient(135deg, var(--background) 0%, var(--background-light) 50%, var(--background-dark) 100%);
     border: 2px solid var(--border-color);
-    border-radius: 16px;
-    box-shadow: 0 12px 36px rgba(180, 83, 9, 0.16);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
     position: relative;
+    overflow: hidden;
+    font-family: var(--font-family);
+    padding: var(--spacing-lg);
     
+    /* Sand texture overlay */
     &::before {
-      content: '🏜️';
+      content: '';
       position: absolute;
-      top: 10px;
-      right: 10px;
-      font-size: 24px;
-      opacity: 0.25;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(217, 119, 6, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 60% 70%, rgba(217, 119, 6, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 80% 20%, rgba(217, 119, 6, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px, 80px 80px, 100px 100px;
+      pointer-events: none;
+      opacity: 0.5;
+      z-index: 0;
+    }
+    
+    /* Heat shimmer effect */
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      background: linear-gradient(
+        0deg,
+        transparent 0%,
+        rgba(245, 158, 11, 0.05) 50%,
+        transparent 100%
+      );
+      animation: heat-shimmer 4s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    > * {
+      position: relative;
+      z-index: 1;
+    }
+  }
+  
+  /* Heat shimmer animation */
+  @keyframes heat-shimmer {
+    0%, 100% {
+      transform: translateY(0) scaleY(1);
+      opacity: 0.3;
+    }
+    50% {
+      transform: translateY(-10px) scaleY(1.1);
+      opacity: 0.5;
+    }
+  }
+  
+  /* Sand wave animation */
+  @keyframes sand-wave {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
     }
   }
   
   .calendar-popup {
     background: var(--background);
     border: 2px solid var(--border-color);
-    box-shadow: 0 16px 48px rgba(180, 83, 9, 0.2);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    font-family: var(--font-family);
+    position: relative;
+    overflow: hidden;
+    
+    /* Dune pattern on top */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(
+        90deg,
+        var(--primary-color) 0%,
+        var(--secondary-color) 50%,
+        var(--primary-color) 100%
+      );
+      background-size: 200% 100%;
+      animation: sand-wave 6s ease-in-out infinite;
+    }
   }
   
   .date-input {
     background: white;
     border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
     color: var(--text-color);
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    padding: var(--spacing-md);
+    box-shadow: 
+      inset 0 2px 4px rgba(217, 119, 6, 0.05),
+      0 2px 8px rgba(217, 119, 6, 0.08);
+    transition: all var(--transition-normal);
     
     &:focus {
       border-color: var(--primary-color);
-      box-shadow: 0 0 0 4px rgba(180, 83, 9, 0.12);
+      box-shadow: 
+        inset 0 2px 4px rgba(217, 119, 6, 0.05),
+        0 0 0 4px rgba(217, 119, 6, 0.12),
+        0 4px 16px rgba(217, 119, 6, 0.16);
+      outline: none;
+    }
+    
+    &::placeholder {
+      color: var(--text-muted);
+      font-style: italic;
     }
   }
   
   .calendar-day {
     background: white;
     border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
     color: var(--text-color);
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    box-shadow: 0 2px 4px rgba(217, 119, 6, 0.06);
+    transition: all var(--transition-normal);
+    position: relative;
+    
+    /* Sand ripple effect */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: radial-gradient(
+        circle,
+        rgba(217, 119, 6, 0.15) 0%,
+        transparent 70%
+      );
+      transform: translate(-50%, -50%);
+      transition: all var(--transition-normal);
+      border-radius: 50%;
+    }
+    
+    &:hover:not(.other-month):not(.header) {
+      background: var(--background-light);
+      border-color: var(--primary-color);
+      transform: translateY(-4px) rotate(-1deg);
+      box-shadow: 
+        0 8px 20px rgba(217, 119, 6, 0.2),
+        0 4px 8px rgba(217, 119, 6, 0.12);
+      
+      &::before {
+        width: 120%;
+        height: 120%;
+      }
+    }
+    
+    &.header {
+      background: transparent;
+      border: none;
+      color: var(--primary-color);
+      font-weight: var(--font-weight-bold);
+      font-size: var(--font-size-sm);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    &.other-month {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+      opacity: 0.4;
+    }
+  }
+  
+  .theme-btn,
+  .date-input-btn,
+  .nav-btn {
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--primary-color);
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    padding: var(--spacing-sm) var(--spacing-md);
+    box-shadow: 0 2px 8px rgba(217, 119, 6, 0.1);
+    transition: all var(--transition-normal);
     
     &:hover {
       background: var(--background-light);
       border-color: var(--primary-color);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.2);
+      transform: translateY(-2px) rotate(-1deg);
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.2);
+    }
+    
+    &:active {
+      transform: translateY(0) rotate(0deg);
+      box-shadow: 0 2px 4px rgba(217, 119, 6, 0.15);
+    }
+  }
+  
+  .today-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: none;
+    border-radius: var(--radius-sm);
+    color: white;
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    box-shadow: 
+      0 4px 12px rgba(217, 119, 6, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: all var(--transition-normal);
+    
+    &:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 
+        0 8px 24px rgba(217, 119, 6, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
   }
   
@@ -61,27 +299,136 @@
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     color: white;
     border-color: var(--primary-color);
-    box-shadow: 0 4px 16px rgba(180, 83, 9, 0.3);
+    box-shadow: 
+      0 6px 20px rgba(217, 119, 6, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    font-weight: var(--font-weight-bold);
+    transform: scale(1.05) rotate(-2deg);
+    
+    /* Sun icon */
+    &::after {
+      content: '☀';
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      font-size: 10px;
+      opacity: 0.6;
+    }
   }
   
   .today {
     border: 2px solid var(--secondary-color);
-    background: rgba(217, 119, 6, 0.1);
-    font-weight: 600;
+    background: rgba(245, 158, 11, 0.12);
+    box-shadow: 
+      0 0 0 3px rgba(245, 158, 11, 0.1),
+      0 4px 12px rgba(245, 158, 11, 0.15);
+    font-weight: var(--font-weight-bold);
+    
+    /* Circle around today */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 70%;
+      height: 70%;
+      border: 2px dashed var(--secondary-color);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.4;
+    }
   }
   
   .holiday {
     background: rgba(132, 204, 22, 0.15);
     border-color: var(--accent-color);
+    
+    /* Cactus icon */
+    &::after {
+      content: '🌵';
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      font-size: 10px;
+      opacity: 0.6;
+    }
   }
   
-  /* Sand wave animation */
-  @keyframes sand-wave {
-    0%, 100% {
-      transform: translateX(0);
+  .official-holiday {
+    background: rgba(194, 65, 12, 0.12);
+    border-color: var(--terracotta);
+  }
+  
+  .holiday-dot {
+    background: var(--accent-color);
+    width: 5px;
+    height: 5px;
+    box-shadow: 0 1px 3px rgba(132, 204, 22, 0.3);
+  }
+  
+  .current-month,
+  .current-year {
+    font-family: var(--font-family);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--primary-color);
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.8);
+  }
+  
+  /* Desert scrollbar */
+  ::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+    background: var(--background-light);
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--background-light);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    box-shadow: inset 0 1px 3px rgba(217, 119, 6, 0.08);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: 2px solid var(--background-light);
+    border-radius: var(--radius-sm);
+    box-shadow: 
+      0 2px 4px rgba(217, 119, 6, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    
+    &:hover {
+      background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+      box-shadow: 
+        0 3px 8px rgba(217, 119, 6, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
-    50% {
-      transform: translateX(5px);
+  }
+  
+  /* Firefox scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) var(--background-light);
+  }
+  
+  /* Mirage effect (optional decorative element) */
+  .calendar-header {
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--border-color) 20%,
+        var(--border-color) 80%,
+        transparent 100%
+      );
     }
   }
 }

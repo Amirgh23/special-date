@@ -1,0 +1,15 @@
+/**
+ * Retro 80s Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/retro80s-theme';
+
+/* Additional Retro 80s Specific Styles */
+.jalali-date-picker.retro80s-theme {
+  /* Custom overrides here */
+}

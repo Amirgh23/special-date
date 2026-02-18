@@ -1,0 +1,187 @@
+/**
+ * GLITCH Theme
+ * Features: RGB shift, Distortion, Scan lines, Digital corruption
+ */
+
+.glitch-theme {
+  /* Color Variables */
+  --primary-color: #ff0000;
+  --secondary-color: #00ff00;
+  --accent-color: #0000ff;
+  --background-color: #000000;
+  --text-color: #ffffff;
+  --text-muted: #ffffff99;
+  --border-color: #ff00004d;
+  
+  font-family: 'Courier New', monospace;
+  background: var(--background-color);
+  color: var(--text-color);
+}
+
+/* Input Field */
+.glitch-theme .date-input {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 2px solid var(--border-color) !important;
+  border-radius: 0 !important;
+  padding: 12px 16px !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: var(--text-color) !important;
+  text-shadow: 2px 0 #ff0000, -2px 0 #00ff00;
+  transition: all 0.3s ease !important;
+  
+  &:hover {
+    border-color: var(--primary-color) !important;
+    animation: glitch 0.3s;
+  }
+  
+  &:focus {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 3px #ff000033 !important;
+    outline: none !important;
+  }
+}
+
+/* Buttons */
+.glitch-theme .date-input-btn,
+.glitch-theme .theme-btn,
+.glitch-theme .nav-btn {
+  background: var(--primary-color) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 10px 18px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #000000 !important;
+  text-shadow: 2px 0 #ff0000, -2px 0 #00ff00;
+  transition: all 0.2s ease !important;
+  cursor: pointer;
+  
+  &:hover {
+    background: var(--secondary-color) !important;
+    animation: glitch 0.3s;
+    transform: translateY(-2px);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* Today Button */
+.glitch-theme .today-btn {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 12px 24px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #000000 !important;
+  text-shadow: 2px 0 #ff0000, -2px 0 #00ff00;
+  transition: all 0.3s ease !important;
+  
+  &:hover {
+    transform: translateY(-3px) scale(1.05);
+    animation: glitch 0.3s;
+  }
+}
+
+/* Calendar Container */
+.glitch-theme .calendar-container {
+  background: rgba(0, 0, 0, 0.9) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 0 !important;
+  text-shadow: 2px 0 #ff0000, -2px 0 #00ff00;
+  padding: 20px !important;
+}
+
+/* Calendar Days */
+.glitch-theme .calendar-day {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 0 !important;
+  padding: 10px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--text-color) !important;
+  text-shadow: 2px 0 #ff0000, -2px 0 #00ff00;
+  transition: all 0.2s ease !important;
+  cursor: pointer;
+  
+  &:hover {
+    background: var(--primary-color) !important;
+    color: #000000 !important;
+    animation: glitch 0.3s;
+    transform: scale(1.1);
+  }
+  
+  &.selected {
+    background: var(--accent-color) !important;
+    color: #000000 !important;
+    font-weight: 700 !important;
+    text-shadow: 2px 0 #ff0000, -2px 0 #00ff00;
+  }
+  
+  &.today {
+    border: 2px solid var(--primary-color) !important;
+    font-weight: 700 !important;
+  }
+  
+  &.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    
+    &:hover {
+      transform: none;
+      background: rgba(255, 255, 255, 0.05) !important;
+    }
+  }
+}
+
+/* Weekday Headers */
+.glitch-theme .calendar-weekday {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: var(--text-muted) !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 8px !important;
+}
+
+/* Month/Year Selector */
+.glitch-theme .month-year-selector {
+  background: var(--primary-color) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 10px 16px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #000000 !important;
+  transition: all 0.2s ease !important;
+  
+  &:hover {
+    background: var(--secondary-color) !important;
+  }
+}
+
+/* Popup Animation */
+.glitch-theme .calendar-popup {
+  animation: glitch-appear 0.3s ease;
+}
+
+@keyframes glitch-appear {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Accessibility */
+.glitch-theme *:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}

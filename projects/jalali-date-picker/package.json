@@ -1,7 +1,7 @@
 {
   "name": "jalali-date-picker",
-  "version": "1.0.0",
-  "description": "A comprehensive Angular library for working with Jalali (Persian), Gregorian, and Hijri calendars with 20+ stunning themes",
+  "version": "3.0.0",
+  "description": "Professional Angular library with 48 independent themed date picker components - Tree-shakable, Lazy-loadable, Type-safe",
   "keywords": [
     "angular",
     "jalali",
@@ -17,30 +17,56 @@
     "picker",
     "component",
     "ui",
-    "theme"
+    "theme",
+    "themed-components",
+    "tree-shaking",
+    "lazy-loading",
+    "material-design",
+    "cyberpunk",
+    "neumorphism",
+    "glassmorphism",
+    "standalone",
+    "typescript"
   ],
   "author": {
-    "name": "Amirreza Ghaffarian",
-    "email": "email@example.com"
+    "name": "Iranian Developer Community"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/username/date-ng-jalali.git"
+    "url": "https://github.com/your-username/jalali-date-picker.git"
   },
   "bugs": {
-    "url": "https://github.com/username/date-ng-jalali/issues"
+    "url": "https://github.com/your-username/jalali-date-picker/issues"
   },
-  "homepage": "https://github.com/username/date-ng-jalali#readme",
+  "homepage": "https://github.com/your-username/jalali-date-picker#readme",
   "peerDependencies": {
     "@angular/common": "^21.0.0",
     "@angular/core": "^21.0.0",
+    "@angular/forms": "^21.0.0",
     "rxjs": "^7.8.0"
   },
   "dependencies": {
     "tslib": "^2.3.0"
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css",
+    "*.scss"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "esm2022": "./esm2022/jalali-date-picker.mjs",
+      "esm": "./esm2022/jalali-date-picker.mjs",
+      "default": "./fesm2022/jalali-date-picker.mjs"
+    },
+    "./themed-pickers": {
+      "types": "./themed-pickers/index.d.ts",
+      "esm2022": "./esm2022/themed-pickers/index.mjs",
+      "esm": "./esm2022/themed-pickers/index.mjs",
+      "default": "./fesm2022/themed-pickers.mjs"
+    }
+  },
   "engines": {
     "node": ">=18.0.0",
     "npm": ">=9.0.0"

@@ -1,0 +1,15 @@
+/**
+ * Mid-Century Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/midcentury-theme';
+
+/* Additional Mid-Century Specific Styles */
+.jalali-date-picker.midcentury-theme {
+  /* Custom overrides here */
+}

@@ -1,0 +1,15 @@
+/**
+ * Earthy Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/earthy-theme';
+
+/* Additional Earthy Specific Styles */
+.jalali-date-picker.earthy-theme {
+  /* Custom overrides here */
+}

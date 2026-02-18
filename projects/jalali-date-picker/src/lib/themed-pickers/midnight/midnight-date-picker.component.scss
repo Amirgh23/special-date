@@ -1,0 +1,15 @@
+/**
+ * Midnight Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/midnight-theme';
+
+/* Additional Midnight Specific Styles */
+.jalali-date-picker.midnight-theme {
+  /* Custom overrides here */
+}

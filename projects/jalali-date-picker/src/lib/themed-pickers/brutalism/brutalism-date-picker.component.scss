@@ -1,0 +1,15 @@
+/**
+ * Brutalism Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/brutalism-theme';
+
+/* Additional Brutalism Specific Styles */
+.jalali-date-picker.brutalism-theme {
+  /* Custom overrides here */
+}

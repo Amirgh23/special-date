@@ -1,0 +1,15 @@
+/**
+ * Material Design Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/material-theme';
+
+/* Additional Material Design Specific Styles */
+.jalali-date-picker.material-theme {
+  /* Custom overrides here */
+}

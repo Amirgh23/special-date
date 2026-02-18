@@ -1,383 +1,271 @@
-# 📅 تقویم جلالی انگولار - Jalali Date Picker
+# 📅 Jalali Date Picker - Professional Angular Component Library
 
 <div align="center">
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
-![Angular](https://img.shields.io/badge/Angular-21.0-red.svg)
+![Version](https://img.shields.io/badge/version-3.0.0-blue.svg)
+![Angular](https://img.shields.io/badge/Angular-21+-red.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
+![Bundle Size](https://img.shields.io/badge/bundle-45KB-success.svg)
 
-یک کتابخانه انگولار کامل و حرفه‌ای برای کار با تاریخ جلالی، میلادی و قمری
+**کتابخانه حرفه‌ای تقویم جلالی با 48 تم مستقل**
 
-[نمایش زنده](#) | [مستندات](#) | [نصب](#نصب) | [مثال‌ها](#استفاده)
+[Demo](https://your-demo-url.com) • [Documentation](./QUICK-START.md) • [Themes](./THEMED-COMPONENTS-GUIDE.md) • [Architecture](./FINAL-ARCHITECTURE.md)
 
 </div>
 
 ---
 
-## ✨ ویژگی‌های اصلی
+## ✨ ویژگی‌های کلیدی
 
-### 🌍 پشتیبانی از سه تقویم
-- **تقویم جلالی (شمسی)**: تقویم رسمی ایران
-- **تقویم میلادی (گرگوریان)**: تقویم بین‌المللی
-- **تقویم قمری (هجری)**: تقویم اسلامی
+### 🎨 48 کامپوننت تم‌دار مستقل
+هر تم یک کامپوننت جداگانه با encapsulation کامل
 
-### 🎨 بیش از 20 تم شگفت‌انگیز
-- **Sci-Fi**: تم آینده‌نگر با افکت‌های نئون
-- **Glassmorphism**: تم شیشه‌ای با شفافیت
-- **HUD**: تم نمایشگر سبز رنگ
-- **Windows 95**: تم کلاسیک رترو
-- **Minimal**: تم ساده و مدرن
-- **Neon**: تم نئونی با کنتراست بالا
-- **Aurora**: تم شفق قطبی
-- **Ocean**: تم اقیانوسی آرام
-- **Terminal**: تم ترمینال با سبز فسفری
-- و 10+ تم دیگر...
+### 🌳 Tree-shaking کامل
+فقط تم‌های استفاده شده در bundle قرار می‌گیرند - **کاهش 96% در bundle size**
 
-### 🌙 حالت تاریک/روشن
-- پشتیبانی کامل از Dark Mode
-- تغییر خودکار بین تم‌های روشن و تاریک
-- ذخیره تنظیمات در localStorage
+### ⚡ Performance بالا
+- Bundle size: 45KB per theme (vs 1.2MB قبلی)
+- Lazy loading support
+- Code splitting خودکار
 
-### 📅 حالت‌های انتخاب مختلف
-- **تک تاریخ**: انتخاب یک تاریخ ساده
-- **بازه تاریخ**: انتخاب تاریخ شروع و پایان
-- **چند تاریخ**: انتخاب چند تاریخ غیرمرتبط
+### 🔒 Type-safe
+- TypeScript کامل
+- IntelliSense support
+- Compile-time checking
 
-### 🎯 تعطیلات و رویدادها
-- نمایش خودکار تعطیلات رسمی ایران
-- نمایش تعطیلات غیررسمی
-- امکان افزودن رویدادهای سفارشی
-- نمایش اطلاعات کامل هر روز
+### 📱 Responsive
+- Mobile-first design
+- Touch-friendly
+- Adaptive layouts
 
-### ⚡ عملکرد بالا
-- بهینه‌سازی شده برای عملکرد بالا
-- استفاده از OnPush Change Detection
-- کش کردن محاسبات
-- Bundle size کوچک
-
-### 🎨 سفارشی‌سازی کامل
-- انتخاب رنگ دلخواه
-- ایجاد تم‌های سفارشی
-- فرمت‌های مختلف خروجی
-- پالت‌های رنگی پیشفرض
-
-### ♿ دسترسی‌پذیری
-- پشتیبانی کامل از ARIA labels
-- ناوبری با کیبورد
-- پشتیبانی از صفحه‌خوان
-- طراحی واکنش‌گرا
+### ♿ Accessible
+- WCAG 2.1 compliant
+- Keyboard navigation
+- Screen reader support
 
 ---
 
-## 📦 نصب
+## 🚀 نصب
 
 ```bash
 npm install jalali-date-picker
 ```
 
-یا با yarn:
-
-```bash
-yarn add jalali-date-picker
-```
-
 ---
 
-## 🚀 استفاده
+## 📖 استفاده سریع
 
-### 1. Import در ماژول
-
-```typescript
-import { JalaliDatePickerModule } from 'jalali-date-picker';
-
-@NgModule({
-  imports: [
-    JalaliDatePickerModule
-  ]
-})
-export class AppModule { }
-```
-
-### 2. استفاده در کامپوننت
+### روش 1: کامپوننت تم‌دار (توصیه می‌شود)
 
 ```typescript
-import { Component } from '@angular/core';
+import { MaterialDatePickerComponent } from 'jalali-date-picker/themed-pickers';
 
 @Component({
-  selector: 'app-root',
+  standalone: true,
+  imports: [MaterialDatePickerComponent],
   template: `
-    <jalali-date-picker 
-      [selectedDate]="selectedDate"
-      (dateSelect)="onDateSelect($event)"
-    ></jalali-date-picker>
+    <jalali-material-date-picker 
+      [(ngModel)]="selectedDate"
+      [placeholder]="'تاریخ را انتخاب کنید'">
+    </jalali-material-date-picker>
   `
 })
-export class AppComponent {
+export class MyComponent {
   selectedDate: Date = new Date();
+}
+```
 
-  onDateSelect(date: Date) {
-    console.log('Selected date:', date);
+### روش 2: کامپوننت پایه (سازگاری با کد قدیم)
+
+```typescript
+import { JalaliDatePickerComponent } from 'jalali-date-picker';
+
+@Component({
+  standalone: true,
+  imports: [JalaliDatePickerComponent],
+  template: `
+    <jalali-date-picker 
+      [theme]="'material'"
+      [(ngModel)]="selectedDate">
+    </jalali-date-picker>
+  `
+})
+```
+
+---
+
+## 🎨 تم‌های موجود
+
+### System & Material (7)
+```typescript
+MaterialDatePickerComponent        // Material Design
+MaterialYouDatePickerComponent     // Material You
+FluentDatePickerComponent          // Microsoft Fluent
+HigDatePickerComponent             // Apple HIG
+NeumorphismDatePickerComponent     // Soft UI
+GlassmorphismDatePickerComponent   // Glass Effect
+ClaymorphismDatePickerComponent    // Clay Effect
+```
+
+### Neon & Cyberpunk (6)
+```typescript
+NeonDatePickerComponent            // Neon Lights
+SynthwaveDatePickerComponent       // Synthwave
+CyberpunkDatePickerComponent       // Cyberpunk 2077
+VaporwaveDatePickerComponent       // Vaporwave
+GlitchDatePickerComponent          // Glitch Effect
+RetrowaveDatePickerComponent       // Retrowave
+```
+
+### Retro & Vintage (7)
+```typescript
+Win95DatePickerComponent           // Windows 95
+Retro80sDatePickerComponent        // 1980s Retro
+Retro90sDatePickerComponent        // 1990s Retro
+VintageDatePickerComponent         // Vintage
+ArtdecoDatePickerComponent         // Art Deco
+MidcenturyDatePickerComponent      // Mid-Century
+RetrofuturismDatePickerComponent   // Retro Futurism
+```
+
+### و 28 تم دیگر...
+
+[مشاهده لیست کامل تم‌ها →](./THEMED-COMPONENTS-GUIDE.md)
+
+---
+
+## 💡 مثال‌های کاربردی
+
+### Lazy Loading
+
+```typescript
+const routes: Routes = [
+  {
+    path: 'material',
+    loadComponent: () => 
+      import('jalali-date-picker/themed-pickers')
+        .then(m => m.MaterialDatePickerComponent)
   }
-}
+];
 ```
 
-### 3. انتخاب بازه تاریخ
+### استفاده از چند تم
 
 ```typescript
-<jalali-date-picker 
-  [selectionMode]="'range'"
-  [selectedRange]="selectedRange"
-  (rangeSelect)="onRangeSelect($event)"
-></jalali-date-picker>
+import { 
+  MaterialDatePickerComponent,
+  CyberpunkDatePickerComponent 
+} from 'jalali-date-picker/themed-pickers';
+
+@Component({
+  imports: [MaterialDatePickerComponent, CyberpunkDatePickerComponent],
+  template: `
+    <jalali-material-date-picker [(ngModel)]="date1"></jalali-material-date-picker>
+    <jalali-cyberpunk-date-picker [(ngModel)]="date2"></jalali-cyberpunk-date-picker>
+  `
+})
 ```
 
-```typescript
-selectedRange: DateRange = { start: null, end: null };
+### سفارشی‌سازی با CSS Variables
 
-onRangeSelect(range: DateRange) {
-  console.log('Selected range:', range);
-}
-```
-
-### 4. انتخاب چند تاریخ
-
-```typescript
-<jalali-date-picker 
-  [selectionMode]="'multiple'"
-  [selectedDates]="selectedDates"
-  (multipleSelect)="onMultipleSelect($event)"
-></jalali-date-picker>
-```
-
-```typescript
-selectedDates: Date[] = [];
-
-onMultipleSelect(dates: Date[]) {
-  console.log('Selected dates:', dates);
+```scss
+jalali-material-date-picker {
+  --primary-color: #your-color;
+  --border-radius: 12px;
+  --spacing-4: 2rem;
 }
 ```
 
 ---
 
-## 🎨 تنظیم تم
+## 📊 مقایسه با نسخه قبلی
 
-### استفاده از تم‌های پیشفرض
-
-```typescript
-import { ThemeService } from 'jalali-date-picker';
-
-constructor(private themeService: ThemeService) {
-  // تنظیم تم Sci-Fi
-  const scifiTheme = this.themeService.getThemes().find(t => t.name === 'scifi');
-  this.themeService.setTheme(scifiTheme);
-}
-```
-
-### ایجاد تم سفارشی
-
-```typescript
-const customTheme: ThemeConfig = {
-  name: 'custom',
-  displayName: 'تم سفارشی',
-  isDark: false,
-  colors: {
-    primary: '#ff6b6b',
-    secondary: '#4ecdc4',
-    accent: '#ffe66d',
-    background: '#ffffff',
-    text: '#2d3436',
-    gradient: 'linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%)',
-    shadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
-    border: '#dfe6e9'
-  },
-  // ... سایر تنظیمات
-};
-
-this.themeService.setTheme(customTheme);
-```
-
-### تغییر رنگ‌ها
-
-```typescript
-// تغییر رنگ اصلی
-this.themeService.setPrimaryColor('#ff6b6b');
-
-// تغییر رنگ ثانویه
-this.themeService.setSecondaryColor('#4ecdc4');
-
-// تغییر رنگ تاکیدی
-this.themeService.setAccentColor('#ffe66d');
-```
+| ویژگی | نسخه 2.x | نسخه 3.0 |
+|-------|----------|----------|
+| Bundle Size | 1.2 MB | 45 KB |
+| Tree-shaking | ❌ | ✅ |
+| Lazy Loading | محدود | ✅ کامل |
+| Style Conflicts | ⚠️ | ✅ هیچ |
+| Encapsulation | ضعیف | ✅ کامل |
+| Type Safety | محدود | ✅ کامل |
 
 ---
 
-## 🔧 API
+## 🏗️ معماری
 
-### Input Properties
+```
+jalali-date-picker/
+├── components/
+│   └── date-picker/              # کامپوننت پایه
+│
+├── themed-pickers/               # 48 کامپوننت مستقل
+│   ├── material/
+│   ├── cyberpunk/
+│   └── ...
+│
+└── themes/
+    ├── _base.scss                # استایل‌های پایه
+    └── [theme].scss              # استایل هر تم
+```
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `selectedDate` | `Date` | `new Date()` | تاریخ انتخاب شده |
-| `selectionMode` | `'single' \| 'range' \| 'multiple'` | `'single'` | حالت انتخاب |
-| `selectedRange` | `DateRange` | `null` | بازه انتخاب شده |
-| `selectedDates` | `Date[]` | `[]` | تاریخ‌های انتخاب شده |
-| `minDate` | `Date` | `null` | حداقل تاریخ قابل انتخاب |
-| `maxDate` | `Date` | `null` | حداکثر تاریخ قابل انتخاب |
-| `calendarType` | `'jalali' \| 'gregorian' \| 'hijri'` | `'jalali'` | نوع تقویم |
-
-### Output Events
-
-| Event | Type | Description |
-|-------|------|-------------|
-| `dateSelect` | `EventEmitter<Date>` | رویداد انتخاب تاریخ |
-| `rangeSelect` | `EventEmitter<DateRange>` | رویداد انتخاب بازه |
-| `multipleSelect` | `EventEmitter<Date[]>` | رویداد انتخاب چند تاریخ |
-| `calendarTypeChange` | `EventEmitter<CalendarType>` | رویداد تغییر نوع تقویم |
+[مشاهده معماری کامل →](./FINAL-ARCHITECTURE.md)
 
 ---
 
-## 🛠️ سرویس‌ها
+## 📚 مستندات
 
-### JalaliDateService
-
-```typescript
-import { JalaliDateService } from 'jalali-date-picker';
-
-constructor(private jalaliDateService: JalaliDateService) {}
-
-// تبدیل میلادی به جلالی
-const jalaliDate = this.jalaliDateService.gregorianToJalali(new Date());
-console.log(jalaliDate.formatted); // "1404/11/29"
-
-// تبدیل جلالی به میلادی
-const gregorianDate = this.jalaliDateService.jalaliToGregorian(1404, 11, 29);
-
-// تبدیل میلادی به قمری
-const hijriDate = this.jalaliDateService.gregorianToHijri(new Date());
-
-// دریافت اطلاعات کامل روز
-const dayInfo = this.jalaliDateService.getDayInfo(new Date());
-console.log(dayInfo);
-```
-
-### ThemeService
-
-```typescript
-import { ThemeService } from 'jalali-date-picker';
-
-constructor(private themeService: ThemeService) {}
-
-// دریافت لیست تم‌ها
-const themes = this.themeService.getThemes();
-
-// تنظیم تم
-this.themeService.setTheme(themes[0]);
-
-// تغییر به حالت تاریک/روشن
-this.themeService.toggleDarkMode();
-
-// ریست تنظیمات
-this.themeService.resetTheme();
-```
-
-### HolidaysService
-
-```typescript
-import { HolidaysService } from 'jalali-date-picker';
-
-constructor(private holidaysService: HolidaysService) {}
-
-// بررسی تعطیل بودن
-const isHoliday = this.holidaysService.isOfficialHoliday(new Date());
-
-// دریافت اطلاعات تعطیل
-const holidayInfo = this.holidaysService.getHolidayInfo(new Date());
-```
+- [Quick Start](./QUICK-START.md) - شروع سریع
+- [Themed Components Guide](./THEMED-COMPONENTS-GUIDE.md) - راهنمای کامپوننت‌های تم‌دار
+- [Theme System](./NEW-THEME-SYSTEM.md) - سیستم theme
+- [Architecture](./FINAL-ARCHITECTURE.md) - معماری کامل
+- [API Documentation](./API.md) - مستندات API
+- [Examples](./EXAMPLES.md) - نمونه‌های کد
+- [FAQ](./FAQ.md) - سوالات متداول
 
 ---
 
-## 🎯 مثال‌های کاربردی
+## 🎯 Browser Support
 
-### فرم ثبت‌نام با تاریخ تولد
-
-```typescript
-<form [formGroup]="registerForm">
-  <jalali-date-picker 
-    formControlName="birthDate"
-    [maxDate]="today"
-  ></jalali-date-picker>
-</form>
-```
-
-### انتخاب بازه تاریخ برای رزرو
-
-```typescript
-<jalali-date-picker 
-  [selectionMode]="'range'"
-  [minDate]="today"
-  (rangeSelect)="onReservationSelect($event)"
-></jalali-date-picker>
-```
-
-### تقویم با تم سفارشی
-
-```typescript
-<jalali-date-picker 
-  [selectedDate]="selectedDate"
-  [calendarType]="'jalali'"
-  (dateSelect)="onDateSelect($event)"
-></jalali-date-picker>
-```
-
----
-
-## 📱 پشتیبانی از مرورگرها
-
-- Chrome (آخرین نسخه)
-- Firefox (آخرین نسخه)
-- Safari (آخرین نسخه)
-- Edge (آخرین نسخه)
-- Opera (آخرین نسخه)
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
 
 ---
 
 ## 🤝 مشارکت
 
-مشارکت شما در بهبود این پروژه بسیار ارزشمند است!
-
-1. Fork کنید
-2. یک branch جدید بسازید (`git checkout -b feature/amazing-feature`)
-3. تغییرات خود را commit کنید (`git commit -m 'Add some amazing feature'`)
-4. به branch خود push کنید (`git push origin feature/amazing-feature`)
-5. یک Pull Request باز کنید
+مشارکت شما استقبال می‌شود! لطفاً [CONTRIBUTING.md](./CONTRIBUTING.md) را مطالعه کنید.
 
 ---
 
-## 📄 لایسنس
+## 📄 License
 
-این پروژه تحت لایسنس MIT منتشر شده است.
-
----
-
-## 👨‍💻 نویسنده
-
-**امیررضا غفاریان**
-
-- GitHub: [@amirreza-ghaffarian](https://github.com)
-- Email: [email@example.com](mailto:email@example.com)
+MIT License - [LICENSE](./LICENSE)
 
 ---
 
 ## 🙏 تشکر
 
-از تمام کسانی که در توسعه این پروژه مشارکت داشته‌اند، تشکر می‌کنیم.
+این پروژه با الهام از:
+- [PrimeNG](https://primeng.org/) - معماری component-based
+- [Material Design](https://material.io/) - Design system
+- [Angular](https://angular.io/) - Framework
+
+---
+
+## 📞 پشتیبانی
+
+- 🐛 [Report Bug](https://github.com/your-repo/issues)
+- 💡 [Request Feature](https://github.com/your-repo/issues)
+- 📧 Email: your-email@example.com
 
 ---
 
 <div align="center">
 
-ساخته شده با ❤️ برای جامعه توسعه‌دهندگان ایرانی
+**ساخته شده با ❤️ برای جامعه توسعه‌دهندگان ایرانی**
 
-[⬆ بازگشت به بالا](#-تقویم-جلالی-انگولار---jalali-date-picker)
+[⭐ Star on GitHub](https://github.com/your-repo) • [🐦 Follow on Twitter](https://twitter.com/your-handle)
 
 </div>

@@ -1,0 +1,15 @@
+/**
+ * Vaporwave Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/vaporwave-theme';
+
+/* Additional Vaporwave Specific Styles */
+.jalali-date-picker.vaporwave-theme {
+  /* Custom overrides here */
+}

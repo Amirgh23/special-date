@@ -1,25 +1,92 @@
 /* Import all theme styles */
 
+/* Base Styles - Foundation (مثل PrimeNG) */
+@import './base';
+
+/* Legacy Styles (برای سازگاری با کد قبلی) */
+@import './layout-fixes.scss';
 @import './global-styles.scss';
+@import './theme-specific-styles.scss';
 @import './dark-light-modes.scss';
-@import './minimal-theme.scss';
-@import './dark-theme.scss';
-@import './scifi-theme.scss';
+@import './animations.scss';
+@import './utilities.scss';
+
+/* ============================================
+   CATEGORY 1: System & Material Themes (7)
+   ============================================ */
+@import './fluent-theme.scss';
+@import './material-theme.scss';
+@import './material-you-theme.scss';
+@import './hig-theme.scss';
+@import './neumorphism-theme.scss';
 @import './glassmorphism-theme.scss';
-@import './hud-theme.scss';
-@import './win95-theme.scss';
+@import './claymorphism-theme.scss';
+
+/* ============================================
+   CATEGORY 2: Neon & Cyberpunk Themes (6)
+   ============================================ */
 @import './neon-theme.scss';
+@import './synthwave-theme.scss';
+@import './cyberpunk-theme.scss';
+@import './vaporwave-theme.scss';
+@import './glitch-theme.scss';
+@import './retrowave-theme.scss';
+
+/* ============================================
+   CATEGORY 3: Retro & Vintage Themes (7)
+   ============================================ */
+@import './win95-theme.scss';
+@import './retro80s-theme.scss';
+@import './retro90s-theme.scss';
+@import './vintage-theme.scss';
+@import './artdeco-theme.scss';
+@import './midcentury-theme.scss';
+@import './retrofuturism-theme.scss';
+
+/* ============================================
+   CATEGORY 4: Minimal & Modern Themes (5)
+   ============================================ */
+@import './minimal-theme.scss';
+@import './modern-theme.scss';
+@import './corporate-theme.scss';
+@import './swiss-theme.scss';
+@import './brutalism-theme.scss';
+
+/* ============================================
+   CATEGORY 5: Hand-drawn & Organic Themes (4)
+   ============================================ */
+@import './paper-theme.scss';
+@import './doodle-theme.scss';
+@import './organic-theme.scss';
+@import './earthy-theme.scss';
+
+/* ============================================
+   CATEGORY 6: Special & Popular Themes (4)
+   ============================================ */
+@import './memphis-theme.scss';
+@import './bauhaus-theme.scss';
+@import './steampunk-theme.scss';
+@import './y2k-theme.scss';
+
+/* ============================================
+   CATEGORY 7: Other Existing Themes (7)
+   ============================================ */
+@import './terminal-theme.scss';
+@import './hud-theme.scss';
+@import './scifi-theme.scss';
+@import './luxury-theme.scss';
 @import './aurora-theme.scss';
-@import './ocean-theme.scss';
+@import './desert-theme.scss';
 @import './forest-theme.scss';
+@import './ocean-theme.scss';
+
+/* ============================================
+   Additional Themes
+   ============================================ */
+@import './dark-theme.scss';
 @import './sunset-theme.scss';
 @import './rose-theme.scss';
-@import './terminal-theme.scss';
 @import './pastel-theme.scss';
 @import './midnight-theme.scss';
-@import './desert-theme.scss';
 @import './monochrome-theme.scss';
-@import './paper-theme.scss';
-@import './luxury-theme.scss';
-@import './modern-theme.scss';
 @import './gradient-theme.scss';

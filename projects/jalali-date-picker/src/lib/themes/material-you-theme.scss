@@ -1,0 +1,278 @@
+/**
+ * Material You Theme - Google's Dynamic Color System
+ * Extreme rounded corners, Soft shadows, Organic animations
+ */
+
+.material-you-theme {
+  /* Color Variables - Material You Palette */
+  --primary-color: #6750a4;
+  --secondary-color: #625b71;
+  --tertiary-color: #7d5260;
+  --accent-color: #6750a4;
+  --background-color: #fffbfe;
+  --background-light: #ffffff;
+  --surface-color: #fef7ff;
+  --text-color: #1c1b1f;
+  --text-muted: #49454f;
+  --border-color: rgba(103, 80, 164, 0.12);
+  --shadow-color: rgba(103, 80, 164, 0.15);
+  
+  /* Material You specific */
+  --surface-1: #f3edf7;
+  --surface-2: #ede6f1;
+  --surface-3: #e8dfeb;
+  --surface-4: #e6dde9;
+  --surface-5: #e3dae7;
+  
+  /* Extreme rounded corners */
+  --border-radius-xs: 8px;
+  --border-radius-sm: 12px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 24px;
+  --border-radius-xl: 28px;
+  --border-radius-full: 9999px;
+  
+  /* Soft shadows */
+  --shadow-1: 0 1px 2px rgba(103, 80, 164, 0.08);
+  --shadow-2: 0 2px 6px rgba(103, 80, 164, 0.12);
+  --shadow-3: 0 4px 12px rgba(103, 80, 164, 0.15);
+  --shadow-4: 0 8px 24px rgba(103, 80, 164, 0.18);
+  
+  font-family: 'Roboto Flex', 'Roboto', sans-serif;
+  background: var(--background-color);
+  color: var(--text-color);
+}
+
+/* Input - Extreme rounded with soft shadow */
+.material-you-theme .date-input {
+  background: var(--surface-color) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--border-radius-xl) !important;
+  padding: 16px 24px !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  color: var(--text-color) !important;
+  box-shadow: var(--shadow-1) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  
+  &:hover {
+    background: var(--surface-1) !important;
+    border-color: rgba(103, 80, 164, 0.2) !important;
+    box-shadow: var(--shadow-2) !important;
+  }
+  
+  &:focus {
+    background: var(--background-light) !important;
+    border-color: var(--primary-color) !important;
+    box-shadow: 
+      0 0 0 3px rgba(103, 80, 164, 0.12),
+      var(--shadow-3) !important;
+    outline: none !important;
+  }
+  
+  &::placeholder {
+    color: var(--text-muted);
+    opacity: 0.7;
+  }
+}
+
+/* Buttons - Pill shaped */
+.material-you-theme .date-input-btn,
+.material-you-theme .theme-btn,
+.material-you-theme .nav-btn {
+  background: var(--surface-1) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--border-radius-full) !important;
+  padding: 12px 24px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--text-color) !important;
+  box-shadow: var(--shadow-1) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  cursor: pointer;
+  
+  &:hover {
+    background: var(--surface-2) !important;
+    box-shadow: var(--shadow-2) !important;
+    transform: scale(1.02);
+  }
+  
+  &:active {
+    background: var(--surface-3) !important;
+    box-shadow: var(--shadow-1) !important;
+    transform: scale(0.98);
+  }
+}
+
+/* Today Button - Filled tonal */
+.material-you-theme .today-btn {
+  background: var(--primary-color) !important;
+  border: none !important;
+  border-radius: var(--border-radius-full) !important;
+  padding: 14px 32px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  box-shadow: var(--shadow-2) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  
+  &:hover {
+    background: #7965b3 !important;
+    box-shadow: var(--shadow-3) !important;
+    transform: scale(1.05);
+  }
+  
+  &:active {
+    background: #5a4491 !important;
+    transform: scale(1);
+  }
+}
+
+/* Calendar Container - Soft elevated surface */
+.material-you-theme .calendar-container {
+  background: var(--surface-color) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--border-radius-xl) !important;
+  box-shadow: var(--shadow-4) !important;
+  padding: 24px !important;
+  overflow: hidden;
+}
+
+/* Calendar Days - Extreme rounded */
+.material-you-theme .calendar-day {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--border-radius-full) !important;
+  padding: 0 !important;
+  width: 48px !important;
+  height: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: var(--text-color) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  cursor: pointer;
+  position: relative;
+  
+  &:hover {
+    background: var(--surface-1) !important;
+    border-color: var(--border-color) !important;
+    transform: scale(1.1);
+  }
+  
+  &.selected {
+    background: var(--primary-color) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    box-shadow: var(--shadow-2) !important;
+    transform: scale(1.05);
+  }
+  
+  &.today {
+    border: 2px solid var(--primary-color) !important;
+    font-weight: 600 !important;
+    background: var(--surface-1) !important;
+  }
+  
+  &.disabled {
+    color: var(--text-muted) !important;
+    opacity: 0.38;
+    cursor: not-allowed;
+    
+    &:hover {
+      background: transparent !important;
+      transform: none;
+    }
+  }
+}
+
+/* Weekday Headers */
+.material-you-theme .calendar-weekday {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--text-muted) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 12px 8px !important;
+}
+
+/* Month/Year Selector */
+.material-you-theme .month-year-selector {
+  background: var(--surface-1) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--border-radius-lg) !important;
+  padding: 12px 20px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: var(--text-color) !important;
+  box-shadow: var(--shadow-1) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  
+  &:hover {
+    background: var(--surface-2) !important;
+    box-shadow: var(--shadow-2) !important;
+  }
+}
+
+/* Popup Animation - Organic */
+.material-you-theme .calendar-popup {
+  animation: material-you-organic-appear 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes material-you-organic-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* State layer effect */
+.material-you-theme .calendar-day::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--border-radius-full);
+  background: var(--primary-color);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.material-you-theme .calendar-day:hover::before {
+  opacity: 0.08;
+}
+
+.material-you-theme .calendar-day:active::before {
+  opacity: 0.12;
+}
+
+/* Dark mode support */
+.material-you-theme.dark-mode {
+  --primary-color: #d0bcff;
+  --secondary-color: #ccc2dc;
+  --tertiary-color: #efb8c8;
+  --background-color: #1c1b1f;
+  --background-light: #2b2930;
+  --surface-color: #1c1b1f;
+  --text-color: #e6e1e5;
+  --text-muted: #cac4d0;
+  --border-color: rgba(208, 188, 255, 0.12);
+  --surface-1: #2b2930;
+  --surface-2: #322f37;
+  --surface-3: #38353e;
+  --surface-4: #3b3841;
+  --surface-5: #3e3b44;
+}
+
+/* Accessibility */
+.material-you-theme *:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}

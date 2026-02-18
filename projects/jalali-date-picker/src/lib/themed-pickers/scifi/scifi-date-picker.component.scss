@@ -1,0 +1,15 @@
+/**
+ * Sci-Fi Theme - Scoped Styles
+ * استایل‌های مستقل و کپسوله شده
+ */
+
+/* Import Base Styles */
+@import '../../themes/base';
+
+/* Import Theme Styles */
+@import '../../themes/scifi-theme';
+
+/* Additional Sci-Fi Specific Styles */
+.jalali-date-picker.scifi-theme {
+  /* Custom overrides here */
+}

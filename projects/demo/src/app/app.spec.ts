@@ -16,8 +16,11 @@ describe('AppComponent', () => {
 
   it('should render title', async () => {
     const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('تقویم جلالی انگولار');
+    const h1Content = compiled.querySelector('h1')?.textContent;
+    expect(h1Content).toBeDefined();
+    expect(h1Content).toContain('تقویم جلالی');
   });
 });
