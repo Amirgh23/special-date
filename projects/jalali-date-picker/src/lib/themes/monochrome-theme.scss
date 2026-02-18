@@ -1,0 +1,79 @@
+/* Monochrome theme for minimal and professional environments */
+
+[data-theme="mono"] {
+  --primary-color: #111827;
+  --secondary-color: #374151;
+  --accent-color: #6b7280;
+  --background: #ffffff;
+  --background-light: #f9fafb;
+  --text-color: #111827;
+  --text-muted: #6b7280;
+  --border-color: #e5e7eb;
+  
+  .calendar-container {
+    background: var(--background);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(17, 24, 39, 0.12);
+  }
+  
+  .calendar-popup {
+    background: var(--background);
+    border: 2px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(17, 24, 39, 0.15);
+  }
+  
+  .date-input {
+    background: var(--background);
+    border: 2px solid var(--border-color);
+    color: var(--text-color);
+    
+    &:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+    }
+  }
+  
+  .calendar-day {
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    
+    &:hover {
+      background: var(--background-light);
+      border-color: var(--primary-color);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.1);
+    }
+  }
+  
+  .selected {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(17, 24, 39, 0.2);
+  }
+  
+  .today {
+    border: 2px solid var(--secondary-color);
+    background: rgba(55, 65, 81, 0.05);
+    font-weight: 600;
+  }
+  
+  .holiday {
+    background: rgba(107, 114, 128, 0.1);
+    border-color: var(--accent-color);
+  }
+  
+  /* Minimal animations */
+  * {
+    transition: all 0.15s ease;
+  }
+  
+  /* Clean typography */
+  .current-month,
+  .current-year {
+    font-weight: 500;
+    letter-spacing: -0.5px;
+  }
+}

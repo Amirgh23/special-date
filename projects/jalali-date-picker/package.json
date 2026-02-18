@@ -1,0 +1,48 @@
+{
+  "name": "jalali-date-picker",
+  "version": "1.0.0",
+  "description": "A comprehensive Angular library for working with Jalali (Persian), Gregorian, and Hijri calendars with 20+ stunning themes",
+  "keywords": [
+    "angular",
+    "jalali",
+    "persian",
+    "calendar",
+    "date-picker",
+    "hijri",
+    "gregorian",
+    "shamsi",
+    "iran",
+    "datepicker",
+    "date",
+    "picker",
+    "component",
+    "ui",
+    "theme"
+  ],
+  "author": {
+    "name": "Amirreza Ghaffarian",
+    "email": "email@example.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/username/date-ng-jalali.git"
+  },
+  "bugs": {
+    "url": "https://github.com/username/date-ng-jalali/issues"
+  },
+  "homepage": "https://github.com/username/date-ng-jalali#readme",
+  "peerDependencies": {
+    "@angular/common": "^21.0.0",
+    "@angular/core": "^21.0.0",
+    "rxjs": "^7.8.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

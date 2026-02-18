@@ -1,0 +1,269 @@
+/* Gradient theme with vibrant colors and smooth transitions */
+
+[data-theme="gradient"],
+.gradient-theme {
+  --primary-color: #667eea;
+  --secondary-color: #764ba2;
+  --accent-color: #f093fb;
+  --background: #ffffff;
+  --background-light: #f8f9fa;
+  --text-color: #2c3e50;
+  --text-muted: #6c757d;
+  --border-color: rgba(255, 255, 255, 0.3);
+  
+  /* Typography */
+  --font-family: 'Vazirmatn', 'Segoe UI', system-ui, sans-serif;
+  --font-size-base: 16px;
+  --font-size-sm: 14px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-height: 1.6;
+  --letter-spacing: 0;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  
+  /* Transitions */
+  --transition-fast: 0.15s;
+  --transition-normal: 0.3s;
+  --transition-slow: 0.5s;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(102, 126, 234, 0.2);
+  --shadow-md: 0 8px 32px rgba(102, 126, 234, 0.3);
+  --shadow-lg: 0 12px 48px rgba(102, 126, 234, 0.4);
+  
+  /* Custom Scrollbar */
+  --scrollbar-bg: #ffffff;
+  --scrollbar-thumb: linear-gradient(135deg, #667eea, #764ba2);
+  --scrollbar-thumb-hover: linear-gradient(135deg, #764ba2, #f093fb);
+  --scrollbar-track: #f8f9fa;
+  
+  .calendar-container {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    padding: 3px;
+    position: relative;
+    font-family: var(--font-family);
+    
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-xl);
+      padding: 3px;
+      background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: gradient-rotate 3s linear infinite;
+    }
+  }
+  
+  @keyframes gradient-rotate {
+    0% {
+      filter: hue-rotate(0deg);
+    }
+    100% {
+      filter: hue-rotate(360deg);
+    }
+  }
+  
+  .calendar-container > * {
+    background: white;
+    border-radius: 22px;
+  }
+  
+  .calendar-popup {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    padding: 3px;
+    font-family: var(--font-family);
+  }
+  
+  .date-input {
+    background: white;
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    background-image: linear-gradient(white, white), linear-gradient(135deg, #667eea, #764ba2);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    color: var(--text-color);
+    font-family: var(--font-family);
+    
+    &:focus {
+      box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+    }
+  }
+  
+  .calendar-day {
+    background: white;
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    border-radius: var(--radius-md);
+    color: var(--text-color);
+    transition: all var(--transition-normal);
+    font-family: var(--font-family);
+    
+    &:hover {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+      border-color: transparent;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+    }
+  }
+  
+  .theme-btn,
+  .date-input-btn,
+  .nav-btn {
+    background: white;
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    border-radius: var(--radius-sm);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    
+    &:hover {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+      border-color: transparent;
+    }
+  }
+  
+  .today-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-family);
+    font-weight: var(--font-weight-medium);
+    
+    &:hover {
+      box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+    }
+  }
+  
+  .selected {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    box-shadow: 0 6px 24px rgba(102, 126, 234, 0.5);
+    font-weight: var(--font-weight-bold);
+  }
+  
+  .today {
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    background-image: linear-gradient(white, white), linear-gradient(135deg, #667eea, #764ba2);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    font-weight: var(--font-weight-bold);
+  }
+  
+  .holiday {
+    background: linear-gradient(135deg, rgba(240, 147, 251, 0.15), rgba(118, 75, 162, 0.15));
+    border-color: var(--accent-color);
+  }
+  
+  .official-holiday {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+    border-color: var(--primary-color);
+  }
+  
+  .holiday-dot {
+    background: var(--accent-color);
+  }
+  
+  .current-month,
+  .current-year {
+    font-weight: var(--font-weight-bold);
+    color: var(--text-color);
+  }
+  
+  /* Gradient scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: var(--radius-sm);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: var(--radius-sm);
+    
+    &:hover {
+      background: linear-gradient(135deg, #764ba2, #f093fb);
+    }
+  }
+  
+  ::-webkit-scrollbar-corner {
+    background: var(--scrollbar-bg);
+  }
+  
+  /* Firefox scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) var(--scrollbar-track);
+  }
+  
+  /* Theme panel scrollbar */
+  .theme-panel {
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 3px;
+    }
+  }
+  
+  /* Gradient animation */
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  
+  .calendar-header {
+    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #667eea);
+    background-size: 300% 300%;
+    animation: gradient-shift 6s ease infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Rainbow effect on hover */
+  .calendar-day:hover {
+    background: linear-gradient(
+      135deg,
+      rgba(102, 126, 234, 0.15),
+      rgba(118, 75, 162, 0.15),
+      rgba(240, 147, 251, 0.15)
+    );
+    background-size: 200% 200%;
+    animation: gradient-shift 2s ease infinite;
+  }
+}

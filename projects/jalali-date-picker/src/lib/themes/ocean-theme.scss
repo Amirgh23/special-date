@@ -1,0 +1,215 @@
+/* Ocean theme with calm blues and light background */
+
+[data-theme="ocean"],
+.ocean-theme {
+  --primary-color: #0284c7;
+  --secondary-color: #06b6d4;
+  --accent-color: #22c55e;
+  --background: #f0f9ff;
+  --background-light: #e0f2fe;
+  --text-color: #0f172a;
+  --text-muted: #475569;
+  --border-color: #bae6fd;
+  
+  /* Typography */
+  --font-family: 'Vazirmatn', 'Segoe UI', system-ui, sans-serif;
+  --font-size-base: 16px;
+  --font-size-sm: 14px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-height: 1.6;
+  --letter-spacing: 0;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  
+  /* Transitions */
+  --transition-fast: 0.15s;
+  --transition-normal: 0.3s;
+  --transition-slow: 0.5s;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(2, 132, 199, 0.1);
+  --shadow-md: 0 8px 30px rgba(2, 132, 199, 0.15);
+  --shadow-lg: 0 12px 40px rgba(2, 132, 199, 0.2);
+  
+  /* Custom Scrollbar */
+  --scrollbar-bg: #f0f9ff;
+  --scrollbar-thumb: #7dd3fc;
+  --scrollbar-thumb-hover: #38bdf8;
+  --scrollbar-track: #e0f2fe;
+  
+  .calendar-container {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    font-family: var(--font-family);
+  }
+  
+  .calendar-popup {
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    font-family: var(--font-family);
+  }
+  
+  .date-input {
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    
+    &:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+    }
+  }
+  
+  .calendar-day {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-color);
+    transition: all var(--transition-normal);
+    font-family: var(--font-family);
+    
+    &:hover {
+      background: var(--background-light);
+      border-color: var(--primary-color);
+      transform: translateY(-2px);
+    }
+  }
+  
+  .theme-btn,
+  .date-input-btn,
+  .nav-btn {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    
+    &:hover {
+      background: var(--background-light);
+      border-color: var(--primary-color);
+    }
+  }
+  
+  .today-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-family);
+    font-weight: var(--font-weight-medium);
+    
+    &:hover {
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    }
+  }
+  
+  .selected {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-color: var(--primary-color);
+  }
+  
+  .today {
+    border: 2px solid var(--secondary-color);
+    background: rgba(6, 182, 212, 0.1);
+  }
+  
+  .holiday {
+    background: rgba(34, 197, 94, 0.1);
+    border-color: var(--accent-color);
+  }
+  
+  .official-holiday {
+    background: rgba(2, 132, 199, 0.1);
+    border-color: var(--primary-color);
+  }
+  
+  .holiday-dot {
+    background: var(--accent-color);
+  }
+  
+  .current-month,
+  .current-year {
+    font-weight: var(--font-weight-bold);
+    color: var(--text-color);
+  }
+  
+  /* Ocean scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: var(--radius-sm);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: var(--radius-sm);
+    
+    &:hover {
+      background: var(--scrollbar-thumb-hover);
+    }
+  }
+  
+  ::-webkit-scrollbar-corner {
+    background: var(--scrollbar-bg);
+  }
+  
+  /* Firefox scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+  
+  /* Theme panel scrollbar */
+  .theme-panel {
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 3px;
+    }
+  }
+  
+  /* Wave animation */
+  @keyframes wave {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  
+  .calendar-header {
+    background: linear-gradient(90deg, var(--background-light), var(--background), var(--background-light));
+    background-size: 200% 100%;
+    animation: wave 5s ease-in-out infinite;
+  }
+}

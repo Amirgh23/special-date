@@ -1,0 +1,183 @@
+<div class="hero-section">
+  <div class="hero-content">
+    <h1 class="hero-title">
+      <span class="gradient-text">تقویم جلالی</span>
+      <span class="subtitle">کتابخانه حرفه‌ای انگولار</span>
+    </h1>
+    <p class="hero-description">
+      یک کتابخانه کامل و مدرن برای مدیریت تاریخ جلالی، میلادی و قمری با بیش از 20 تم شگفت‌انگیز
+    </p>
+  </div>
+</div>
+
+<div class="demo-container">
+  <!-- Main Date Picker Demo -->
+  <div class="demo-section featured">
+    <div class="section-header">
+      <h2>🎨 نمایش زنده</h2>
+      <p>تقویم را امتحان کنید و تم‌های مختلف را تجربه نمایید</p>
+    </div>
+    <div class="picker-showcase">
+      <jalali-date-picker 
+        [selectedDate]="selectedDate"
+        [selectionMode]="selectionMode"
+        (dateSelect)="onDateSelect($event)"
+        (rangeSelect)="onRangeSelect($event)"
+      ></jalali-date-picker>
+      
+      <div class="selection-info" *ngIf="selectedDate">
+        <div class="info-card">
+          <span class="info-label">تاریخ انتخاب شده:</span>
+          <span class="info-value">{{ formatSelectedDate() }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Grid -->
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🌍</div>
+      <h3>سه تقویم</h3>
+      <p>پشتیبانی کامل از تقویم‌های جلالی، میلادی و قمری</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon">🎨</div>
+      <h3>20+ تم</h3>
+      <p>تم‌های متنوع از Sci-Fi تا Minimal با امکان سفارشی‌سازی</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon">🌙</div>
+      <h3>حالت تاریک</h3>
+      <p>پشتیبانی کامل از حالت روشن و تاریک</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon">📅</div>
+      <h3>انتخاب بازه</h3>
+      <p>امکان انتخاب تک تاریخ، بازه و چند تاریخ</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <h3>تعطیلات</h3>
+      <p>نمایش خودکار تعطیلات رسمی و غیررسمی</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>سریع و سبک</h3>
+      <p>بهینه‌سازی شده برای عملکرد بالا</p>
+    </div>
+  </div>
+
+  <!-- Theme Showcase -->
+  <div class="demo-section">
+    <div class="section-header">
+      <h2>🎭 نمایش تم‌ها</h2>
+      <p>تم‌های متنوع و زیبا برای هر سلیقه‌ای</p>
+    </div>
+    <div class="themes-showcase">
+      <div class="theme-preview" *ngFor="let theme of popularThemes">
+        <div class="theme-preview-header" [style.background]="theme.colors.gradient">
+          <span class="theme-emoji">{{ theme.preview }}</span>
+        </div>
+        <div class="theme-preview-body">
+          <h4>{{ theme.displayName }}</h4>
+          <p>{{ theme.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Installation -->
+  <div class="demo-section">
+    <div class="section-header">
+      <h2>📦 نصب و استفاده</h2>
+      <p>شروع سریع با چند خط کد</p>
+    </div>
+    
+    <div class="installation-steps">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <h3>نصب پکیج</h3>
+        <div class="code-block">
+          <pre><code>npm install jalali-date-picker</code></pre>
+        </div>
+      </div>
+      
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <h3>Import در ماژول</h3>
+        <div class="code-block">
+          <pre><code>import {{ '{' }} JalaliDatePickerModule {{ '}' }} from 'jalali-date-picker';
+
+@NgModule({{'{' }}
+  imports: [JalaliDatePickerModule]
+{{ '}' }})</code></pre>
+        </div>
+      </div>
+      
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <h3>استفاده در کامپوننت</h3>
+        <div class="code-block">
+          <pre><code>&lt;jalali-date-picker
+  [selectedDate]="date"
+  (dateSelect)="onSelect($event)"
+&gt;&lt;/jalali-date-picker&gt;</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features List -->
+  <div class="demo-section">
+    <div class="section-header">
+      <h2>✨ قابلیت‌های کامل</h2>
+    </div>
+    <div class="features-list">
+      <div class="feature-column">
+        <h3>تبدیل تاریخ</h3>
+        <ul>
+          <li>✓ تبدیل جلالی ↔ میلادی</li>
+          <li>✓ تبدیل میلادی ↔ قمری</li>
+          <li>✓ تبدیل جلالی ↔ قمری</li>
+          <li>✓ فرمت‌های مختلف خروجی</li>
+        </ul>
+      </div>
+      
+      <div class="feature-column">
+        <h3>رابط کاربری</h3>
+        <ul>
+          <li>✓ طراحی واکنش‌گرا</li>
+          <li>✓ انیمیشن‌های روان</li>
+          <li>✓ پشتیبانی از لمس</li>
+          <li>✓ دسترسی‌پذیری کامل</li>
+        </ul>
+      </div>
+      
+      <div class="feature-column">
+        <h3>سفارشی‌سازی</h3>
+        <ul>
+          <li>✓ انتخاب رنگ دلخواه</li>
+          <li>✓ ذخیره تنظیمات</li>
+          <li>✓ تم‌های سفارشی</li>
+          <li>✓ فرمت‌های دلخواه</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="demo-footer">
+    <p>ساخته شده با ❤️ برای جامعه توسعه‌دهندگان ایرانی</p>
+    <div class="footer-links">
+      <a href="https://github.com" target="_blank">GitHub</a>
+      <a href="https://npmjs.com" target="_blank">NPM</a>
+      <a href="#" target="_blank">مستندات</a>
+    </div>
+  </div>
+</div>

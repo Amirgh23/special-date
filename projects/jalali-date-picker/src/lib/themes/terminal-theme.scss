@@ -1,0 +1,110 @@
+/* Terminal theme with phosphor green and retro feel */
+
+[data-theme="terminal"] {
+  --primary-color: #22c55e;
+  --secondary-color: #86efac;
+  --accent-color: #eab308;
+  --background: #040a06;
+  --background-light: #0a1410;
+  --text-color: #bbf7d0;
+  --text-muted: #4ade80;
+  --border-color: rgba(34, 197, 94, 0.25);
+  
+  font-family: 'Courier New', 'Monaco', monospace;
+  
+  .calendar-container {
+    background: var(--background);
+    border: 2px solid var(--border-color);
+    border-radius: 0;
+    box-shadow: 0 0 22px rgba(34, 197, 94, 0.25);
+    position: relative;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(34, 197, 94, 0.03) 2px,
+        rgba(34, 197, 94, 0.03) 4px
+      );
+      pointer-events: none;
+    }
+  }
+  
+  .calendar-popup {
+    background: var(--background);
+    border: 2px solid var(--border-color);
+    border-radius: 0;
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.3);
+  }
+  
+  .date-input {
+    background: var(--background-light);
+    border: 2px solid var(--border-color);
+    color: var(--text-color);
+    font-family: 'Courier New', 'Monaco', monospace;
+    
+    &:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+    }
+    
+    &::placeholder {
+      color: var(--text-muted);
+    }
+  }
+  
+  .calendar-day {
+    background: var(--background-light);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-family: 'Courier New', 'Monaco', monospace;
+    
+    &:hover {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: var(--primary-color);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+    }
+  }
+  
+  .selected {
+    background: var(--primary-color);
+    color: var(--background);
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.5);
+    font-weight: bold;
+  }
+  
+  .today {
+    border: 2px solid var(--secondary-color);
+    box-shadow: 0 0 10px rgba(134, 239, 172, 0.4);
+  }
+  
+  .holiday {
+    background: rgba(234, 179, 8, 0.2);
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+  }
+  
+  /* Cursor blink effect */
+  @keyframes cursor-blink {
+    0%, 49% {
+      opacity: 1;
+    }
+    50%, 100% {
+      opacity: 0;
+    }
+  }
+  
+  .current-month::after {
+    content: '_';
+    animation: cursor-blink 1s infinite;
+    margin-left: 4px;
+  }
+}

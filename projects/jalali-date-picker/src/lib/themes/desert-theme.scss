@@ -1,0 +1,87 @@
+/* Desert theme with earthy and warm colors */
+
+[data-theme="desert"] {
+  --primary-color: #b45309;
+  --secondary-color: #d97706;
+  --accent-color: #84cc16;
+  --background: #fffbeb;
+  --background-light: #fef3c7;
+  --text-color: #451a03;
+  --text-muted: #78350f;
+  --border-color: #fde68a;
+  
+  .calendar-container {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 12px 36px rgba(180, 83, 9, 0.16);
+    position: relative;
+    
+    &::before {
+      content: '🏜️';
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 24px;
+      opacity: 0.25;
+    }
+  }
+  
+  .calendar-popup {
+    background: var(--background);
+    border: 2px solid var(--border-color);
+    box-shadow: 0 16px 48px rgba(180, 83, 9, 0.2);
+  }
+  
+  .date-input {
+    background: white;
+    border: 2px solid var(--border-color);
+    color: var(--text-color);
+    
+    &:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 4px rgba(180, 83, 9, 0.12);
+    }
+  }
+  
+  .calendar-day {
+    background: white;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    
+    &:hover {
+      background: var(--background-light);
+      border-color: var(--primary-color);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.2);
+    }
+  }
+  
+  .selected {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 16px rgba(180, 83, 9, 0.3);
+  }
+  
+  .today {
+    border: 2px solid var(--secondary-color);
+    background: rgba(217, 119, 6, 0.1);
+    font-weight: 600;
+  }
+  
+  .holiday {
+    background: rgba(132, 204, 22, 0.15);
+    border-color: var(--accent-color);
+  }
+  
+  /* Sand wave animation */
+  @keyframes sand-wave {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(5px);
+    }
+  }
+}

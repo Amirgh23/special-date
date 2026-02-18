@@ -1,0 +1,250 @@
+/* Modern theme with clean lines and vibrant colors */
+
+[data-theme="modern"],
+.modern-theme {
+  --primary-color: #0066cc;
+  --secondary-color: #0099ff;
+  --accent-color: #ff6b35;
+  --background: #ffffff;
+  --background-light: #f8f9fa;
+  --text-color: #2c3e50;
+  --text-muted: #6c757d;
+  --border-color: #dee2e6;
+  
+  /* Typography */
+  --font-family: 'Vazirmatn', 'Segoe UI', system-ui, sans-serif;
+  --font-size-base: 16px;
+  --font-size-sm: 14px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-height: 1.6;
+  --letter-spacing: 0;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  
+  /* Transitions */
+  --transition-fast: 0.15s;
+  --transition-normal: 0.3s;
+  --transition-slow: 0.5s;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 102, 204, 0.08);
+  --shadow-md: 0 8px 24px rgba(0, 102, 204, 0.12);
+  --shadow-lg: 0 12px 36px rgba(0, 102, 204, 0.15);
+  
+  /* Custom Scrollbar */
+  --scrollbar-bg: #ffffff;
+  --scrollbar-thumb: #0099ff;
+  --scrollbar-thumb-hover: #0066cc;
+  --scrollbar-track: #f8f9fa;
+  
+  .calendar-container {
+    background: var(--background);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+    font-family: var(--font-family);
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(0, 102, 204, 0.05) 0%, transparent 70%);
+      animation: modern-pulse 8s ease-in-out infinite;
+    }
+  }
+  
+  @keyframes modern-pulse {
+    0%, 100% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(-5%, -5%) scale(1.05);
+    }
+  }
+  
+  .calendar-popup {
+    background: var(--background);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    font-family: var(--font-family);
+  }
+  
+  .date-input {
+    background: var(--background);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    
+    &:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.1);
+    }
+  }
+  
+  .calendar-day {
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-color);
+    transition: all var(--transition-normal);
+    font-family: var(--font-family);
+    
+    &:hover {
+      background: linear-gradient(135deg, rgba(0, 102, 204, 0.08), rgba(0, 153, 255, 0.08));
+      border-color: var(--primary-color);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 16px rgba(0, 102, 204, 0.2);
+    }
+  }
+  
+  .theme-btn,
+  .date-input-btn,
+  .nav-btn {
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    
+    &:hover {
+      background: linear-gradient(135deg, rgba(0, 102, 204, 0.08), rgba(0, 153, 255, 0.08));
+      border-color: var(--primary-color);
+    }
+  }
+  
+  .today-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-family);
+    font-weight: var(--font-weight-medium);
+    
+    &:hover {
+      box-shadow: 0 4px 16px rgba(0, 102, 204, 0.3);
+    }
+  }
+  
+  .selected {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 6px 20px rgba(0, 102, 204, 0.35);
+  }
+  
+  .today {
+    border: 2px solid var(--secondary-color);
+    background: rgba(0, 153, 255, 0.1);
+    box-shadow: 0 0 12px rgba(0, 153, 255, 0.3);
+    font-weight: var(--font-weight-bold);
+  }
+  
+  .holiday {
+    background: rgba(255, 107, 53, 0.12);
+    border-color: var(--accent-color);
+  }
+  
+  .official-holiday {
+    background: rgba(0, 102, 204, 0.1);
+    border-color: var(--primary-color);
+  }
+  
+  .holiday-dot {
+    background: var(--accent-color);
+  }
+  
+  .current-month,
+  .current-year {
+    font-weight: var(--font-weight-bold);
+    color: var(--text-color);
+  }
+  
+  /* Modern scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: var(--radius-sm);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: var(--radius-sm);
+    
+    &:hover {
+      background: var(--scrollbar-thumb-hover);
+    }
+  }
+  
+  ::-webkit-scrollbar-corner {
+    background: var(--scrollbar-bg);
+  }
+  
+  /* Firefox scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+  
+  /* Theme panel scrollbar */
+  .theme-panel {
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 3px;
+    }
+  }
+  
+  /* Modern slide animation */
+  @keyframes modern-slide {
+    0% {
+      transform: translateX(-5px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  
+  .calendar-day {
+    animation: modern-slide 0.3s ease-out;
+    animation-fill-mode: both;
+  }
+  
+  .calendar-day:nth-child(1) { animation-delay: 0.05s; }
+  .calendar-day:nth-child(2) { animation-delay: 0.1s; }
+  .calendar-day:nth-child(3) { animation-delay: 0.15s; }
+  .calendar-day:nth-child(4) { animation-delay: 0.2s; }
+  .calendar-day:nth-child(5) { animation-delay: 0.25s; }
+  .calendar-day:nth-child(6) { animation-delay: 0.3s; }
+  .calendar-day:nth-child(7) { animation-delay: 0.35s; }
+}
