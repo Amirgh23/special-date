@@ -1,0 +1,319 @@
+<div class="showcase-container" [class.picker-open]="isPickerOpen">
+  <header class="showcase-header">
+    <nav class="topbar" aria-label="ناوبری اصلی">
+      <a class="brand" href="/" aria-label="صفحه اصلی Special Date">
+        <span class="brand-mark">SD</span>
+        <span>Special Date</span>
+      </a>
+      <a class="github-link" href="https://github.com/Amirgh23/special-date" target="_blank" rel="noreferrer">مشاهده در GitHub</a>
+    </nav>
+    <div class="hero-copy">
+      <span class="eyebrow">کتابخانه متن‌باز Angular</span>
+      <h1>تقویم جلالی، با ظاهر دلخواه شما</h1>
+      <p>۴۸ تم مستقل و آماده برای محصول‌های فارسی؛ یک تم را پیدا کنید و همان‌جا تجربه‌اش کنید.</p>
+      <div class="hero-actions">
+        <a class="primary-action" href="#themes">مشاهده تم‌ها</a>
+        <code>npm i jalali-date-picker</code>
+      </div>
+    </div>
+    <div class="stats" aria-label="مشخصات کتابخانه">
+      <div><strong>۴۸</strong><span>تم مستقل</span></div>
+      <div><strong>RTL</strong><span>فارسی و راست‌چین</span></div>
+      <div><strong>Angular 21</strong><span>Standalone-ready</span></div>
+    </div>
+  </header>
+
+  <main class="themes-selector" id="themes">
+    <div class="selector-header">
+      <div>
+        <span class="section-kicker">گالری تم‌ها</span>
+        <h2>ظاهر مناسب محصولتان را پیدا کنید</h2>
+        <p>از رابط‌های مینیمال تا سبک‌های نوستالژیک و آینده‌نگر.</p>
+      </div>
+      <label class="search-box">
+        <span>جست‌وجوی تم</span>
+        <input type="search" [(ngModel)]="searchQuery" placeholder="مثلاً Material یا Neon" aria-label="جست‌وجوی تم" />
+      </label>
+    </div>
+
+    <div class="category-list" aria-label="دسته‌بندی تم‌ها">
+      <button *ngFor="let category of categories" type="button" [class.active]="activeCategory === category" (click)="activeCategory = category">{{ category }}</button>
+    </div>
+
+    <div class="themes-grid">
+      <button 
+        *ngFor="let theme of filteredThemes; let i = index"
+        class="theme-button"
+        [class.active]="theme.name === currentTheme"
+        (click)="selectTheme(theme.name)"
+        [attr.aria-label]="'Select ' + theme.name + ' theme'">
+        <span class="theme-swatch" [attr.data-theme]="theme.name"></span>
+        <span class="name">{{ theme.name }}</span>
+        <span class="preview-label">پیش‌نمایش</span>
+      </button>
+    </div>
+    <div class="empty-state" *ngIf="filteredThemes.length === 0">
+      <strong>تمی پیدا نشد</strong>
+      <p>عبارت جست‌وجو یا دسته‌بندی را تغییر دهید.</p>
+      <button type="button" (click)="clearFilters()">نمایش همه تم‌ها</button>
+    </div>
+  </main>
+
+  <div class="backdrop" *ngIf="isPickerOpen" (click)="closePicker()"></div>
+
+  <div class="picker-container" *ngIf="isPickerOpen" (click)="$event.stopPropagation()">
+    <div class="picker-header">
+      <div><span>پیش‌نمایش زنده</span><h2>{{ currentTheme }}</h2></div>
+      <button class="close-btn" (click)="closePicker()" aria-label="بستن انتخاب‌گر">×</button>
+    </div>
+
+    <div class="picker-body" (click)="$event.stopPropagation()">
+      <div [ngSwitch]="currentTheme">
+        <jalali-material-date-picker
+          *ngSwitchCase="'Material'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-material-date-picker>
+        <jalali-material-you-date-picker
+          *ngSwitchCase="'Material You'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-material-you-date-picker>
+        <jalali-fluent-date-picker
+          *ngSwitchCase="'Fluent'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-fluent-date-picker>
+        <jalali-hig-date-picker
+          *ngSwitchCase="'HIG'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-hig-date-picker>
+        <jalali-neumorphism-date-picker
+          *ngSwitchCase="'Neumorphism'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-neumorphism-date-picker>
+        <jalali-glassmorphism-date-picker
+          *ngSwitchCase="'Glassmorphism'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-glassmorphism-date-picker>
+        <jalali-claymorphism-date-picker
+          *ngSwitchCase="'Claymorphism'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-claymorphism-date-picker>
+        <jalali-neon-date-picker
+          *ngSwitchCase="'Neon'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-neon-date-picker>
+        <jalali-synthwave-date-picker
+          *ngSwitchCase="'Synthwave'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-synthwave-date-picker>
+        <jalali-cyberpunk-date-picker
+          *ngSwitchCase="'Cyberpunk'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-cyberpunk-date-picker>
+        <jalali-vaporwave-date-picker
+          *ngSwitchCase="'Vaporwave'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-vaporwave-date-picker>
+        <jalali-glitch-date-picker
+          *ngSwitchCase="'Glitch'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-glitch-date-picker>
+        <jalali-retrowave-date-picker
+          *ngSwitchCase="'Retrowave'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-retrowave-date-picker>
+        <jalali-win95-date-picker
+          *ngSwitchCase="'Win95'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-win95-date-picker>
+        <jalali-retro80s-date-picker
+          *ngSwitchCase="'Retro 80s'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-retro80s-date-picker>
+        <jalali-retro90s-date-picker
+          *ngSwitchCase="'Retro 90s'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-retro90s-date-picker>
+        <jalali-vintage-date-picker
+          *ngSwitchCase="'Vintage'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-vintage-date-picker>
+        <jalali-artdeco-date-picker
+          *ngSwitchCase="'Art Deco'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-artdeco-date-picker>
+        <jalali-midcentury-date-picker
+          *ngSwitchCase="'Mid-Century'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-midcentury-date-picker>
+        <jalali-retrofuturism-date-picker
+          *ngSwitchCase="'Retrofuturism'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-retrofuturism-date-picker>
+        <jalali-minimal-date-picker
+          *ngSwitchCase="'Minimal'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-minimal-date-picker>
+        <jalali-modern-date-picker
+          *ngSwitchCase="'Modern'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-modern-date-picker>
+        <jalali-corporate-date-picker
+          *ngSwitchCase="'Corporate'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-corporate-date-picker>
+        <jalali-swiss-date-picker
+          *ngSwitchCase="'Swiss'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-swiss-date-picker>
+        <jalali-brutalism-date-picker
+          *ngSwitchCase="'Brutalism'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-brutalism-date-picker>
+        <jalali-paper-date-picker
+          *ngSwitchCase="'Paper'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-paper-date-picker>
+        <jalali-doodle-date-picker
+          *ngSwitchCase="'Doodle'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-doodle-date-picker>
+        <jalali-organic-date-picker
+          *ngSwitchCase="'Organic'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-organic-date-picker>
+        <jalali-earthy-date-picker
+          *ngSwitchCase="'Earthy'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-earthy-date-picker>
+        <jalali-memphis-date-picker
+          *ngSwitchCase="'Memphis'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-memphis-date-picker>
+        <jalali-bauhaus-date-picker
+          *ngSwitchCase="'Bauhaus'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-bauhaus-date-picker>
+        <jalali-steampunk-date-picker
+          *ngSwitchCase="'Steampunk'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-steampunk-date-picker>
+        <jalali-y2k-date-picker
+          *ngSwitchCase="'Y2K'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-y2k-date-picker>
+        <jalali-terminal-date-picker
+          *ngSwitchCase="'Terminal'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-terminal-date-picker>
+        <jalali-hud-date-picker
+          *ngSwitchCase="'HUD'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-hud-date-picker>
+        <jalali-scifi-date-picker
+          *ngSwitchCase="'Sci-Fi'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-scifi-date-picker>
+        <jalali-luxury-date-picker
+          *ngSwitchCase="'Luxury'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-luxury-date-picker>
+        <jalali-aurora-date-picker
+          *ngSwitchCase="'Aurora'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-aurora-date-picker>
+        <jalali-desert-date-picker
+          *ngSwitchCase="'Desert'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-desert-date-picker>
+        <jalali-forest-date-picker
+          *ngSwitchCase="'Forest'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-forest-date-picker>
+        <jalali-ocean-date-picker
+          *ngSwitchCase="'Ocean'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-ocean-date-picker>
+        <jalali-dark-date-picker
+          *ngSwitchCase="'Dark'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-dark-date-picker>
+        <jalali-sunset-date-picker
+          *ngSwitchCase="'Sunset'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-sunset-date-picker>
+        <jalali-rose-date-picker
+          *ngSwitchCase="'Rose'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-rose-date-picker>
+        <jalali-pastel-date-picker
+          *ngSwitchCase="'Pastel'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-pastel-date-picker>
+        <jalali-midnight-date-picker
+          *ngSwitchCase="'Midnight'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-midnight-date-picker>
+        <jalali-monochrome-date-picker
+          *ngSwitchCase="'Monochrome'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-monochrome-date-picker>
+        <jalali-gradient-date-picker
+          *ngSwitchCase="'Gradient'"
+          [(ngModel)]="selectedDate"
+          (dateSelect)="onDateSelect($event)">
+        </jalali-gradient-date-picker>
+      </div>
+    </div>
+
+    <div class="picker-footer">
+      <p class="selected-date">تاریخ انتخاب شده: {{ formatDate(selectedDate) }}</p>
+    </div>
+  </div>
+</div>

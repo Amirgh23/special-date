@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnChanges, OnInit, SimpleChanges, ViewEncapsulation } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, OnInit, SimpleChanges, ViewEncapsulation, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { JalaliDateService } from '../../core/services/jalali-date.service';
 import { HolidaysService } from '../../core/services/holidays.service';
@@ -307,7 +307,7 @@ import { DateRange, SelectionMode } from '../../core/models/jalali-date.model';
     }
   `]
 })
-export class JalaliCalendarComponent implements OnInit, OnChanges {
+export class JalaliCalendarComponent implements OnInit, OnChanges, AfterViewInit {
   @Input() calendarType: 'jalali' | 'gregorian' | 'hijri' = 'jalali';
   @Input() selectedDate: Date;
   @Input() selectionMode: SelectionMode = 'single';
@@ -344,6 +344,11 @@ export class JalaliCalendarComponent implements OnInit, OnChanges {
     if (changes['selectedDate'] && !changes['selectedDate'].firstChange) {
       this.goToDate(this.selectedDate || this.jalaliDateService.today());
     }
+  }
+
+  ngAfterViewInit() {
+    // Ensure calendar is properly rendered
+    this.updateCalendar();
   }
 
   goToToday() {

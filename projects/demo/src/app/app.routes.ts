@@ -3,8 +3,12 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'all-themes',
+    redirectTo: 'showcase',
     pathMatch: 'full'
+  },
+  {
+    path: 'showcase',
+    loadComponent: () => import('./showcase.component').then(m => m.ShowcaseComponent)
   },
   {
     path: 'all-themes',

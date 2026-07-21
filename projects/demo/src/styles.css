@@ -26,7 +26,7 @@ html {
 
 body {
   font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #f2f6f3;
   min-height: 100vh;
   direction: rtl;
   text-align: right;
@@ -81,3 +81,122 @@ body {
   background: var(--secondary-color);
 }
 
+
+/* Date Picker Display Fixes */
+jalali-material-date-picker,
+jalali-material-you-date-picker,
+jalali-fluent-date-picker,
+jalali-hig-date-picker,
+jalali-neumorphism-date-picker,
+jalali-glassmorphism-date-picker,
+jalali-claymorphism-date-picker,
+jalali-neon-date-picker,
+jalali-synthwave-date-picker,
+jalali-cyberpunk-date-picker,
+jalali-vaporwave-date-picker,
+jalali-glitch-date-picker,
+jalali-retrowave-date-picker,
+jalali-win95-date-picker,
+jalali-retro80s-date-picker,
+jalali-retro90s-date-picker,
+jalali-vintage-date-picker,
+jalali-artdeco-date-picker,
+jalali-midcentury-date-picker,
+jalali-retrofuturism-date-picker,
+jalali-minimal-date-picker,
+jalali-modern-date-picker,
+jalali-corporate-date-picker,
+jalali-swiss-date-picker,
+jalali-brutalism-date-picker,
+jalali-paper-date-picker,
+jalali-doodle-date-picker,
+jalali-organic-date-picker,
+jalali-earthy-date-picker,
+jalali-memphis-date-picker,
+jalali-bauhaus-date-picker,
+jalali-steampunk-date-picker,
+jalali-y2k-date-picker,
+jalali-terminal-date-picker,
+jalali-hud-date-picker,
+jalali-scifi-date-picker,
+jalali-luxury-date-picker,
+jalali-aurora-date-picker,
+jalali-desert-date-picker,
+jalali-forest-date-picker,
+jalali-ocean-date-picker,
+jalali-dark-date-picker,
+jalali-sunset-date-picker,
+jalali-rose-date-picker,
+jalali-pastel-date-picker,
+jalali-midnight-date-picker,
+jalali-monochrome-date-picker,
+jalali-gradient-date-picker {
+  display: block;
+  width: 100%;
+}
+
+/* Hide input and theme selector in showcase */
+.picker-body jalali-material-date-picker .date-input-container,
+.picker-body jalali-material-you-date-picker .date-input-container,
+.picker-body jalali-fluent-date-picker .date-input-container,
+.picker-body jalali-hig-date-picker .date-input-container,
+.picker-body jalali-neumorphism-date-picker .date-input-container,
+.picker-body jalali-glassmorphism-date-picker .date-input-container,
+.picker-body jalali-claymorphism-date-picker .date-input-container,
+.picker-body jalali-neon-date-picker .date-input-container,
+.picker-body jalali-synthwave-date-picker .date-input-container,
+.picker-body jalali-cyberpunk-date-picker .date-input-container,
+.picker-body jalali-vaporwave-date-picker .date-input-container,
+.picker-body jalali-glitch-date-picker .date-input-container,
+.picker-body jalali-retrowave-date-picker .date-input-container,
+.picker-body jalali-win95-date-picker .date-input-container,
+.picker-body jalali-retro80s-date-picker .date-input-container,
+.picker-body jalali-retro90s-date-picker .date-input-container,
+.picker-body jalali-vintage-date-picker .date-input-container,
+.picker-body jalali-artdeco-date-picker .date-input-container,
+.picker-body jalali-midcentury-date-picker .date-input-container,
+.picker-body jalali-retrofuturism-date-picker .date-input-container,
+.picker-body jalali-minimal-date-picker .date-input-container,
+.picker-body jalali-modern-date-picker .date-input-container,
+.picker-body jalali-corporate-date-picker .date-input-container,
+.picker-body jalali-swiss-date-picker .date-input-container,
+.picker-body jalali-brutalism-date-picker .date-input-container,
+.picker-body jalali-paper-date-picker .date-input-container,
+.picker-body jalali-doodle-date-picker .date-input-container,
+.picker-body jalali-organic-date-picker .date-input-container,
+.picker-body jalali-earthy-date-picker .date-input-container,
+.picker-body jalali-memphis-date-picker .date-input-container,
+.picker-body jalali-bauhaus-date-picker .date-input-container,
+.picker-body jalali-steampunk-date-picker .date-input-container,
+.picker-body jalali-y2k-date-picker .date-input-container,
+.picker-body jalali-terminal-date-picker .date-input-container,
+.picker-body jalali-hud-date-picker .date-input-container,
+.picker-body jalali-scifi-date-picker .date-input-container,
+.picker-body jalali-luxury-date-picker .date-input-container,
+.picker-body jalali-aurora-date-picker .date-input-container,
+.picker-body jalali-desert-date-picker .date-input-container,
+.picker-body jalali-forest-date-picker .date-input-container,
+.picker-body jalali-ocean-date-picker .date-input-container,
+.picker-body jalali-dark-date-picker .date-input-container,
+.picker-body jalali-sunset-date-picker .date-input-container,
+.picker-body jalali-rose-date-picker .date-input-container,
+.picker-body jalali-pastel-date-picker .date-input-container,
+.picker-body jalali-midnight-date-picker .date-input-container,
+.picker-body jalali-monochrome-date-picker .date-input-container,
+.picker-body jalali-gradient-date-picker .date-input-container {
+  display: none !important;
+}
+
+/* Make calendar visible */
+.picker-body .calendar-popup {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  border: none !important;
+}

@@ -152,6 +152,7 @@ import { ThemeSelectorComponent } from '../theme-selector/theme-selector.compone
         display: inline-block;
         width: 100%;
         max-width: 300px;
+        z-index: 1;
       }
 
       .date-input-container {
@@ -200,25 +201,29 @@ import { ThemeSelectorComponent } from '../theme-selector/theme-selector.compone
       }
 
       .calendar-popup {
-        position: fixed;
+        position: absolute;
         background: var(--background);
         border: 1px solid var(--border-color);
         border-radius: 12px;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
         z-index: 1000;
         min-width: 320px;
+        max-width: 95vw;
+        max-height: 80vh;
+        overflow-y: auto;
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-        transform: translateY(-10px);
-        transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+        transform: translateY(-10px) scale(0.95);
+        transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+        will-change: transform, opacity;
       }
 
       .calendar-popup.visible {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
 
       .calendar-header {
@@ -476,35 +481,39 @@ export class JalaliDatePickerComponent implements OnInit, ControlValueAccessor {
   }
 
   private updatePopupPosition() {
-    const inputContainer = this.elementRef.nativeElement.querySelector('.date-input-container');
-    if (inputContainer) {
-      const rect = inputContainer.getBoundingClientRect();
+    setTimeout(() => {
+      const inputContainer = this.elementRef.nativeElement.querySelector('.date-input-container');
+      const popup = this.elementRef.nativeElement.querySelector('.calendar-popup');
+      
+      if (!inputContainer || !popup) return;
+
+      const inputRect = inputContainer.getBoundingClientRect();
+      const popupRect = popup.getBoundingClientRect();
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
+
+      const popupWidth = popupRect.width || 320;
+      const popupHeight = popupRect.height || 450;
       const viewportWidth = window.innerWidth;
       const viewportHeight = window.innerHeight;
-      
-      // Estimate popup dimensions
-      const popupWidth = 320;
-      const popupHeight = 450;
-      
+
       // Calculate horizontal position
-      let left = rect.left;
+      let left = inputRect.left + scrollLeft;
       if (left + popupWidth > viewportWidth - 16) {
-        // Not enough space on right, align to right edge
-        left = Math.max(16, viewportWidth - popupWidth - 16);
+        left = Math.max(16, viewportWidth - popupWidth - 16) + scrollLeft;
       }
-      
+
       // Calculate vertical position
-      let top = rect.bottom + 8;
-      if (top + popupHeight > viewportHeight - 16) {
-        // Not enough space below, show above
-        top = Math.max(16, rect.top - popupHeight - 8);
+      let top = inputRect.bottom + scrollTop + 8;
+      if (top + popupHeight > viewportHeight + scrollTop - 16) {
+        top = Math.max(16, inputRect.top + scrollTop - popupHeight - 8);
       }
-      
+
       this.popupPosition = {
         top: `${top}px`,
         left: `${left}px`
       };
-    }
+    }, 0);
   }
 
   toggleThemeSelector() {
@@ -584,7 +593,10 @@ export class JalaliDatePickerComponent implements OnInit, ControlValueAccessor {
 
   onClickOutside(event: MouseEvent) {
     const target = event.target as HTMLElement;
-    if (!target.closest('.date-picker-container')) {
+    const container = this.elementRef.nativeElement.querySelector('.date-picker-container');
+    const popup = this.elementRef.nativeElement.querySelector('.calendar-popup');
+    
+    if (container && !container.contains(target) && popup && !popup.contains(target)) {
       this.isCalendarVisible = false;
       this.isThemeSelectorVisible = false;
       this.onTouched();
