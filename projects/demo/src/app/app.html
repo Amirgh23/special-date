@@ -23,7 +23,7 @@
       <h2>🚀 معماری جدید: کامپوننت‌های تم‌دار</h2>
       <p>هر تم یک کامپوننت مستقل با استایل کپسوله شده - نمایش با تغییر تم</p>
     </div>
-    
+
     <div class="themed-components-grid">
       <div class="themed-component-card" *ngFor="let themeItem of themedComponents">
         <div class="card-header">
@@ -31,29 +31,30 @@
           <code>&lt;jalali-{{ themeItem.theme }}-date-picker&gt;</code>
         </div>
         <div class="card-body">
-          <jalali-date-picker 
+          <jalali-date-picker
             [class]="themeItem.theme + '-theme'"
             [selectedDate]="selectedDate"
-            (dateSelect)="onThemedDateSelect(themeItem.name, $event)">
+            (dateSelect)="onThemedDateSelect(themeItem.name, $event)"
+          >
           </jalali-date-picker>
         </div>
         <div class="card-footer">
           <span class="bundle-size">Bundle: {{ themeItem.bundleSize }}</span>
-          <button class="theme-btn-small" (click)="setTheme(themeItem.theme)">
-            تنظیم تم
-          </button>
+          <button class="theme-btn-small" (click)="setTheme(themeItem.theme)">تنظیم تم</button>
         </div>
       </div>
     </div>
-    
+
     <div class="architecture-note">
       <h3>💡 نکته معماری</h3>
       <p>
-        در نسخه نهایی، هر تم یک کامپوننت مستقل است (مثلاً <code>&lt;jalali-material-date-picker&gt;</code>).
-        این demo از کامپوننت پایه با class های مختلف استفاده می‌کند تا همه تم‌ها را نمایش دهد.
+        در نسخه نهایی، هر تم یک کامپوننت مستقل است (مثلاً
+        <code>&lt;jalali-material-date-picker&gt;</code>). این demo از کامپوننت پایه با class های
+        مختلف استفاده می‌کند تا همه تم‌ها را نمایش دهد.
       </p>
       <p>
-        <strong>مزیت اصلی:</strong> وقتی از کامپوننت‌های مستقل استفاده می‌کنید، فقط استایل تم انتخابی شما load می‌شود (کاهش 96% bundle size).
+        <strong>مزیت اصلی:</strong> وقتی از کامپوننت‌های مستقل استفاده می‌کنید، فقط استایل تم
+        انتخابی شما load می‌شود (کاهش 96% bundle size).
       </p>
     </div>
   </div>
@@ -75,7 +76,7 @@
           <span class="new">بعد: 45 KB</span>
         </div>
       </div>
-      
+
       <div class="benefit-card">
         <div class="benefit-icon">🔒</div>
         <h3>Encapsulation کامل</h3>
@@ -86,7 +87,7 @@
           <span class="new">No Conflicts ✅</span>
         </div>
       </div>
-      
+
       <div class="benefit-card">
         <div class="benefit-icon">⚡</div>
         <h3>Lazy Loading</h3>
@@ -97,7 +98,7 @@
           <span class="new">On Demand</span>
         </div>
       </div>
-      
+
       <div class="benefit-card">
         <div class="benefit-icon">🎯</div>
         <h3>Type Safety</h3>
@@ -118,31 +119,31 @@
       <h3>سه تقویم</h3>
       <p>پشتیبانی کامل از تقویم‌های جلالی، میلادی و قمری</p>
     </div>
-    
+
     <div class="feature-card">
       <div class="feature-icon">🎨</div>
       <h3>20+ تم</h3>
       <p>تم‌های متنوع از Sci-Fi تا Minimal با امکان سفارشی‌سازی</p>
     </div>
-    
+
     <div class="feature-card">
       <div class="feature-icon">🌙</div>
       <h3>حالت تاریک</h3>
       <p>پشتیبانی کامل از حالت روشن و تاریک</p>
     </div>
-    
+
     <div class="feature-card">
       <div class="feature-icon">📅</div>
       <h3>انتخاب بازه</h3>
       <p>امکان انتخاب تک تاریخ، بازه و چند تاریخ</p>
     </div>
-    
+
     <div class="feature-card">
       <div class="feature-icon">🎯</div>
       <h3>تعطیلات</h3>
       <p>نمایش خودکار تعطیلات رسمی و غیررسمی</p>
     </div>
-    
+
     <div class="feature-card">
       <div class="feature-icon">⚡</div>
       <h3>سریع و سبک</h3>
@@ -175,7 +176,7 @@
       <h2>📦 نصب و استفاده</h2>
       <p>شروع سریع با چند خط کد</p>
     </div>
-    
+
     <div class="installation-steps">
       <div class="step-card">
         <div class="step-number">1</div>
@@ -184,7 +185,7 @@
           <pre><code>npm install jalali-date-picker</code></pre>
         </div>
       </div>
-      
+
       <div class="step-card">
         <div class="step-number">2</div>
         <h3>Import در ماژول</h3>
@@ -196,7 +197,7 @@
 {{ '}' }})</code></pre>
         </div>
       </div>
-      
+
       <div class="step-card">
         <div class="step-number">3</div>
         <h3>استفاده در کامپوننت</h3>
@@ -225,7 +226,7 @@
           <li>✓ فرمت‌های مختلف خروجی</li>
         </ul>
       </div>
-      
+
       <div class="feature-column">
         <h3>رابط کاربری</h3>
         <ul>
@@ -235,7 +236,7 @@
           <li>✓ دسترسی‌پذیری کامل</li>
         </ul>
       </div>
-      
+
       <div class="feature-column">
         <h3>سفارشی‌سازی</h3>
         <ul>

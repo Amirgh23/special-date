@@ -17,22 +17,27 @@
   --hover-color: rgba(0, 120, 212, 0.05);
   --selected-color: #0078d4;
   --selected-text: #ffffff;
-  
+
   /* Acrylic Effect Variables */
   --acrylic-bg: rgba(252, 252, 252, 0.85);
   --acrylic-border: rgba(0, 0, 0, 0.06);
   --acrylic-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-  
+
   /* Border Radius */
   --border-radius-sm: 4px;
   --border-radius-md: 8px;
   --border-radius-lg: 12px;
-  
+
   /* Transitions */
   --transition-fast: 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --transition-normal: 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  
-  font-family: 'Segoe UI', 'Segoe UI Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  font-family:
+    'Segoe UI',
+    'Segoe UI Variable',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   background: var(--background-color);
   color: var(--text-color);
 }
@@ -50,21 +55,21 @@
   color: var(--text-color) !important;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
   transition: all var(--transition-normal) !important;
-  
+
   &:hover {
     background: rgba(252, 252, 252, 0.9) !important;
     border-color: rgba(0, 0, 0, 0.1) !important;
   }
-  
+
   &:focus {
     background: rgba(255, 255, 255, 0.95) !important;
     border-color: var(--primary-color) !important;
-    box-shadow: 
+    box-shadow:
       0 0 0 2px rgba(0, 120, 212, 0.15),
       0 4px 12px rgba(0, 0, 0, 0.08) !important;
     outline: none !important;
   }
-  
+
   &::placeholder {
     color: var(--text-muted);
     opacity: 0.7;
@@ -87,14 +92,14 @@
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
   transition: all var(--transition-fast) !important;
   cursor: pointer;
-  
+
   &:hover {
     background: rgba(249, 249, 249, 0.9) !important;
     border-color: rgba(0, 0, 0, 0.1) !important;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
     transform: translateY(-1px);
   }
-  
+
   &:active {
     background: rgba(243, 243, 243, 0.95) !important;
     transform: translateY(0);
@@ -113,13 +118,13 @@
   color: var(--selected-text) !important;
   box-shadow: 0 2px 8px rgba(0, 120, 212, 0.25) !important;
   transition: all var(--transition-fast) !important;
-  
+
   &:hover {
     background: var(--accent-color) !important;
     box-shadow: 0 4px 16px rgba(0, 120, 212, 0.35) !important;
     transform: translateY(-1px);
   }
-  
+
   &:active {
     background: var(--secondary-color) !important;
     transform: translateY(0);
@@ -157,30 +162,30 @@
   transition: all var(--transition-fast) !important;
   cursor: pointer;
   position: relative;
-  
+
   &:hover {
     background: var(--hover-color) !important;
     border-color: rgba(0, 120, 212, 0.15) !important;
     transform: scale(1.05);
   }
-  
+
   &.selected {
     background: var(--selected-color) !important;
     color: var(--selected-text) !important;
     font-weight: 600 !important;
     box-shadow: 0 2px 8px rgba(0, 120, 212, 0.3) !important;
   }
-  
+
   &.today {
     border: 2px solid var(--primary-color) !important;
     font-weight: 600 !important;
   }
-  
+
   &.disabled {
     color: var(--text-muted) !important;
     opacity: 0.4;
     cursor: not-allowed;
-    
+
     &:hover {
       background: transparent !important;
       transform: none;
@@ -209,7 +214,7 @@
   font-weight: 600 !important;
   color: var(--text-color) !important;
   transition: all var(--transition-fast) !important;
-  
+
   &:hover {
     background: rgba(249, 249, 249, 0.9) !important;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
@@ -243,7 +248,9 @@
   border-radius: 50%;
   background: radial-gradient(circle, rgba(0, 120, 212, 0.1) 0%, transparent 70%);
   transform: translate(-50%, -50%);
-  transition: width 0.4s, height 0.4s;
+  transition:
+    width 0.4s,
+    height 0.4s;
   pointer-events: none;
 }
 

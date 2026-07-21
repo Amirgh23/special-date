@@ -1,30 +1,70 @@
 export class JalaliCalendarUtils {
   static readonly jalaliMonths = [
-    'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
-    'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
+    'فروردین',
+    'اردیبهشت',
+    'خرداد',
+    'تیر',
+    'مرداد',
+    'شهریور',
+    'مهر',
+    'آبان',
+    'آذر',
+    'دی',
+    'بهمن',
+    'اسفند',
   ];
 
   static readonly jalaliWeekDays = [
-    'شنبه', 'یکشنبه', 'دوشنبه', 'سه شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'
+    'شنبه',
+    'یکشنبه',
+    'دوشنبه',
+    'سه شنبه',
+    'چهارشنبه',
+    'پنجشنبه',
+    'جمعه',
   ];
 
   static readonly gregorianMonths = [
-    'ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن',
-    'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر'
+    'ژانویه',
+    'فوریه',
+    'مارس',
+    'آوریل',
+    'مه',
+    'ژوئن',
+    'ژوئیه',
+    'اوت',
+    'سپتامبر',
+    'اکتبر',
+    'نوامبر',
+    'دسامبر',
   ];
 
   static readonly gregorianWeekDays = [
-    'شنبه', 'یکشنبه', 'دوشنبه', 'سه شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'
+    'شنبه',
+    'یکشنبه',
+    'دوشنبه',
+    'سه شنبه',
+    'چهارشنبه',
+    'پنجشنبه',
+    'جمعه',
   ];
 
   static readonly hijriMonths = [
-    'محرم', 'صفر', 'ربیع‌الاول', 'ربیع‌الثانی', 'جمادی‌الاول', 'جمادی‌الثانی',
-    'رجب', 'شعبان', 'رمضان', 'شوال', 'ذیقعده', 'ذیحجه'
+    'محرم',
+    'صفر',
+    'ربیع‌الاول',
+    'ربیع‌الثانی',
+    'جمادی‌الاول',
+    'جمادی‌الثانی',
+    'رجب',
+    'شعبان',
+    'رمضان',
+    'شوال',
+    'ذیقعده',
+    'ذیحجه',
   ];
 
-  static readonly seasons = [
-    'بهار', 'تابستان', 'پاییز', 'زمستان'
-  ];
+  static readonly seasons = ['بهار', 'تابستان', 'پاییز', 'زمستان'];
 
   /**
    * تبدیل تاریخ میلادی به جلالی
@@ -50,15 +90,13 @@ export class JalaliCalendarUtils {
 
     // تعیین روزهای سال میلادی
     gDayNo = 0;
-    for (i = 0; i < gm - 1; ++i)
-      gDayNo += gDaysInMonth[i];
-    if (gm > 2 && ((gy % 4 === 0 && gy % 100 !== 0) || (gy % 400 === 0)))
-      ++gDayNo;
+    for (i = 0; i < gm - 1; ++i) gDayNo += gDaysInMonth[i];
+    if (gm > 2 && ((gy % 4 === 0 && gy % 100 !== 0) || gy % 400 === 0)) ++gDayNo;
     gDayNo += gd - 1;
 
     // تعیین تاریخ جلالی
     jDayNo = gDayNo + 79;
-    jNp = Math.floor((jDayNo) / 12053);
+    jNp = Math.floor(jDayNo / 12053);
     jDayNo = jDayNo % 12053;
     jy = 979 + 33 * jNp + 4 * Math.floor(jDayNo / 1461);
     jDayNo = jDayNo % 1461;
@@ -66,8 +104,7 @@ export class JalaliCalendarUtils {
       jy += Math.floor((jDayNo - 1) / 365);
       jDayNo = (jDayNo - 1) % 365;
     }
-    for (i = 0; i < 11 && jDayNo >= jDaysInMonth[i]; ++i)
-      jDayNo -= jDaysInMonth[i];
+    for (i = 0; i < 11 && jDayNo >= jDaysInMonth[i]; ++i) jDayNo -= jDaysInMonth[i];
     jm = i + 1;
     jd = jDayNo + 1;
 
@@ -93,8 +130,7 @@ export class JalaliCalendarUtils {
 
     jNp = Math.floor((jy - 979) / 33);
     jDayNo = (jy - 979 - 33 * jNp) * 365 + Math.floor((33 * jNp + 3) / 4);
-    for (i = 0; i < jm - 1; ++i)
-      jDayNo += jDaysInMonth[i];
+    for (i = 0; i < jm - 1; ++i) jDayNo += jDaysInMonth[i];
     jDayNo += jd - 1;
 
     gDayNo = jDayNo - 79;
@@ -110,8 +146,15 @@ export class JalaliCalendarUtils {
       }
     }
 
-    for (i = 0; gDayNo >= (gDaysInMonth[i] + ((i === 1 && ((gy % 4 === 0 && gy % 100 !== 0) || gy % 400 === 0)) ? 29 : 28)); i++)
-      gDayNo -= gDaysInMonth[i] + ((i === 1 && ((gy % 4 === 0 && gy % 100 !== 0) || gy % 400 === 0)) ? 29 : 28);
+    for (
+      i = 0;
+      gDayNo >=
+      gDaysInMonth[i] + (i === 1 && ((gy % 4 === 0 && gy % 100 !== 0) || gy % 400 === 0) ? 29 : 28);
+      i++
+    )
+      gDayNo -=
+        gDaysInMonth[i] +
+        (i === 1 && ((gy % 4 === 0 && gy % 100 !== 0) || gy % 400 === 0) ? 29 : 28);
 
     gm = i + 1;
     gd = gDayNo + 1;
@@ -127,10 +170,10 @@ export class JalaliCalendarUtils {
     const gYear = gregorianDate.getFullYear();
     const gMonth = gregorianDate.getMonth() + 1;
     const gDay = gregorianDate.getDate();
-    
+
     const jd = this.julianDay(gYear, gMonth, gDay);
     const hijriDate = this.hijriFromJd(jd);
-    
+
     return hijriDate;
   }
 
@@ -150,9 +193,8 @@ export class JalaliCalendarUtils {
     }
     const a = Math.floor(year / 100);
     const b = 2 - a + Math.floor(a / 4);
-    const jd = Math.floor(365.25 * (year + 4716)) + 
-              Math.floor(30.6001 * (month + 1)) + 
-              day + b - 1524.5;
+    const jd =
+      Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day + b - 1524.5;
     return jd;
   }
 
@@ -164,11 +206,11 @@ export class JalaliCalendarUtils {
     const c = Math.floor((b - 122.1) / 365.25);
     const d = Math.floor(365.25 * c);
     const e = Math.floor((b - d) / 30.6001);
-    
+
     const day = Math.floor(b - d - Math.floor(30.6001 * e));
     const month = e < 14 ? e - 1 : e - 13;
     const year = month > 2 ? c - 4716 : c - 4715;
-    
+
     return { year, month, day };
   }
 
@@ -176,34 +218,34 @@ export class JalaliCalendarUtils {
     const epoch = 1948440 - 0.5;
     const daysSinceEpoch = jd - epoch;
     const years = Math.floor(daysSinceEpoch / 354.3666);
-    let remainingDays = daysSinceEpoch - (years * 354.3666);
-    
+    let remainingDays = daysSinceEpoch - years * 354.3666;
+
     let months = 0;
     while (remainingDays > this.getDaysInHijriMonth(years + 1, months + 1)) {
       remainingDays -= this.getDaysInHijriMonth(years + 1, months + 1);
       months++;
     }
-    
+
     const day = Math.floor(remainingDays + 1);
     return {
       year: years + 1,
       month: months + 1,
-      day: day
+      day: day,
     };
   }
 
   private static jdFromHijri(year: number, month: number, day: number): number {
     const epoch = 1948440 - 0.5;
     let jd = epoch;
-    
+
     for (let i = 1; i < year; i++) {
       jd += this.isHijriLeapYear(i) ? 355 : 354;
     }
-    
+
     for (let i = 1; i < month; i++) {
       jd += this.getDaysInHijriMonth(year, i);
     }
-    
+
     jd += day - 1;
     return jd;
   }
@@ -215,12 +257,12 @@ export class JalaliCalendarUtils {
     // ماه‌های قمری دارای 29 یا 30 روز هستند
     // این تابع تقریبی است و بر اساس الگوریتم ساده‌ای استفاده می‌کند
     const daysInMonth = [30, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29];
-    
+
     // سال‌های کبیسه قمری دارای 355 روز هستند
     if (this.isHijriLeapYear(year)) {
       daysInMonth[1] = 30; // صفر
     }
-    
+
     return daysInMonth[month - 1];
   }
 
@@ -274,7 +316,10 @@ export class JalaliCalendarUtils {
   /**
    * بررسی تعطیل رسمی
    */
-  static isHoliday(jalaliDate: { year: number; month: number; day: number }): { isHoliday: boolean; type: 'official' | 'non-official' | null } {
+  static isHoliday(jalaliDate: { year: number; month: number; day: number }): {
+    isHoliday: boolean;
+    type: 'official' | 'non-official' | null;
+  } {
     // تعطیلات رسمی ایران
     const holidays: Array<{ month: number; day: number; type: 'official' | 'non-official' }> = [
       { month: 1, day: 1, type: 'official' }, // نوروز
@@ -288,21 +333,27 @@ export class JalaliCalendarUtils {
       { month: 2, day: 13, type: 'official' }, // روز طبیعت
       { month: 3, day: 14, type: 'official' }, // روز مهندس
       { month: 11, day: 22, type: 'official' }, // روز مبارزه یکم
-      { month: 12, day: 9, type: 'official' } // روز معارف
+      { month: 12, day: 9, type: 'official' }, // روز معارف
     ];
 
-    const holiday = holidays.find(h => h.month === jalaliDate.month && h.day === jalaliDate.day);
+    const holiday = holidays.find((h) => h.month === jalaliDate.month && h.day === jalaliDate.day);
     if (holiday) {
       return { isHoliday: true, type: holiday.type };
     }
 
     // روزهای تعطیل غیررسمی
-    const nonOfficialHolidays: Array<{ month: number; day: number; type: 'official' | 'non-official' }> = [
+    const nonOfficialHolidays: Array<{
+      month: number;
+      day: number;
+      type: 'official' | 'non-official';
+    }> = [
       { month: 1, day: 13, type: 'non-official' }, // روز ملی شدن نوروز
-      { month: 2, day: 14, type: 'non-official' }
+      { month: 2, day: 14, type: 'non-official' },
     ];
 
-    const nonOfficial = nonOfficialHolidays.find(h => h.month === jalaliDate.month && h.day === jalaliDate.day);
+    const nonOfficial = nonOfficialHolidays.find(
+      (h) => h.month === jalaliDate.month && h.day === jalaliDate.day,
+    );
     if (nonOfficial) {
       return { isHoliday: true, type: nonOfficial.type };
     }
@@ -320,10 +371,10 @@ export class JalaliCalendarUtils {
       { month: 2, day: 13, events: ['روز طبیعت'] },
       { month: 3, day: 14, events: ['روز مهندس'] },
       { month: 11, day: 22, events: ['روز مبارزه یکم'] },
-      { month: 12, day: 9, events: ['روز معارف'] }
+      { month: 12, day: 9, events: ['روز معارف'] },
     ];
 
-    const dayEvents = events.find(e => e.month === jalaliDate.month && e.day === jalaliDate.day);
+    const dayEvents = events.find((e) => e.month === jalaliDate.month && e.day === jalaliDate.day);
     return dayEvents ? dayEvents.events : [];
   }
 
@@ -333,7 +384,9 @@ export class JalaliCalendarUtils {
   static getWeekNumber(jalaliYear: number, jalaliMonth: number, jalaliDay: number): number {
     const gregorianDate = this.jalaliToGregorian(jalaliYear, jalaliMonth, jalaliDay);
     const startOfYear = this.jalaliToGregorian(jalaliYear, 1, 1);
-    const days = Math.floor((gregorianDate.getTime() - startOfYear.getTime()) / (1000 * 60 * 60 * 24));
+    const days = Math.floor(
+      (gregorianDate.getTime() - startOfYear.getTime()) / (1000 * 60 * 60 * 24),
+    );
     return Math.floor(days / 7) + 1;
   }
 
@@ -377,7 +430,7 @@ export class JalaliCalendarUtils {
    * بررسی سال کبیسه جلالی
    */
   static isJalaliLeapYear(year: number): boolean {
-    return (((year - 979) % 33) % 4 === 0);
+    return ((year - 979) % 33) % 4 === 0;
   }
 
   /**

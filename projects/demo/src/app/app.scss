@@ -63,7 +63,7 @@ body {
     font-weight: 700;
     margin-bottom: 20px;
     text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    
+
     .gradient-text {
       display: block;
       background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
@@ -185,7 +185,9 @@ body {
   padding: 30px;
   text-align: center;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
   border: 2px solid transparent;
   position: relative;
 
@@ -447,7 +449,6 @@ body {
   }
 }
 
-
 /* ============================================
    New Architecture Styles
    ============================================ */
@@ -482,8 +483,10 @@ body {
   border-radius: 12px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
   &:hover {
     transform: translateY(-4px);
     box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
@@ -494,12 +497,12 @@ body {
   padding: 1.5rem;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
-  
+
   h3 {
     margin: 0 0 0.5rem 0;
     font-size: 1.25rem;
   }
-  
+
   code {
     background: rgba(255, 255, 255, 0.2);
     padding: 0.25rem 0.5rem;
@@ -525,13 +528,13 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  
+
   .bundle-size {
     font-size: 0.875rem;
     color: #6c757d;
     font-weight: 500;
   }
-  
+
   .status {
     font-size: 0.875rem;
     color: #28a745;
@@ -554,21 +557,21 @@ body {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   text-align: center;
   transition: transform 0.3s ease;
-  
+
   &:hover {
     transform: translateY(-4px);
   }
-  
+
   .benefit-icon {
     font-size: 3rem;
     margin-bottom: 1rem;
   }
-  
+
   h3 {
     margin: 0 0 1rem 0;
     color: #2c3e50;
   }
-  
+
   p {
     color: #6c757d;
     margin-bottom: 1.5rem;
@@ -585,16 +588,16 @@ body {
   background: #f8f9fa;
   border-radius: 8px;
   font-size: 0.875rem;
-  
+
   .old {
     color: #dc3545;
     text-decoration: line-through;
   }
-  
+
   .arrow {
     color: #6c757d;
   }
-  
+
   .new {
     color: #28a745;
     font-weight: 600;
@@ -606,18 +609,17 @@ body {
   .themed-components-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .hero-badges {
     flex-direction: column;
     align-items: center;
   }
-  
+
   .card-body {
     padding: 1rem;
     min-height: 300px;
   }
 }
-
 
 .theme-btn-small {
   background: #667eea;
@@ -628,7 +630,7 @@ body {
   font-size: 0.875rem;
   cursor: pointer;
   transition: background 0.3s ease;
-  
+
   &:hover {
     background: #764ba2;
   }
@@ -640,23 +642,23 @@ body {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   border-radius: 12px;
-  
+
   h3 {
     margin: 0 0 1rem 0;
   }
-  
+
   p {
     margin: 0.5rem 0;
     line-height: 1.8;
   }
-  
+
   code {
     background: rgba(255, 255, 255, 0.2);
     padding: 0.25rem 0.5rem;
     border-radius: 4px;
     font-size: 0.875rem;
   }
-  
+
   strong {
     font-weight: 700;
   }

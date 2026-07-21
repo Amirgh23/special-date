@@ -29,7 +29,10 @@
 
 /* Smooth transitions (scoped) */
 .jalali-date-picker * {
-  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s;
 }
 
 /* Responsive design */
@@ -37,11 +40,11 @@
   .jalali-date-picker {
     font-size: 14px;
   }
-  
+
   .calendar-container {
     padding: 12px;
   }
-  
+
   .calendar-days {
     gap: 4px;
   }

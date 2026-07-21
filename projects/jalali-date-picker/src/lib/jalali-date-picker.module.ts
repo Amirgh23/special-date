@@ -18,7 +18,7 @@ import { HolidaysService } from './core/services/holidays.service';
     CalendarSwitchComponent,
     ThemeSelectorComponent,
     ColorPickerComponent,
-    DayInfoModalComponent
+    DayInfoModalComponent,
   ],
   exports: [
     JalaliDatePickerComponent,
@@ -26,12 +26,8 @@ import { HolidaysService } from './core/services/holidays.service';
     CalendarSwitchComponent,
     ThemeSelectorComponent,
     ColorPickerComponent,
-    DayInfoModalComponent
+    DayInfoModalComponent,
   ],
-  providers: [
-    JalaliDateService,
-    ThemeService,
-    HolidaysService
-  ]
+  providers: [JalaliDateService, ThemeService, HolidaysService],
 })
-export class JalaliDatePickerModule { }
+export class JalaliDatePickerModule {}

@@ -34,7 +34,7 @@ import { ThemeService } from '../../core/services/theme.service';
     },
   ],
   template: `
-    <jalali-date-picker 
+    <jalali-date-picker
       class="vaporwave-theme"
       [selectedDate]="selectedDate"
       [selectionMode]="selectionMode"
@@ -44,7 +44,8 @@ import { ThemeService } from '../../core/services/theme.service';
       [maxDate]="maxDate"
       (dateSelect)="onDateSelect($event)"
       (rangeSelect)="onRangeSelect($event)"
-      (multipleSelect)="onMultipleSelect($event)">
+      (multipleSelect)="onMultipleSelect($event)"
+    >
     </jalali-date-picker>
   `,
   styleUrls: ['./vaporwave-date-picker.component.scss'],
@@ -69,7 +70,7 @@ export class VaporwaveDatePickerComponent implements ControlValueAccessor, OnIni
   constructor(
     private cdr: ChangeDetectorRef,
     private jalaliDateService: JalaliDateService,
-    private themeService: ThemeService
+    private themeService: ThemeService,
   ) {}
 
   ngOnInit() {
@@ -81,7 +82,13 @@ export class VaporwaveDatePickerComponent implements ControlValueAccessor, OnIni
 
   writeValue(value: DatePickerValue): void {
     if (this.selectionMode === 'range') {
-      if (value && typeof value === 'object' && !Array.isArray(value) && 'start' in value && 'end' in value) {
+      if (
+        value &&
+        typeof value === 'object' &&
+        !Array.isArray(value) &&
+        'start' in value &&
+        'end' in value
+      ) {
         this.selectedRange = value as DateRange;
       } else {
         this.selectedRange = { start: null, end: null };

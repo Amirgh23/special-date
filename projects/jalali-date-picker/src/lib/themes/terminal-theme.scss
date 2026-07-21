@@ -1,6 +1,6 @@
 /* Terminal theme with phosphor green and retro feel */
 
-[data-theme="terminal"],
+[data-theme='terminal'],
 .terminal-theme {
   --primary-color: #22c55e;
   --secondary-color: #86efac;
@@ -10,7 +10,7 @@
   --text-color: #bbf7d0;
   --text-muted: #4ade80;
   --border-color: rgba(34, 197, 94, 0.25);
-  
+
   /* Typography - Monospace for terminal feel */
   --font-family: 'Courier New', 'Monaco', 'Consolas', monospace;
   --font-size-base: 14px;
@@ -19,33 +19,33 @@
   --font-weight-normal: 400;
   --font-weight-bold: 700;
   --letter-spacing: 0.5px;
-  
+
   /* Spacing */
   --spacing-xs: 4px;
   --spacing-sm: 8px;
   --spacing-md: 12px;
   --spacing-lg: 16px;
-  
+
   /* No rounded corners for terminal */
   --radius-sm: 0;
   --radius-md: 0;
   --radius-lg: 0;
-  
+
   /* Fast transitions for snappy terminal feel */
   --transition-fast: 0.1s;
   --transition-normal: 0.2s;
-  
+
   .calendar-container {
     background: var(--background);
     border: 2px solid var(--primary-color);
     border-radius: 0;
-    box-shadow: 
+    box-shadow:
       0 0 20px rgba(34, 197, 94, 0.3),
       inset 0 0 40px rgba(34, 197, 94, 0.05);
     position: relative;
     font-family: var(--font-family);
     padding: var(--spacing-md);
-    
+
     /* Scanline effect */
     &::before {
       content: '';
@@ -64,7 +64,7 @@
       pointer-events: none;
       z-index: 1;
     }
-    
+
     /* CRT flicker effect */
     &::after {
       content: '';
@@ -79,22 +79,28 @@
       z-index: 1;
     }
   }
-  
+
   @keyframes terminal-flicker {
-    0% { opacity: 0.97; }
-    50% { opacity: 1; }
-    100% { opacity: 0.97; }
+    0% {
+      opacity: 0.97;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.97;
+    }
   }
-  
+
   .calendar-popup {
     background: var(--background);
     border: 2px solid var(--primary-color);
     border-radius: 0;
-    box-shadow: 
+    box-shadow:
       0 0 30px rgba(34, 197, 94, 0.4),
       inset 0 0 40px rgba(34, 197, 94, 0.05);
     font-family: var(--font-family);
-    
+
     /* Terminal header */
     &::before {
       content: '> JALALI_CALENDAR.EXE';
@@ -108,7 +114,7 @@
       text-shadow: 0 0 5px rgba(34, 197, 94, 0.5);
     }
   }
-  
+
   .date-input {
     background: var(--background-light);
     border: 2px solid var(--border-color);
@@ -119,26 +125,26 @@
     letter-spacing: var(--letter-spacing);
     text-shadow: 0 0 3px rgba(187, 247, 208, 0.5);
     padding: var(--spacing-sm);
-    
+
     &::before {
       content: '> ';
       color: var(--primary-color);
     }
-    
+
     &:focus {
       border-color: var(--primary-color);
-      box-shadow: 
+      box-shadow:
         0 0 10px rgba(34, 197, 94, 0.4),
         inset 0 0 10px rgba(34, 197, 94, 0.1);
       outline: none;
     }
-    
+
     &::placeholder {
       color: var(--text-muted);
       opacity: 0.6;
     }
   }
-  
+
   .calendar-day {
     background: var(--background-light);
     border: 1px solid var(--border-color);
@@ -150,23 +156,23 @@
     text-shadow: 0 0 3px rgba(187, 247, 208, 0.5);
     transition: all var(--transition-fast);
     position: relative;
-    
+
     /* ASCII border effect on hover */
     &:hover:not(.other-month):not(.header) {
       background: rgba(34, 197, 94, 0.15);
       border-color: var(--primary-color);
-      box-shadow: 
+      box-shadow:
         0 0 10px rgba(34, 197, 94, 0.3),
         inset 0 0 10px rgba(34, 197, 94, 0.1);
       transform: scale(1.05);
-      
+
       &::before {
         content: '[';
         position: absolute;
         left: 2px;
         color: var(--primary-color);
       }
-      
+
       &::after {
         content: ']';
         position: absolute;
@@ -174,7 +180,7 @@
         color: var(--primary-color);
       }
     }
-    
+
     &.header {
       background: var(--background);
       border: none;
@@ -182,7 +188,7 @@
       font-weight: var(--font-weight-bold);
       text-shadow: 0 0 5px rgba(34, 197, 94, 0.5);
     }
-    
+
     &.other-month {
       background: transparent;
       border-color: transparent;
@@ -190,7 +196,7 @@
       opacity: 0.3;
     }
   }
-  
+
   .theme-btn,
   .date-input-btn,
   .nav-btn {
@@ -204,20 +210,20 @@
     text-shadow: 0 0 3px rgba(34, 197, 94, 0.5);
     padding: var(--spacing-sm) var(--spacing-md);
     transition: all var(--transition-fast);
-    
+
     &:hover {
       background: rgba(34, 197, 94, 0.2);
       border-color: var(--secondary-color);
       box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
       transform: scale(1.05);
     }
-    
+
     &:active {
       background: var(--primary-color);
       color: var(--background);
     }
   }
-  
+
   .today-btn {
     background: var(--background-light);
     border: 1px solid var(--primary-color);
@@ -228,35 +234,35 @@
     font-weight: var(--font-weight-bold);
     text-shadow: 0 0 3px rgba(34, 197, 94, 0.5);
     padding: var(--spacing-sm) var(--spacing-md);
-    
+
     &::before {
       content: '> ';
     }
-    
+
     &:hover {
       background: var(--primary-color);
       color: var(--background);
       box-shadow: 0 0 15px rgba(34, 197, 94, 0.6);
     }
   }
-  
+
   .selected {
     background: var(--primary-color);
     color: var(--background);
     border-color: var(--secondary-color);
-    box-shadow: 
+    box-shadow:
       0 0 15px rgba(34, 197, 94, 0.5),
       inset 0 0 10px rgba(0, 0, 0, 0.3);
     font-weight: var(--font-weight-bold);
     text-shadow: none;
-    
+
     &::before {
       content: '>';
       position: absolute;
       left: 4px;
       color: var(--background);
     }
-    
+
     &::after {
       content: '<';
       position: absolute;
@@ -264,42 +270,43 @@
       color: var(--background);
     }
   }
-  
+
   .today {
     border: 2px solid var(--secondary-color);
     box-shadow: 0 0 10px rgba(134, 239, 172, 0.4);
     animation: terminal-pulse 2s ease-in-out infinite;
   }
-  
+
   @keyframes terminal-pulse {
-    0%, 100% {
+    0%,
+    100% {
       box-shadow: 0 0 10px rgba(134, 239, 172, 0.4);
     }
     50% {
       box-shadow: 0 0 20px rgba(134, 239, 172, 0.6);
     }
   }
-  
+
   .holiday {
     background: rgba(234, 179, 8, 0.2);
     border-color: var(--accent-color);
     color: var(--accent-color);
     text-shadow: 0 0 3px rgba(234, 179, 8, 0.5);
   }
-  
+
   .official-holiday {
     background: rgba(34, 197, 94, 0.2);
     border-color: var(--primary-color);
     color: var(--primary-color);
   }
-  
+
   .holiday-dot {
     background: var(--accent-color);
     box-shadow: 0 0 5px var(--accent-color);
     width: 4px;
     height: 4px;
   }
-  
+
   .current-month,
   .current-year {
     font-family: var(--font-family);
@@ -309,47 +316,49 @@
     text-shadow: 0 0 5px rgba(34, 197, 94, 0.5);
     letter-spacing: 1px;
   }
-  
+
   /* Cursor blink effect */
   @keyframes cursor-blink {
-    0%, 49% {
+    0%,
+    49% {
       opacity: 1;
     }
-    50%, 100% {
+    50%,
+    100% {
       opacity: 0;
     }
   }
-  
+
   .current-month::after {
     content: '_';
     animation: cursor-blink 1s infinite;
     margin-left: 4px;
     color: var(--primary-color);
   }
-  
+
   /* Terminal scrollbar */
   ::-webkit-scrollbar {
     width: 12px;
     height: 12px;
     background: var(--background);
   }
-  
+
   ::-webkit-scrollbar-track {
     background: var(--background-light);
     border: 1px solid var(--border-color);
   }
-  
+
   ::-webkit-scrollbar-thumb {
     background: var(--primary-color);
     border: 1px solid var(--secondary-color);
     box-shadow: 0 0 5px rgba(34, 197, 94, 0.5);
-    
+
     &:hover {
       background: var(--secondary-color);
       box-shadow: 0 0 10px rgba(134, 239, 172, 0.7);
     }
   }
-  
+
   /* Boot sequence animation */
   @keyframes terminal-boot {
     0% {
@@ -365,7 +374,7 @@
       transform: scaleY(1);
     }
   }
-  
+
   .calendar-container {
     animation: terminal-boot 0.3s ease-out;
   }

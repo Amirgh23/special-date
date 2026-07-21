@@ -1,6 +1,6 @@
 /* Sunset theme with orange/pink and warm gradients */
 
-[data-theme="sunset"] {
+[data-theme='sunset'] {
   --primary-color: #f97316;
   --secondary-color: #fb7185;
   --accent-color: #a855f7;
@@ -9,7 +9,7 @@
   --text-color: #431407;
   --text-muted: #9a3412;
   --border-color: #fed7aa;
-  
+
   .calendar-container {
     background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
     border: 2px solid var(--border-color);
@@ -17,7 +17,7 @@
     box-shadow: 0 12px 40px rgba(249, 115, 22, 0.18);
     position: relative;
     overflow: hidden;
-    
+
     &::before {
       content: '';
       position: absolute;
@@ -29,9 +29,10 @@
       animation: sunset-glow 10s ease-in-out infinite;
     }
   }
-  
+
   @keyframes sunset-glow {
-    0%, 100% {
+    0%,
+    100% {
       transform: translate(0, 0) scale(1);
       opacity: 0.5;
     }
@@ -40,29 +41,29 @@
       opacity: 0.8;
     }
   }
-  
+
   .calendar-popup {
     background: var(--background);
     border: 2px solid var(--border-color);
     box-shadow: 0 20px 60px rgba(249, 115, 22, 0.25);
   }
-  
+
   .date-input {
     background: white;
     border: 2px solid var(--border-color);
     color: var(--text-color);
-    
+
     &:focus {
       border-color: var(--primary-color);
       box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.15);
     }
   }
-  
+
   .calendar-day {
     background: white;
     border: 1px solid var(--border-color);
     color: var(--text-color);
-    
+
     &:hover {
       background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(251, 113, 133, 0.1));
       border-color: var(--primary-color);
@@ -70,20 +71,20 @@
       box-shadow: 0 6px 16px rgba(249, 115, 22, 0.2);
     }
   }
-  
+
   .selected {
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     color: white;
     border-color: var(--accent-color);
     box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
   }
-  
+
   .today {
     border: 2px solid var(--secondary-color);
     background: rgba(251, 113, 133, 0.1);
     box-shadow: 0 0 12px rgba(251, 113, 133, 0.3);
   }
-  
+
   .holiday {
     background: rgba(168, 85, 247, 0.15);
     border-color: var(--accent-color);

@@ -1,24 +1,24 @@
 /* Glassmorphism Theme for Jalali Date Picker */
 
-[data-theme="glassmorphism"],
+[data-theme='glassmorphism'],
 .glassmorphism-theme {
   /* Primary colors */
   --primary-color: #6366f1;
   --primary-hover: #4f46e5;
   --secondary-color: #8b5cf6;
   --accent-color: #ec4899;
-  
+
   /* Background and surfaces */
   --background: rgba(255, 255, 255, 0.1);
   --background-light: rgba(255, 255, 255, 0.15);
   --surface: rgba(255, 255, 255, 0.2);
   --surface-hover: rgba(255, 255, 255, 0.3);
-  
+
   /* Text colors */
   --text-color: #1f2937;
   --text-muted: #6b7280;
   --text-light: #9ca3af;
-  
+
   /* Border and shadow */
   --border-color: rgba(255, 255, 255, 0.3);
   --border-hover: rgba(255, 255, 255, 0.5);
@@ -26,15 +26,15 @@
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-  
+
   /* Error and success */
   --error-color: #ef4444;
   --success-color: #10b981;
-  
+
   /* Holiday colors */
   --holiday-color: #f59e0b;
   --weekend-color: #f87171;
-  
+
   /* Typography */
   --font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
   --font-size-base: 16px;
@@ -46,26 +46,26 @@
   --font-weight-bold: 600;
   --line-height: 1.5;
   --letter-spacing: 0.5px;
-  
+
   /* Spacing */
   --spacing-xs: 4px;
   --spacing-sm: 8px;
   --spacing-md: 16px;
   --spacing-lg: 24px;
   --spacing-xl: 32px;
-  
+
   /* Border radius */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 20px;
   --radius-full: 9999px;
-  
+
   /* Transitions */
   --transition-fast: 0.15s ease-in-out;
   --transition-normal: 0.25s ease-in-out;
   --transition-slow: 0.35s ease-in-out;
-  
+
   /* Blur effects */
   --blur-sm: 5px;
   --blur-md: 10px;
@@ -73,7 +73,7 @@
 }
 
 /* Date picker container */
-[data-theme="glassmorphism"] .date-picker-container,
+[data-theme='glassmorphism'] .date-picker-container,
 .glassmorphism-theme .date-picker-container {
   position: relative;
   display: inline-block;
@@ -86,7 +86,7 @@
 }
 
 /* Date input */
-[data-theme="glassmorphism"] .date-input,
+[data-theme='glassmorphism'] .date-input,
 .glassmorphism-theme .date-input {
   width: 100%;
   padding: var(--spacing-md) 40px var(--spacing-md) var(--spacing-md);
@@ -100,14 +100,14 @@
   transition: all var(--transition-normal);
   backdrop-filter: blur(var(--blur-md));
   -webkit-backdrop-filter: blur(var(--blur-md));
-  
+
   &:focus {
     outline: none;
     border-color: var(--primary-color);
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
     background: var(--surface-hover);
   }
-  
+
   &:hover {
     background: var(--surface-hover);
     border-color: var(--border-hover);
@@ -115,7 +115,7 @@
 }
 
 /* Date input button */
-[data-theme="glassmorphism"] .date-input-btn,
+[data-theme='glassmorphism'] .date-input-btn,
 .glassmorphism-theme .date-input-btn {
   position: absolute;
   right: var(--spacing-sm);
@@ -134,7 +134,7 @@
   transition: all var(--transition-normal);
   backdrop-filter: blur(var(--blur-md));
   -webkit-backdrop-filter: blur(var(--blur-md));
-  
+
   &:hover {
     background: var(--primary-color);
     color: white;
@@ -144,7 +144,7 @@
 }
 
 /* Calendar popup */
-[data-theme="glassmorphism"] .calendar-popup,
+[data-theme='glassmorphism'] .calendar-popup,
 .glassmorphism-theme .calendar-popup {
   position: absolute;
   top: 100%;
@@ -162,7 +162,7 @@
   transition: all var(--transition-slow);
   backdrop-filter: blur(var(--blur-lg));
   -webkit-backdrop-filter: blur(var(--blur-lg));
-  
+
   &.visible {
     opacity: 1;
     visibility: visible;
@@ -171,7 +171,7 @@
 }
 
 /* Calendar header */
-[data-theme="glassmorphism"] .calendar-header,
+[data-theme='glassmorphism'] .calendar-header,
 .glassmorphism-theme .calendar-header {
   display: flex;
   justify-content: space-between;
@@ -181,7 +181,7 @@
 }
 
 /* Theme button */
-[data-theme="glassmorphism"] .theme-btn,
+[data-theme='glassmorphism'] .theme-btn,
 .glassmorphism-theme .theme-btn {
   background: var(--surface);
   border: 1px solid var(--border-color);
@@ -196,7 +196,7 @@
   transition: all var(--transition-normal);
   backdrop-filter: blur(var(--blur-md));
   -webkit-backdrop-filter: blur(var(--blur-md));
-  
+
   &:hover {
     background: var(--secondary-color);
     color: white;
@@ -206,7 +206,7 @@
 }
 
 /* Calendar container */
-[data-theme="glassmorphism"] .calendar-container,
+[data-theme='glassmorphism'] .calendar-container,
 .glassmorphism-theme .calendar-container {
   background: var(--surface);
   border-radius: var(--radius-lg);
@@ -216,7 +216,7 @@
 }
 
 /* Navigation buttons */
-[data-theme="glassmorphism"] .nav-btn,
+[data-theme='glassmorphism'] .nav-btn,
 .glassmorphism-theme .nav-btn {
   background: var(--surface);
   border: 1px solid var(--border-color);
@@ -232,7 +232,7 @@
   transition: all var(--transition-normal);
   backdrop-filter: blur(var(--blur-md));
   -webkit-backdrop-filter: blur(var(--blur-md));
-  
+
   &:hover {
     background: var(--primary-color);
     color: white;
@@ -242,21 +242,21 @@
 }
 
 /* Current month and year */
-[data-theme="glassmorphism"] .current-month,
+[data-theme='glassmorphism'] .current-month,
 .glassmorphism-theme .current-month {
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
   color: var(--text-color);
 }
 
-[data-theme="glassmorphism"] .current-year,
+[data-theme='glassmorphism'] .current-year,
 .glassmorphism-theme .current-year {
   font-size: var(--font-size-lg);
   color: var(--text-muted);
 }
 
 /* Today button */
-[data-theme="glassmorphism"] .today-btn,
+[data-theme='glassmorphism'] .today-btn,
 .glassmorphism-theme .today-btn {
   background: var(--primary-color);
   color: white;
@@ -269,7 +269,7 @@
   transition: all var(--transition-normal);
   backdrop-filter: blur(var(--blur-md));
   -webkit-backdrop-filter: blur(var(--blur-md));
-  
+
   &:hover {
     background: var(--primary-hover);
     transform: scale(1.05);
@@ -277,7 +277,7 @@
 }
 
 /* Calendar days grid */
-[data-theme="glassmorphism"] .calendar-days,
+[data-theme='glassmorphism'] .calendar-days,
 .glassmorphism-theme .calendar-days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -285,7 +285,7 @@
 }
 
 /* Calendar day cells */
-[data-theme="glassmorphism"] .calendar-day,
+[data-theme='glassmorphism'] .calendar-day,
 .glassmorphism-theme .calendar-day {
   aspect-ratio: 1;
   display: flex;
@@ -300,7 +300,7 @@
   position: relative;
   backdrop-filter: blur(var(--blur-md));
   -webkit-backdrop-filter: blur(var(--blur-md));
-  
+
   &.header {
     font-weight: var(--font-weight-bold);
     color: var(--text-color);
@@ -309,48 +309,48 @@
     cursor: default;
     padding: var(--spacing-sm);
   }
-  
+
   &.other-month {
     background: var(--surface-light);
     border: none;
     cursor: default;
     color: var(--text-muted);
   }
-  
+
   &.today {
     border-color: var(--primary-color);
     background: rgba(99, 102, 241, 0.1);
     font-weight: var(--font-weight-bold);
     transform: scale(1.05);
   }
-  
+
   &.selected {
     background: var(--primary-color);
     color: white;
     border-color: var(--primary-color);
     transform: scale(1.05);
   }
-  
+
   &.holiday {
     border-color: var(--holiday-color);
     background: rgba(245, 158, 11, 0.1);
   }
-  
+
   &.weekend {
     background: rgba(248, 113, 113, 0.1);
     border-color: var(--weekend-color);
   }
-  
+
   &.official-holiday {
     background: rgba(99, 102, 241, 0.15);
     border-color: var(--primary-color);
   }
-  
+
   &.non-official-holiday {
     background: rgba(245, 158, 11, 0.1);
     border-color: var(--holiday-color);
   }
-  
+
   &:hover:not(.header):not(.other-month) {
     transform: translateY(-3px) scale(1.05);
     box-shadow: var(--shadow-lg);
@@ -359,19 +359,19 @@
 }
 
 /* Day number */
-[data-theme="glassmorphism"] .day-number,
+[data-theme='glassmorphism'] .day-number,
 .glassmorphism-theme .day-number {
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-medium);
   color: var(--text-color);
-  
+
   .selected & {
     color: white;
   }
 }
 
 /* Holiday dot */
-[data-theme="glassmorphism"] .holiday-dot,
+[data-theme='glassmorphism'] .holiday-dot,
 .glassmorphism-theme .holiday-dot {
   width: 5px;
   height: 5px;
@@ -381,7 +381,7 @@
 }
 
 /* Theme selector panel */
-[data-theme="glassmorphism"] .theme-panel,
+[data-theme='glassmorphism'] .theme-panel,
 .glassmorphism-theme .theme-panel {
   padding: var(--spacing-lg);
   border-top: 1px solid var(--border-color);
@@ -393,7 +393,7 @@
   transition: all var(--transition-slow);
   backdrop-filter: blur(var(--blur-md));
   -webkit-backdrop-filter: blur(var(--blur-md));
-  
+
   &.visible {
     opacity: 1;
     visibility: visible;
@@ -404,49 +404,49 @@
 
 /* Responsive design */
 @media (max-width: 600px) {
-  [data-theme="glassmorphism"] .date-picker-container,
+  [data-theme='glassmorphism'] .date-picker-container,
   .glassmorphism-theme .date-picker-container {
     max-width: 100%;
   }
-  
-  [data-theme="glassmorphism"] .calendar-popup,
+
+  [data-theme='glassmorphism'] .calendar-popup,
   .glassmorphism-theme .calendar-popup {
     left: 50%;
     transform: translateX(-50%) translateY(-10px) scale(0.95);
     min-width: 90vw;
     max-width: 90vw;
-    
+
     &.visible {
       transform: translateX(-50%) translateY(0) scale(1);
     }
   }
-  
-  [data-theme="glassmorphism"] .calendar-container,
+
+  [data-theme='glassmorphism'] .calendar-container,
   .glassmorphism-theme .calendar-container {
     padding: var(--spacing-sm);
   }
-  
-  [data-theme="glassmorphism"] .calendar-header,
+
+  [data-theme='glassmorphism'] .calendar-header,
   .glassmorphism-theme .calendar-header {
     flex-direction: column;
     gap: var(--spacing-sm);
     text-align: center;
   }
-  
-  [data-theme="glassmorphism"] .header-left,
+
+  [data-theme='glassmorphism'] .header-left,
   .glassmorphism-theme .header-left {
     flex-wrap: wrap;
     justify-content: center;
   }
-  
-  [data-theme="glassmorphism"] .current-month,
-  [data-theme="glassmorphism"] .current-year,
+
+  [data-theme='glassmorphism'] .current-month,
+  [data-theme='glassmorphism'] .current-year,
   .glassmorphism-theme .current-month,
   .glassmorphism-theme .current-year {
     font-size: var(--font-size-base);
   }
-  
-  [data-theme="glassmorphism"] .day-number,
+
+  [data-theme='glassmorphism'] .day-number,
   .glassmorphism-theme .day-number {
     font-size: var(--font-size-sm);
   }

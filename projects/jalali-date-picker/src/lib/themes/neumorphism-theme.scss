@@ -13,7 +13,7 @@
   --text-color: #4a5568;
   --text-muted: #718096;
   --border-color: transparent;
-  
+
   /* Neumorphic Shadows */
   --shadow-light: #ffffff;
   --shadow-dark: #a3b1c6;
@@ -21,16 +21,16 @@
   --shadow-outset: 8px 8px 16px #a3b1c6, -8px -8px 16px #ffffff;
   --shadow-outset-sm: 4px 4px 8px #a3b1c6, -4px -4px 8px #ffffff;
   --shadow-outset-lg: 12px 12px 24px #a3b1c6, -12px -12px 24px #ffffff;
-  
+
   /* Border Radius */
   --border-radius-sm: 12px;
   --border-radius-md: 16px;
   --border-radius-lg: 24px;
-  
+
   /* Transitions */
   --transition-fast: 0.2s ease;
   --transition-normal: 0.3s ease;
-  
+
   font-family: 'Poppins', 'Inter', sans-serif;
   background: var(--background-color);
   color: var(--text-color);
@@ -47,21 +47,21 @@
   color: var(--text-color) !important;
   box-shadow: var(--shadow-inset-light) !important;
   transition: all var(--transition-normal) !important;
-  
+
   &:hover {
-    box-shadow: 
+    box-shadow:
       inset 4px 4px 8px #a3b1c6,
       inset -4px -4px 8px #ffffff !important;
   }
-  
+
   &:focus {
-    box-shadow: 
+    box-shadow:
       inset 6px 6px 12px #a3b1c6,
       inset -6px -6px 12px #ffffff,
       0 0 0 3px rgba(99, 102, 241, 0.1) !important;
     outline: none !important;
   }
-  
+
   &::placeholder {
     color: var(--text-muted);
     opacity: 0.7;
@@ -82,14 +82,14 @@
   box-shadow: var(--shadow-outset-sm) !important;
   transition: all var(--transition-fast) !important;
   cursor: pointer;
-  
+
   &:hover {
-    box-shadow: 
+    box-shadow:
       6px 6px 12px #a3b1c6,
       -6px -6px 12px #ffffff !important;
     transform: translateY(-2px);
   }
-  
+
   &:active {
     box-shadow: var(--shadow-inset-light) !important;
     transform: translateY(0);
@@ -105,20 +105,20 @@
   font-size: 15px !important;
   font-weight: 600 !important;
   color: #ffffff !important;
-  box-shadow: 
+  box-shadow:
     8px 8px 16px rgba(99, 102, 241, 0.3),
     -8px -8px 16px rgba(139, 92, 246, 0.1) !important;
   transition: all var(--transition-fast) !important;
-  
+
   &:hover {
-    box-shadow: 
+    box-shadow:
       10px 10px 20px rgba(99, 102, 241, 0.4),
       -10px -10px 20px rgba(139, 92, 246, 0.15) !important;
     transform: translateY(-2px);
   }
-  
+
   &:active {
-    box-shadow: 
+    box-shadow:
       inset 4px 4px 8px rgba(0, 0, 0, 0.2),
       inset -4px -4px 8px rgba(255, 255, 255, 0.1) !important;
     transform: translateY(0);
@@ -153,53 +153,53 @@
   font-size: 14px !important;
   font-weight: 500 !important;
   color: var(--text-color) !important;
-  box-shadow: 
+  box-shadow:
     4px 4px 8px #a3b1c6,
     -4px -4px 8px #ffffff !important;
   transition: all var(--transition-fast) !important;
   cursor: pointer;
-  
+
   &:hover {
-    box-shadow: 
+    box-shadow:
       6px 6px 12px #a3b1c6,
       -6px -6px 12px #ffffff !important;
     transform: translateY(-2px) scale(1.05);
   }
-  
+
   &:active {
     box-shadow: var(--shadow-inset-light) !important;
     transform: translateY(0) scale(1);
   }
-  
+
   &.selected {
     background: linear-gradient(145deg, #6366f1, #8b5cf6) !important;
     color: #ffffff !important;
     font-weight: 600 !important;
-    box-shadow: 
+    box-shadow:
       inset 4px 4px 8px rgba(0, 0, 0, 0.2),
       inset -4px -4px 8px rgba(255, 255, 255, 0.1),
       0 0 20px rgba(99, 102, 241, 0.3) !important;
   }
-  
+
   &.today {
-    box-shadow: 
+    box-shadow:
       4px 4px 8px #a3b1c6,
       -4px -4px 8px #ffffff,
       0 0 0 2px var(--primary-color) !important;
     font-weight: 600 !important;
   }
-  
+
   &.disabled {
     color: var(--text-muted) !important;
     opacity: 0.5;
     cursor: not-allowed;
-    box-shadow: 
+    box-shadow:
       2px 2px 4px #a3b1c6,
       -2px -2px 4px #ffffff !important;
-    
+
     &:hover {
       transform: none;
-      box-shadow: 
+      box-shadow:
         2px 2px 4px #a3b1c6,
         -2px -2px 4px #ffffff !important;
     }
@@ -216,7 +216,7 @@
   padding: 10px !important;
   background: var(--background-light);
   border-radius: var(--border-radius-sm);
-  box-shadow: 
+  box-shadow:
     2px 2px 4px #a3b1c6,
     -2px -2px 4px #ffffff;
   margin-bottom: 8px;
@@ -233,13 +233,13 @@
   color: var(--text-color) !important;
   box-shadow: var(--shadow-outset-sm) !important;
   transition: all var(--transition-fast) !important;
-  
+
   &:hover {
-    box-shadow: 
+    box-shadow:
       6px 6px 12px #a3b1c6,
       -6px -6px 12px #ffffff !important;
   }
-  
+
   &:active {
     box-shadow: var(--shadow-inset-light) !important;
   }
@@ -288,7 +288,7 @@
   position: relative;
   cursor: pointer;
   transition: all var(--transition-normal);
-  
+
   .toggle-thumb {
     background: var(--background-light);
     border-radius: 50%;
@@ -296,7 +296,7 @@
     height: 24px;
     box-shadow: var(--shadow-outset-sm);
     transition: all var(--transition-normal);
-    
+
     &.active {
       transform: translateX(28px);
       background: linear-gradient(145deg, #6366f1, #8b5cf6);

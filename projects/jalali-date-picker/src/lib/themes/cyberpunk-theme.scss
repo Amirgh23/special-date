@@ -17,12 +17,12 @@
   --glow-cyan: #00ffff;
   --glow-magenta: #ff0055;
   --glow-yellow: #ffff00;
-  
+
   font-family: 'Share Tech Mono', 'Courier New', monospace;
   background: linear-gradient(180deg, #0d0221 0%, #1a0933 50%, #0d0221 100%);
   color: var(--text-color);
   position: relative;
-  
+
   /* Cyberpunk Grid */
   &::before {
     content: '';
@@ -31,9 +31,21 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-image: 
-      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 255, 0.03) 2px, rgba(0, 255, 255, 0.03) 4px),
-      repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255, 0, 85, 0.03) 2px, rgba(255, 0, 85, 0.03) 4px);
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 255, 255, 0.03) 2px,
+        rgba(0, 255, 255, 0.03) 4px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 0, 85, 0.03) 2px,
+        rgba(255, 0, 85, 0.03) 4px
+      );
     pointer-events: none;
     animation: cyberpunk-scan 8s linear infinite;
   }
@@ -49,19 +61,26 @@
   font-size: 14px !important;
   font-weight: 700 !important;
   color: var(--text-color) !important;
-  text-shadow: 
+  text-shadow:
     0 0 10px var(--glow-cyan),
     2px 0 5px var(--glow-magenta),
     -2px 0 5px var(--glow-cyan) !important;
-  box-shadow: 
+  box-shadow:
     0 0 20px rgba(0, 255, 255, 0.5),
     inset 0 0 20px rgba(0, 255, 255, 0.1) !important;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    10px 100%,
+    0 calc(100% - 10px)
+  );
   position: relative;
-  
+
   &:focus {
     animation: cyberpunk-glitch 0.3s infinite;
-    box-shadow: 
+    box-shadow:
       0 0 30px rgba(0, 255, 255, 0.8),
       0 0 50px rgba(255, 0, 85, 0.4),
       inset 0 0 30px rgba(0, 255, 255, 0.2) !important;
@@ -83,18 +102,18 @@
   text-shadow: 0 0 10px var(--glow-cyan) !important;
   text-transform: uppercase;
   letter-spacing: 2px;
-  box-shadow: 
+  box-shadow:
     0 0 15px rgba(0, 255, 255, 0.5),
     inset 0 0 15px rgba(0, 255, 255, 0.1) !important;
   clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
-  
+
   &:hover {
     border-color: var(--glow-magenta) !important;
     color: var(--glow-magenta) !important;
-    text-shadow: 
+    text-shadow:
       0 0 15px var(--glow-magenta),
       2px 0 10px var(--glow-cyan) !important;
-    box-shadow: 
+    box-shadow:
       0 0 25px rgba(255, 0, 85, 0.7),
       inset 0 0 20px rgba(255, 0, 85, 0.2) !important;
     animation: cyberpunk-glitch-btn 0.2s;
@@ -113,12 +132,19 @@
   text-shadow: 0 0 10px rgba(255, 255, 255, 0.8) !important;
   text-transform: uppercase;
   letter-spacing: 3px;
-  box-shadow: 
+  box-shadow:
     0 0 40px rgba(255, 255, 0, 0.8),
     0 0 60px rgba(0, 255, 255, 0.6),
     inset 0 0 20px rgba(255, 255, 255, 0.3) !important;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-  
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    10px 100%,
+    0 calc(100% - 10px)
+  );
+
   &:hover {
     animation: cyberpunk-pulse 0.5s infinite;
   }
@@ -130,14 +156,21 @@
   backdrop-filter: blur(20px);
   border: 3px solid var(--glow-cyan) !important;
   border-radius: 0 !important;
-  box-shadow: 
+  box-shadow:
     0 0 50px rgba(0, 255, 255, 0.6),
     0 0 100px rgba(255, 0, 85, 0.4),
     inset 0 0 50px rgba(0, 255, 255, 0.05) !important;
   padding: 20px !important;
-  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+  clip-path: polygon(
+    0 0,
+    calc(100% - 15px) 0,
+    100% 15px,
+    100% 100%,
+    15px 100%,
+    0 calc(100% - 15px)
+  );
   position: relative;
-  
+
   &::after {
     content: 'SYSTEM ONLINE';
     position: absolute;
@@ -162,36 +195,36 @@
   font-weight: 700 !important;
   color: var(--text-color) !important;
   text-shadow: 0 0 8px var(--text-color) !important;
-  box-shadow: 
+  box-shadow:
     0 0 10px rgba(0, 255, 255, 0.3),
     inset 0 0 10px rgba(0, 255, 255, 0.05) !important;
   clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
   position: relative;
-  
+
   &:hover {
     border-color: var(--glow-magenta) !important;
     color: var(--glow-magenta) !important;
-    text-shadow: 
+    text-shadow:
       0 0 15px var(--glow-magenta),
       2px 0 10px var(--glow-cyan) !important;
-    box-shadow: 
+    box-shadow:
       0 0 30px rgba(255, 0, 85, 0.7),
       inset 0 0 20px rgba(255, 0, 85, 0.2) !important;
     transform: scale(1.1);
     animation: cyberpunk-glitch-day 0.3s;
   }
-  
+
   &.selected {
     background: linear-gradient(135deg, var(--glow-cyan), var(--glow-magenta)) !important;
     border-color: var(--glow-yellow) !important;
     color: #000000 !important;
     text-shadow: 0 0 10px rgba(255, 255, 255, 0.8) !important;
     font-weight: 900 !important;
-    box-shadow: 
+    box-shadow:
       0 0 40px rgba(255, 255, 0, 0.8),
       inset 0 0 20px rgba(255, 255, 255, 0.3) !important;
   }
-  
+
   &.today::before {
     content: '>';
     position: absolute;
@@ -199,7 +232,7 @@
     color: var(--glow-yellow);
     text-shadow: 0 0 10px var(--glow-yellow);
   }
-  
+
   &.today::after {
     content: '<';
     position: absolute;
@@ -211,37 +244,72 @@
 
 /* Animations */
 @keyframes cyberpunk-scan {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(100%); }
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100%);
+  }
 }
 
 @keyframes cyberpunk-glitch {
-  0%, 100% { transform: translate(0); }
-  20% { transform: translate(-2px, 2px); }
-  40% { transform: translate(-2px, -2px); }
-  60% { transform: translate(2px, 2px); }
-  80% { transform: translate(2px, -2px); }
+  0%,
+  100% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
 }
 
 @keyframes cyberpunk-glitch-btn {
-  0%, 100% { clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); }
-  50% { clip-path: polygon(0 8px, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 8px calc(100% - 8px)); }
+  0%,
+  100% {
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  50% {
+    clip-path: polygon(
+      0 8px,
+      100% 0,
+      100% calc(100% - 8px),
+      calc(100% - 8px) 100%,
+      0 100%,
+      8px calc(100% - 8px)
+    );
+  }
 }
 
 @keyframes cyberpunk-glitch-day {
-  0%, 100% { transform: scale(1.1) translate(0); }
-  25% { transform: scale(1.1) translate(-2px, 2px); }
-  75% { transform: scale(1.1) translate(2px, -2px); }
+  0%,
+  100% {
+    transform: scale(1.1) translate(0);
+  }
+  25% {
+    transform: scale(1.1) translate(-2px, 2px);
+  }
+  75% {
+    transform: scale(1.1) translate(2px, -2px);
+  }
 }
 
 @keyframes cyberpunk-pulse {
-  0%, 100% {
-    box-shadow: 
+  0%,
+  100% {
+    box-shadow:
       0 0 40px rgba(255, 255, 0, 0.8),
       0 0 60px rgba(0, 255, 255, 0.6);
   }
   50% {
-    box-shadow: 
+    box-shadow:
       0 0 60px rgba(255, 255, 0, 1),
       0 0 100px rgba(0, 255, 255, 0.8);
   }

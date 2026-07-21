@@ -16,7 +16,7 @@
   --text-muted: #8e8e93;
   --border-color: rgba(0, 0, 0, 0.1);
   --separator-color: rgba(60, 60, 67, 0.29);
-  
+
   /* iOS specific colors */
   --system-gray: #8e8e93;
   --system-gray2: #aeaeb2;
@@ -24,26 +24,27 @@
   --system-gray4: #d1d1d6;
   --system-gray5: #e5e5ea;
   --system-gray6: #f2f2f7;
-  
+
   /* Precise spacing */
   --spacing-xs: 4px;
   --spacing-sm: 8px;
   --spacing-md: 16px;
   --spacing-lg: 24px;
   --spacing-xl: 32px;
-  
+
   /* Subtle radius */
   --border-radius-sm: 8px;
   --border-radius-md: 10px;
   --border-radius-lg: 12px;
   --border-radius-xl: 14px;
-  
+
   /* Subtle shadows */
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
   --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.12);
   --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
-  
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', sans-serif;
+
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', sans-serif;
   background: var(--background-color);
   color: var(--text-color);
   -webkit-font-smoothing: antialiased;
@@ -61,19 +62,19 @@
   color: var(--text-color) !important;
   box-shadow: none !important;
   transition: all 0.2s ease-out !important;
-  
+
   &:hover {
     background: var(--system-gray6) !important;
     border-color: rgba(0, 0, 0, 0.15) !important;
   }
-  
+
   &:focus {
     background: var(--background-color) !important;
     border-color: var(--primary-color) !important;
     box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1) !important;
     outline: none !important;
   }
-  
+
   &::placeholder {
     color: var(--text-muted);
     opacity: 1;
@@ -96,11 +97,11 @@
   box-shadow: none !important;
   transition: all 0.15s ease-out !important;
   cursor: pointer;
-  
+
   &:hover {
     background: rgba(0, 122, 255, 0.08) !important;
   }
-  
+
   &:active {
     background: rgba(0, 122, 255, 0.15) !important;
     transform: scale(0.96);
@@ -119,12 +120,12 @@
   color: #ffffff !important;
   box-shadow: var(--shadow-sm) !important;
   transition: all 0.15s ease-out !important;
-  
+
   &:hover {
     background: #0051d5 !important;
     box-shadow: var(--shadow-md) !important;
   }
-  
+
   &:active {
     background: #004fc4 !important;
     transform: scale(0.98);
@@ -157,27 +158,27 @@
   color: var(--text-color) !important;
   transition: all 0.15s ease-out !important;
   cursor: pointer;
-  
+
   &:hover {
     background: var(--system-gray6) !important;
   }
-  
+
   &:active {
     background: var(--system-gray5) !important;
     transform: scale(0.95);
   }
-  
+
   &.selected {
     background: var(--primary-color) !important;
     color: #ffffff !important;
     font-weight: 600 !important;
   }
-  
+
   &.today {
     background: var(--system-gray6) !important;
     font-weight: 600 !important;
     position: relative;
-    
+
     &::after {
       content: '';
       position: absolute;
@@ -190,12 +191,12 @@
       background: var(--primary-color);
     }
   }
-  
+
   &.disabled {
     color: var(--text-muted) !important;
     opacity: 0.3;
     cursor: not-allowed;
-    
+
     &:hover {
       background: transparent !important;
       transform: none;
@@ -224,11 +225,11 @@
   color: var(--text-color) !important;
   box-shadow: none !important;
   transition: all 0.15s ease-out !important;
-  
+
   &:hover {
     background: var(--system-gray6) !important;
   }
-  
+
   &:active {
     background: var(--system-gray5) !important;
   }

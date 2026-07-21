@@ -12,7 +12,7 @@
   --text-color: #ffffff;
   --text-muted: #ffffff99;
   --border-color: #ff00004d;
-  
+
   font-family: 'Courier New', monospace;
   background: var(--background-color);
   color: var(--text-color);
@@ -27,14 +27,16 @@
   font-size: 15px !important;
   font-weight: 500 !important;
   color: var(--text-color) !important;
-  text-shadow: 2px 0 #ff0000, -2px 0 #00ff00;
+  text-shadow:
+    2px 0 #ff0000,
+    -2px 0 #00ff00;
   transition: all 0.3s ease !important;
-  
+
   &:hover {
     border-color: var(--primary-color) !important;
     animation: glitch 0.3s;
   }
-  
+
   &:focus {
     border-color: var(--accent-color) !important;
     box-shadow: 0 0 0 3px #ff000033 !important;
@@ -53,16 +55,18 @@
   font-size: 14px !important;
   font-weight: 500 !important;
   color: #000000 !important;
-  text-shadow: 2px 0 #ff0000, -2px 0 #00ff00;
+  text-shadow:
+    2px 0 #ff0000,
+    -2px 0 #00ff00;
   transition: all 0.2s ease !important;
   cursor: pointer;
-  
+
   &:hover {
     background: var(--secondary-color) !important;
     animation: glitch 0.3s;
     transform: translateY(-2px);
   }
-  
+
   &:active {
     transform: translateY(0);
   }
@@ -77,9 +81,11 @@
   font-size: 15px !important;
   font-weight: 700 !important;
   color: #000000 !important;
-  text-shadow: 2px 0 #ff0000, -2px 0 #00ff00;
+  text-shadow:
+    2px 0 #ff0000,
+    -2px 0 #00ff00;
   transition: all 0.3s ease !important;
-  
+
   &:hover {
     transform: translateY(-3px) scale(1.05);
     animation: glitch 0.3s;
@@ -91,7 +97,9 @@
   background: rgba(0, 0, 0, 0.9) !important;
   border: 1px solid var(--border-color) !important;
   border-radius: 0 !important;
-  text-shadow: 2px 0 #ff0000, -2px 0 #00ff00;
+  text-shadow:
+    2px 0 #ff0000,
+    -2px 0 #00ff00;
   padding: 20px !important;
 }
 
@@ -104,33 +112,37 @@
   font-size: 14px !important;
   font-weight: 500 !important;
   color: var(--text-color) !important;
-  text-shadow: 2px 0 #ff0000, -2px 0 #00ff00;
+  text-shadow:
+    2px 0 #ff0000,
+    -2px 0 #00ff00;
   transition: all 0.2s ease !important;
   cursor: pointer;
-  
+
   &:hover {
     background: var(--primary-color) !important;
     color: #000000 !important;
     animation: glitch 0.3s;
     transform: scale(1.1);
   }
-  
+
   &.selected {
     background: var(--accent-color) !important;
     color: #000000 !important;
     font-weight: 700 !important;
-    text-shadow: 2px 0 #ff0000, -2px 0 #00ff00;
+    text-shadow:
+      2px 0 #ff0000,
+      -2px 0 #00ff00;
   }
-  
+
   &.today {
     border: 2px solid var(--primary-color) !important;
     font-weight: 700 !important;
   }
-  
+
   &.disabled {
     opacity: 0.4;
     cursor: not-allowed;
-    
+
     &:hover {
       transform: none;
       background: rgba(255, 255, 255, 0.05) !important;
@@ -158,7 +170,7 @@
   font-weight: 700 !important;
   color: #000000 !important;
   transition: all 0.2s ease !important;
-  
+
   &:hover {
     background: var(--secondary-color) !important;
   }

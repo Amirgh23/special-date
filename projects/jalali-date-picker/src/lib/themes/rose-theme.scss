@@ -1,6 +1,6 @@
 /* Rose theme with soft pinks and friendly appearance */
 
-[data-theme="rose"] {
+[data-theme='rose'] {
   --primary-color: #e11d48;
   --secondary-color: #fb7185;
   --accent-color: #f59e0b;
@@ -9,14 +9,14 @@
   --text-color: #4c0519;
   --text-muted: #881337;
   --border-color: #fecdd3;
-  
+
   .calendar-container {
     background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
     border: 2px solid var(--border-color);
     border-radius: 20px;
     box-shadow: 0 10px 30px rgba(225, 29, 72, 0.14);
     position: relative;
-    
+
     &::before {
       content: '🌹';
       position: absolute;
@@ -27,9 +27,10 @@
       animation: rose-pulse 3s ease-in-out infinite;
     }
   }
-  
+
   @keyframes rose-pulse {
-    0%, 100% {
+    0%,
+    100% {
       transform: scale(1);
       opacity: 0.2;
     }
@@ -38,30 +39,30 @@
       opacity: 0.4;
     }
   }
-  
+
   .calendar-popup {
     background: var(--background);
     border: 2px solid var(--border-color);
     box-shadow: 0 15px 45px rgba(225, 29, 72, 0.18);
   }
-  
+
   .date-input {
     background: white;
     border: 2px solid var(--border-color);
     color: var(--text-color);
-    
+
     &:focus {
       border-color: var(--primary-color);
       box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.1);
     }
   }
-  
+
   .calendar-day {
     background: white;
     border: 1px solid var(--border-color);
     color: var(--text-color);
     border-radius: 12px;
-    
+
     &:hover {
       background: var(--background-light);
       border-color: var(--primary-color);
@@ -69,25 +70,25 @@
       box-shadow: 0 4px 12px rgba(225, 29, 72, 0.2);
     }
   }
-  
+
   .selected {
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     color: white;
     border-color: var(--primary-color);
     box-shadow: 0 4px 16px rgba(225, 29, 72, 0.35);
   }
-  
+
   .today {
     border: 2px solid var(--secondary-color);
     background: rgba(251, 113, 133, 0.12);
     font-weight: 600;
   }
-  
+
   .holiday {
     background: rgba(245, 158, 11, 0.12);
     border-color: var(--accent-color);
   }
-  
+
   /* Heart animation for special days */
   .calendar-day.selected::after {
     content: '♥';
@@ -98,9 +99,10 @@
     color: white;
     animation: heart-beat 1s ease-in-out infinite;
   }
-  
+
   @keyframes heart-beat {
-    0%, 100% {
+    0%,
+    100% {
       transform: scale(1);
     }
     50% {

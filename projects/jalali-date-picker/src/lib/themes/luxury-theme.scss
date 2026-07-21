@@ -1,6 +1,6 @@
 /* Luxury theme with gold accents and elegant design */
 
-[data-theme="luxury"],
+[data-theme='luxury'],
 .luxury-theme {
   --primary-color: #d4af37;
   --secondary-color: #b8860b;
@@ -10,7 +10,7 @@
   --text-color: #f5f5dc;
   --text-muted: #c9b896;
   --border-color: rgba(212, 175, 55, 0.3);
-  
+
   /* Typography - Elegant serif fonts */
   --font-family: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
   --font-family-accent: 'Cinzel', 'Trajan Pro', serif;
@@ -23,32 +23,32 @@
   --font-weight-bold: 700;
   --letter-spacing: 0.5px;
   --letter-spacing-wide: 2px;
-  
+
   /* Spacing */
   --spacing-xs: 6px;
   --spacing-sm: 12px;
   --spacing-md: 20px;
   --spacing-lg: 32px;
   --spacing-xl: 48px;
-  
+
   /* Border radius - Elegant curves */
   --radius-sm: 8px;
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-xl: 32px;
-  
+
   /* Transitions - Smooth and luxurious */
   --transition-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  
+
   .calendar-container {
-    background: 
+    background:
       linear-gradient(135deg, var(--background) 0%, var(--background-light) 100%),
       radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
     border: 2px solid var(--primary-color);
     border-radius: var(--radius-xl);
-    box-shadow: 
+    box-shadow:
       0 20px 60px rgba(0, 0, 0, 0.5),
       0 0 40px rgba(212, 175, 55, 0.2),
       inset 0 1px 0 rgba(212, 175, 55, 0.3);
@@ -56,7 +56,7 @@
     font-family: var(--font-family);
     padding: var(--spacing-lg);
     overflow: hidden;
-    
+
     /* Decorative corner ornaments */
     &::before {
       content: '◆';
@@ -69,7 +69,7 @@
       animation: luxury-shine 4s ease-in-out infinite;
       text-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
     }
-    
+
     &::after {
       content: '◆';
       position: absolute;
@@ -82,9 +82,10 @@
       text-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
     }
   }
-  
+
   @keyframes luxury-shine {
-    0%, 100% {
+    0%,
+    100% {
       opacity: 0.3;
       filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.3));
       transform: scale(1);
@@ -95,19 +96,18 @@
       transform: scale(1.1);
     }
   }
-  
+
   .calendar-popup {
-    background: 
-      linear-gradient(135deg, var(--background) 0%, var(--background-light) 100%);
+    background: linear-gradient(135deg, var(--background) 0%, var(--background-light) 100%);
     border: 2px solid var(--primary-color);
     border-radius: var(--radius-xl);
-    box-shadow: 
+    box-shadow:
       0 25px 80px rgba(0, 0, 0, 0.6),
       0 0 60px rgba(212, 175, 55, 0.3),
       inset 0 1px 0 rgba(212, 175, 55, 0.3);
     font-family: var(--font-family);
     overflow: hidden;
-    
+
     /* Luxury header bar */
     &::before {
       content: '';
@@ -125,7 +125,7 @@
       animation: gold-shimmer 4s linear infinite;
     }
   }
-  
+
   @keyframes gold-shimmer {
     0% {
       background-position: -100% 0;
@@ -134,10 +134,9 @@
       background-position: 200% 0;
     }
   }
-  
+
   .date-input {
-    background: 
-      linear-gradient(135deg, rgba(42, 36, 32, 0.8) 0%, rgba(26, 22, 20, 0.8) 100%);
+    background: linear-gradient(135deg, rgba(42, 36, 32, 0.8) 0%, rgba(26, 22, 20, 0.8) 100%);
     border: 2px solid var(--border-color);
     border-radius: var(--radius-md);
     color: var(--text-color);
@@ -146,29 +145,28 @@
     font-weight: var(--font-weight-medium);
     letter-spacing: var(--letter-spacing);
     padding: var(--spacing-md);
-    box-shadow: 
+    box-shadow:
       inset 0 2px 8px rgba(0, 0, 0, 0.3),
       0 0 20px rgba(212, 175, 55, 0.1);
     transition: all var(--transition-normal);
-    
+
     &:focus {
       border-color: var(--primary-color);
-      box-shadow: 
+      box-shadow:
         inset 0 2px 8px rgba(0, 0, 0, 0.3),
         0 0 30px rgba(212, 175, 55, 0.4),
         0 0 0 4px rgba(212, 175, 55, 0.1);
       outline: none;
     }
-    
+
     &::placeholder {
       color: var(--text-muted);
       font-style: italic;
     }
   }
-  
+
   .calendar-day {
-    background: 
-      linear-gradient(135deg, rgba(42, 36, 32, 0.6) 0%, rgba(26, 22, 20, 0.6) 100%);
+    background: linear-gradient(135deg, rgba(42, 36, 32, 0.6) 0%, rgba(26, 22, 20, 0.6) 100%);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
     color: var(--text-color);
@@ -178,7 +176,7 @@
     transition: all var(--transition-normal);
     position: relative;
     overflow: hidden;
-    
+
     /* Subtle gold gradient on hover */
     &::before {
       content: '';
@@ -196,20 +194,20 @@
       opacity: 0;
       transition: opacity var(--transition-normal);
     }
-    
+
     &:hover:not(.other-month):not(.header) {
       border-color: var(--primary-color);
       transform: translateY(-4px) scale(1.05);
-      box-shadow: 
+      box-shadow:
         0 12px 32px rgba(0, 0, 0, 0.4),
         0 0 30px rgba(212, 175, 55, 0.4),
         inset 0 1px 0 rgba(212, 175, 55, 0.3);
-      
+
       &::before {
         opacity: 1;
       }
     }
-    
+
     &.header {
       background: transparent;
       border: none;
@@ -221,7 +219,7 @@
       text-transform: uppercase;
       text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
     }
-    
+
     &.other-month {
       background: transparent;
       border-color: transparent;
@@ -229,12 +227,11 @@
       opacity: 0.3;
     }
   }
-  
+
   .theme-btn,
   .date-input-btn,
   .nav-btn {
-    background: 
-      linear-gradient(135deg, rgba(42, 36, 32, 0.8) 0%, rgba(26, 22, 20, 0.8) 100%);
+    background: linear-gradient(135deg, rgba(42, 36, 32, 0.8) 0%, rgba(26, 22, 20, 0.8) 100%);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
     color: var(--primary-color);
@@ -244,30 +241,28 @@
     letter-spacing: var(--letter-spacing);
     padding: var(--spacing-sm) var(--spacing-md);
     transition: all var(--transition-normal);
-    box-shadow: 
+    box-shadow:
       0 4px 12px rgba(0, 0, 0, 0.3),
       inset 0 1px 0 rgba(212, 175, 55, 0.2);
-    
+
     &:hover {
-      background: 
-        linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
       border-color: var(--primary-color);
       color: var(--background);
       transform: translateY(-2px);
-      box-shadow: 
+      box-shadow:
         0 8px 24px rgba(212, 175, 55, 0.4),
         0 0 30px rgba(212, 175, 55, 0.3),
         inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
-    
+
     &:active {
       transform: translateY(0);
     }
   }
-  
+
   .today-btn {
-    background: 
-      linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
     border: 1px solid var(--primary-color);
     border-radius: var(--radius-sm);
     color: var(--background);
@@ -276,85 +271,81 @@
     font-weight: var(--font-weight-bold);
     letter-spacing: var(--letter-spacing-wide);
     padding: var(--spacing-sm) var(--spacing-lg);
-    box-shadow: 
+    box-shadow:
       0 6px 20px rgba(212, 175, 55, 0.4),
       0 0 30px rgba(212, 175, 55, 0.2),
       inset 0 1px 0 rgba(255, 255, 255, 0.3);
     transition: all var(--transition-normal);
-    
+
     &:hover {
       transform: translateY(-3px) scale(1.05);
-      box-shadow: 
+      box-shadow:
         0 12px 36px rgba(212, 175, 55, 0.6),
         0 0 50px rgba(212, 175, 55, 0.4),
         inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
   }
-  
+
   .selected {
-    background: 
-      linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
     color: var(--background);
     border-color: var(--primary-color);
-    box-shadow: 
+    box-shadow:
       0 8px 28px rgba(212, 175, 55, 0.5),
       0 0 40px rgba(212, 175, 55, 0.4),
       inset 0 1px 0 rgba(255, 255, 255, 0.3),
       inset 0 -1px 0 rgba(0, 0, 0, 0.3);
     font-weight: var(--font-weight-bold);
     transform: scale(1.05);
-    
+
     &::before {
       opacity: 0;
     }
   }
-  
+
   .today {
     border: 2px solid var(--secondary-color);
-    background: 
-      linear-gradient(135deg, rgba(184, 134, 11, 0.2) 0%, rgba(212, 175, 55, 0.2) 100%);
-    box-shadow: 
+    background: linear-gradient(135deg, rgba(184, 134, 11, 0.2) 0%, rgba(212, 175, 55, 0.2) 100%);
+    box-shadow:
       0 0 20px rgba(184, 134, 11, 0.4),
       inset 0 0 20px rgba(212, 175, 55, 0.2);
     font-weight: var(--font-weight-bold);
     animation: luxury-pulse 3s ease-in-out infinite;
   }
-  
+
   @keyframes luxury-pulse {
-    0%, 100% {
-      box-shadow: 
+    0%,
+    100% {
+      box-shadow:
         0 0 20px rgba(184, 134, 11, 0.4),
         inset 0 0 20px rgba(212, 175, 55, 0.2);
     }
     50% {
-      box-shadow: 
+      box-shadow:
         0 0 40px rgba(184, 134, 11, 0.6),
         inset 0 0 30px rgba(212, 175, 55, 0.3);
     }
   }
-  
+
   .holiday {
-    background: 
-      linear-gradient(135deg, rgba(205, 133, 63, 0.3) 0%, rgba(205, 133, 63, 0.2) 100%);
+    background: linear-gradient(135deg, rgba(205, 133, 63, 0.3) 0%, rgba(205, 133, 63, 0.2) 100%);
     border-color: var(--accent-color);
     box-shadow: 0 0 15px rgba(205, 133, 63, 0.3);
   }
-  
+
   .official-holiday {
-    background: 
-      linear-gradient(135deg, rgba(212, 175, 55, 0.3) 0%, rgba(184, 134, 11, 0.3) 100%);
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.3) 0%, rgba(184, 134, 11, 0.3) 100%);
     border-color: var(--primary-color);
     box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
   }
-  
+
   .holiday-dot {
-    background: 
-      radial-gradient(circle, var(--accent-color) 0%, var(--secondary-color) 100%);
+    background: radial-gradient(circle, var(--accent-color) 0%, var(--secondary-color) 100%);
     box-shadow: 0 0 8px var(--accent-color);
     width: 6px;
     height: 6px;
   }
-  
+
   .current-month,
   .current-year {
     font-family: var(--font-family-accent);
@@ -362,41 +353,41 @@
     font-weight: var(--font-weight-bold);
     color: var(--primary-color);
     letter-spacing: var(--letter-spacing-wide);
-    text-shadow: 
+    text-shadow:
       0 0 20px rgba(212, 175, 55, 0.6),
       0 2px 4px rgba(0, 0, 0, 0.5);
   }
-  
+
   /* Luxury scrollbar */
   ::-webkit-scrollbar {
     width: 14px;
     height: 14px;
     background: var(--background);
   }
-  
+
   ::-webkit-scrollbar-track {
     background: var(--background-light);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
     box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
   }
-  
+
   ::-webkit-scrollbar-thumb {
     background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
     border: 1px solid var(--primary-color);
     border-radius: var(--radius-sm);
-    box-shadow: 
+    box-shadow:
       0 0 10px rgba(212, 175, 55, 0.5),
       inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    
+
     &:hover {
       background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
-      box-shadow: 
+      box-shadow:
         0 0 20px rgba(212, 175, 55, 0.7),
         inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
   }
-  
+
   /* Elegant entrance animation */
   @keyframes luxury-entrance {
     0% {
@@ -412,11 +403,11 @@
       transform: scale(1) translateY(0);
     }
   }
-  
+
   .calendar-container {
     animation: luxury-entrance 0.8s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  
+
   /* Decorative dividers */
   .calendar-header {
     border-bottom: 1px solid var(--border-color);
@@ -424,7 +415,7 @@
     padding-bottom: var(--spacing-md);
     margin-bottom: var(--spacing-md);
   }
-  
+
   .theme-panel {
     border-top: 1px solid var(--border-color);
     box-shadow: 0 -1px 0 rgba(212, 175, 55, 0.2);

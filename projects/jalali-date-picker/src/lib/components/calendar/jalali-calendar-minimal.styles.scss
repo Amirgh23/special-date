@@ -94,23 +94,23 @@
   .calendar-container {
     padding: 12px;
   }
-  
+
   .calendar-header {
     flex-direction: column;
     gap: 12px;
     text-align: center;
   }
-  
+
   .header-left {
     flex-wrap: wrap;
     justify-content: center;
   }
-  
+
   .current-month,
   .current-year {
     font-size: 16px;
   }
-  
+
   .day-number {
     font-size: 14px;
   }

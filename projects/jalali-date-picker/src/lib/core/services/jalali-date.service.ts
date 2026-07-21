@@ -3,10 +3,9 @@ import { JalaliCalendarUtils } from '../utils/jalali-calendar.utils';
 import { JalaliDate, GregorianDate, HijriDate, DayInfo } from '../models/jalali-date.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class JalaliDateService {
-
   /**
    * تبدیل تاریخ میلادی به جلالی
    */
@@ -18,7 +17,7 @@ export class JalaliDateService {
       day: jalaliDate.day,
       monthName: JalaliCalendarUtils.getJalaliMonthName(jalaliDate.month),
       dayName: JalaliCalendarUtils.getJalaliDayName(gregorianDate.getDay()),
-      formatted: JalaliCalendarUtils.formatJalaliDate(jalaliDate)
+      formatted: JalaliCalendarUtils.formatJalaliDate(jalaliDate),
     };
   }
 
@@ -33,7 +32,7 @@ export class JalaliDateService {
       day: gregorianDate.getDate(),
       monthName: JalaliCalendarUtils.gregorianMonths[gregorianDate.getMonth()],
       dayName: JalaliCalendarUtils.getJalaliDayName(gregorianDate.getDay()),
-      formatted: JalaliCalendarUtils.formatGregorianDate(gregorianDate)
+      formatted: JalaliCalendarUtils.formatGregorianDate(gregorianDate),
     };
   }
 
@@ -48,7 +47,7 @@ export class JalaliDateService {
       day: hijriDate.day,
       monthName: JalaliCalendarUtils.hijriMonths[hijriDate.month - 1],
       dayName: JalaliCalendarUtils.getJalaliDayName(gregorianDate.getDay()),
-      formatted: JalaliCalendarUtils.formatHijriDate(hijriDate)
+      formatted: JalaliCalendarUtils.formatHijriDate(hijriDate),
     };
   }
 
@@ -82,7 +81,11 @@ export class JalaliDateService {
     const holidayInfo = JalaliCalendarUtils.isHoliday(jalaliDate);
     const events = JalaliCalendarUtils.getEvents(jalaliDate);
     const season = JalaliCalendarUtils.getSeason(jalaliDate.month);
-    const weekNumber = JalaliCalendarUtils.getWeekNumber(jalaliDate.year, jalaliDate.month, jalaliDate.day);
+    const weekNumber = JalaliCalendarUtils.getWeekNumber(
+      jalaliDate.year,
+      jalaliDate.month,
+      jalaliDate.day,
+    );
 
     return {
       jalali: jalaliDate,
@@ -92,7 +95,7 @@ export class JalaliDateService {
       holidayType: holidayInfo.type,
       events: events,
       season: season,
-      weekNumber: weekNumber
+      weekNumber: weekNumber,
     };
   }
 

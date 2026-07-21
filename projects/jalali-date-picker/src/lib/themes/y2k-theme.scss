@@ -17,12 +17,12 @@
   --chrome-dark: #808080;
   --matrix-green: #00ff00;
   --cyber-magenta: #ff00ff;
-  
+
   font-family: 'Tahoma', 'Arial', 'MS Sans Serif', sans-serif;
   background: #000000;
   color: var(--text-color);
   position: relative;
-  
+
   /* Matrix rain effect background */
   &::before {
     content: '';
@@ -31,14 +31,13 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: 
-      repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(0, 255, 0, 0.03) 2px,
-        rgba(0, 255, 0, 0.03) 4px
-      );
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 255, 0, 0.03) 2px,
+      rgba(0, 255, 0, 0.03) 4px
+    );
     pointer-events: none;
     animation: y2k-matrix-scroll 20s linear infinite;
   }
@@ -56,20 +55,20 @@
   font-weight: 700 !important;
   color: #000000 !important;
   text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5) !important;
-  box-shadow: 
+  box-shadow:
     inset 1px 1px 2px rgba(0, 0, 0, 0.3),
     0 0 10px rgba(0, 255, 0, 0.3) !important;
   transition: all 0.2s !important;
-  
+
   &:hover {
-    box-shadow: 
+    box-shadow:
       inset 1px 1px 2px rgba(0, 0, 0, 0.3),
       0 0 15px rgba(0, 255, 0, 0.5) !important;
   }
-  
+
   &:focus {
     background: linear-gradient(180deg, #ffffff 0%, #e0e0e0 50%, #c0c0c0 100%) !important;
-    box-shadow: 
+    box-shadow:
       inset 1px 1px 2px rgba(0, 0, 0, 0.2),
       0 0 20px rgba(0, 255, 0, 0.7),
       0 0 30px rgba(255, 0, 255, 0.3) !important;
@@ -93,27 +92,27 @@
   font-weight: 700 !important;
   color: #000000 !important;
   text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.7) !important;
-  box-shadow: 
+  box-shadow:
     0 2px 4px rgba(0, 0, 0, 0.5),
     inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
   transition: all 0.1s !important;
   cursor: pointer;
-  
+
   &:hover {
     background: linear-gradient(180deg, #ffffff 0%, #d0d0d0 50%, #b0b0b0 100%) !important;
-    box-shadow: 
+    box-shadow:
       0 2px 6px rgba(0, 0, 0, 0.6),
       0 0 15px rgba(0, 255, 0, 0.4),
       inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
   }
-  
+
   &:active {
     background: linear-gradient(180deg, #a0a0a0 0%, #c0c0c0 50%, #e0e0e0 100%) !important;
     border-top-color: #404040 !important;
     border-left-color: #404040 !important;
     border-bottom-color: #ffffff !important;
     border-right-color: #ffffff !important;
-    box-shadow: 
+    box-shadow:
       inset 0 2px 4px rgba(0, 0, 0, 0.4),
       0 0 10px rgba(0, 255, 0, 0.3) !important;
     transform: translateY(1px);
@@ -129,20 +128,20 @@
   font-size: 13px !important;
   font-weight: 900 !important;
   color: #000000 !important;
-  text-shadow: 
+  text-shadow:
     0 0 5px rgba(0, 255, 0, 0.8),
     1px 1px 0 rgba(255, 255, 255, 0.5) !important;
   text-transform: uppercase;
   letter-spacing: 2px;
-  box-shadow: 
+  box-shadow:
     0 0 20px rgba(0, 255, 0, 0.8),
     0 0 40px rgba(0, 255, 0, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
   animation: y2k-pulse 2s ease-in-out infinite;
-  
+
   &:hover {
     background: linear-gradient(180deg, #00ff00 0%, #00ff00 50%, #00cc00 100%) !important;
-    box-shadow: 
+    box-shadow:
       0 0 30px rgba(0, 255, 0, 1),
       0 0 60px rgba(0, 255, 0, 0.6),
       inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
@@ -158,13 +157,13 @@
   border-bottom-color: #404040 !important;
   border-right-color: #404040 !important;
   border-radius: 5px !important;
-  box-shadow: 
+  box-shadow:
     0 0 30px rgba(0, 255, 0, 0.5),
     0 0 60px rgba(255, 0, 255, 0.3),
     inset 0 0 50px rgba(0, 255, 0, 0.05) !important;
   padding: 16px !important;
   position: relative;
-  
+
   /* Chrome reflection */
   &::before {
     content: '';
@@ -177,7 +176,7 @@
     border-radius: 3px 3px 0 0;
     pointer-events: none;
   }
-  
+
   /* Matrix code effect */
   &::after {
     content: '01001101 01000001 01010100 01010010 01001001 01011000';
@@ -203,48 +202,48 @@
   font-weight: 700 !important;
   color: #000000 !important;
   text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5) !important;
-  box-shadow: 
+  box-shadow:
     0 1px 3px rgba(0, 0, 0, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
   transition: all 0.15s !important;
   cursor: pointer;
   position: relative;
-  
+
   &:hover {
     background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 50%, #c0c0c0 100%) !important;
-    box-shadow: 
+    box-shadow:
       0 2px 6px rgba(0, 0, 0, 0.5),
       0 0 15px rgba(0, 255, 0, 0.6),
       inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
     transform: translateY(-2px) scale(1.05);
   }
-  
+
   &:active {
     background: linear-gradient(135deg, #a0a0a0 0%, #c0c0c0 50%, #e0e0e0 100%) !important;
-    box-shadow: 
+    box-shadow:
       inset 0 2px 4px rgba(0, 0, 0, 0.4),
       0 0 10px rgba(0, 255, 0, 0.4) !important;
     transform: translateY(0) scale(1);
   }
-  
+
   &.selected {
     background: linear-gradient(135deg, #00ff00 0%, #00cc00 50%, #009900 100%) !important;
     border-color: #00ff00 !important;
     color: #000000 !important;
     text-shadow: 0 0 5px rgba(0, 255, 0, 0.8) !important;
     font-weight: 900 !important;
-    box-shadow: 
+    box-shadow:
       0 0 20px rgba(0, 255, 0, 0.8),
       0 0 40px rgba(0, 255, 0, 0.4),
       inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
   }
-  
+
   &.today {
     border: 2px solid var(--cyber-magenta) !important;
-    box-shadow: 
+    box-shadow:
       0 0 15px rgba(255, 0, 255, 0.6),
       inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
-    
+
     &::before {
       content: '>';
       position: absolute;
@@ -252,7 +251,7 @@
       color: var(--cyber-magenta);
       font-weight: 900;
     }
-    
+
     &::after {
       content: '<';
       position: absolute;
@@ -261,17 +260,17 @@
       font-weight: 900;
     }
   }
-  
+
   &.disabled {
     background: linear-gradient(135deg, #606060 0%, #505050 50%, #404040 100%) !important;
     color: #808080 !important;
     text-shadow: none !important;
     opacity: 0.5;
     cursor: not-allowed;
-    
+
     &:hover {
       transform: none;
-      box-shadow: 
+      box-shadow:
         0 1px 3px rgba(0, 0, 0, 0.4),
         inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
     }
@@ -306,14 +305,14 @@
   text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5) !important;
   text-transform: uppercase;
   letter-spacing: 1px;
-  box-shadow: 
+  box-shadow:
     0 2px 4px rgba(0, 0, 0, 0.5),
     inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
   transition: all 0.2s !important;
-  
+
   &:hover {
     background: linear-gradient(180deg, #ffffff 0%, #d0d0d0 50%, #b0b0b0 100%) !important;
-    box-shadow: 
+    box-shadow:
       0 2px 6px rgba(0, 0, 0, 0.6),
       0 0 15px rgba(0, 255, 0, 0.4),
       inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
@@ -322,14 +321,15 @@
 
 /* Animations */
 @keyframes y2k-pulse {
-  0%, 100% {
-    box-shadow: 
+  0%,
+  100% {
+    box-shadow:
       0 0 20px rgba(0, 255, 0, 0.8),
       0 0 40px rgba(0, 255, 0, 0.4),
       inset 0 1px 0 rgba(255, 255, 255, 0.5);
   }
   50% {
-    box-shadow: 
+    box-shadow:
       0 0 30px rgba(0, 255, 0, 1),
       0 0 60px rgba(0, 255, 0, 0.6),
       inset 0 1px 0 rgba(255, 255, 255, 0.7);
@@ -337,8 +337,12 @@
 }
 
 @keyframes y2k-matrix-scroll {
-  from { transform: translateY(0); }
-  to { transform: translateY(100%); }
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
 }
 
 /* Popup Animation */

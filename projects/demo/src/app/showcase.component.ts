@@ -140,9 +140,9 @@ export class ShowcaseComponent implements OnInit, OnDestroy {
   getThemeCategory(index: number): string {
     if (index <= 6 || (index >= 20 && index <= 24)) return 'مدرن';
     if (index >= 13 && index <= 19) return 'رترو';
-    if (index >= 7 && index <= 12 || (index >= 29 && index <= 36)) return 'خلاقانه';
+    if ((index >= 7 && index <= 12) || (index >= 29 && index <= 36)) return 'خلاقانه';
     if (index === 33 || index === 34 || index === 35 || index === 41 || index === 45) return 'تیره';
-    if (index >= 27 && index <= 28 || (index >= 37 && index <= 44)) return 'طبیعت';
+    if ((index >= 27 && index <= 28) || (index >= 37 && index <= 44)) return 'طبیعت';
     return 'مدرن';
   }
 
@@ -178,7 +178,7 @@ export class ShowcaseComponent implements OnInit, OnDestroy {
     this.pickerInitialized = false;
     // Prevent body scroll when picker is open
     document.body.style.overflow = 'hidden';
-    
+
     // Initialize picker after view renders
     setTimeout(() => {
       this.pickerInitialized = true;
@@ -188,7 +188,9 @@ export class ShowcaseComponent implements OnInit, OnDestroy {
 
   private initializePickerDisplay() {
     // Force calendar to be visible
-    const picker = document.querySelector(`jalali-${this.currentTheme.toLowerCase().replace(/\s+/g, '-')}-date-picker`);
+    const picker = document.querySelector(
+      `jalali-${this.currentTheme.toLowerCase().replace(/\s+/g, '-')}-date-picker`,
+    );
     if (picker) {
       const calendarPopup = picker.querySelector('.calendar-popup');
       if (calendarPopup) {
@@ -207,6 +209,6 @@ export class ShowcaseComponent implements OnInit, OnDestroy {
   }
 
   getCurrentTheme() {
-    return this.themes.find(t => t.name === this.currentTheme);
+    return this.themes.find((t) => t.name === this.currentTheme);
   }
 }

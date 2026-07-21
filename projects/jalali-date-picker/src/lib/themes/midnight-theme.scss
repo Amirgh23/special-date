@@ -1,6 +1,6 @@
 /* Midnight theme with very dark blue and subtle glow */
 
-[data-theme="midnight"] {
+[data-theme='midnight'] {
   --primary-color: #60a5fa;
   --secondary-color: #1d4ed8;
   --accent-color: #fbbf24;
@@ -9,14 +9,14 @@
   --text-color: #e2e8f0;
   --text-muted: #94a3b8;
   --border-color: rgba(96, 165, 250, 0.18);
-  
+
   .calendar-container {
     background: linear-gradient(135deg, #020617 0%, #0c1628 100%);
     border: 1px solid var(--border-color);
     border-radius: 20px;
     box-shadow: 0 14px 46px rgba(29, 78, 216, 0.18);
     position: relative;
-    
+
     &::before {
       content: '🌙';
       position: absolute;
@@ -26,7 +26,7 @@
       opacity: 0.3;
       animation: moon-glow 4s ease-in-out infinite;
     }
-    
+
     &::after {
       content: '';
       position: absolute;
@@ -38,9 +38,10 @@
       pointer-events: none;
     }
   }
-  
+
   @keyframes moon-glow {
-    0%, 100% {
+    0%,
+    100% {
       opacity: 0.3;
       filter: drop-shadow(0 0 5px rgba(96, 165, 250, 0.3));
     }
@@ -49,63 +50,64 @@
       filter: drop-shadow(0 0 15px rgba(96, 165, 250, 0.5));
     }
   }
-  
+
   .calendar-popup {
     background: var(--background);
     border: 1px solid var(--border-color);
     box-shadow: 0 20px 60px rgba(29, 78, 216, 0.25);
   }
-  
+
   .date-input {
     background: var(--background-light);
     border: 1px solid var(--border-color);
     color: var(--text-color);
-    
+
     &:focus {
       border-color: var(--primary-color);
       box-shadow: 0 0 20px rgba(96, 165, 250, 0.2);
     }
   }
-  
+
   .calendar-day {
     background: var(--background-light);
     border: 1px solid var(--border-color);
     color: var(--text-color);
-    
+
     &:hover {
       background: rgba(96, 165, 250, 0.1);
       border-color: var(--primary-color);
       box-shadow: 0 0 15px rgba(96, 165, 250, 0.2);
     }
   }
-  
+
   .selected {
     background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
     color: white;
     border-color: var(--primary-color);
     box-shadow: 0 0 20px rgba(96, 165, 250, 0.4);
   }
-  
+
   .today {
     border: 2px solid var(--primary-color);
     box-shadow: 0 0 12px rgba(96, 165, 250, 0.3);
   }
-  
+
   .holiday {
     background: rgba(251, 191, 36, 0.1);
     border-color: var(--accent-color);
   }
-  
+
   /* Stars animation */
   @keyframes twinkle {
-    0%, 100% {
+    0%,
+    100% {
       opacity: 0.3;
     }
     50% {
       opacity: 1;
     }
   }
-  
+
   .calendar-day::before {
     content: '✦';
     position: absolute;

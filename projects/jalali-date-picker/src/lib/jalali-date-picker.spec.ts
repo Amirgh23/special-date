@@ -11,7 +11,7 @@ describe('JalaliDatePickerComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [JalaliDatePickerComponent],
-      providers: [JalaliDateService, ThemeService]
+      providers: [JalaliDateService, ThemeService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(JalaliDatePickerComponent);

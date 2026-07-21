@@ -1,4 +1,14 @@
-import { Component, Input, Output, EventEmitter, OnChanges, OnInit, SimpleChanges, ViewEncapsulation, AfterViewInit } from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  OnChanges,
+  OnInit,
+  SimpleChanges,
+  ViewEncapsulation,
+  AfterViewInit,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { JalaliDateService } from '../../core/services/jalali-date.service';
 import { HolidaysService } from '../../core/services/holidays.service';
@@ -12,56 +22,58 @@ import { DateRange, SelectionMode } from '../../core/models/jalali-date.model';
   encapsulation: ViewEncapsulation.None,
   imports: [CommonModule],
   template: `
-    <div class="calendar-container" 
-         role="grid" 
-         [attr.aria-label]="'Calendar for ' + currentMonthName + ' ' + currentYear">
+    <div
+      class="calendar-container"
+      role="grid"
+      [attr.aria-label]="'Calendar for ' + currentMonthName + ' ' + currentYear"
+    >
       <div class="calendar-header">
         <div class="header-left">
-          <button 
+          <button
             class="nav-btn"
             (click)="previousMonth()"
             [attr.aria-label]="'Previous month'"
-            aria-keyshortcuts="ArrowLeft">
+            aria-keyshortcuts="ArrowLeft"
+          >
             ‹
           </button>
           <span class="current-month" aria-live="polite">{{ currentMonthName }}</span>
           <span class="current-year">{{ currentYear }}</span>
-          <button 
+          <button
             class="nav-btn"
             (click)="nextMonth()"
             [attr.aria-label]="'Next month'"
-            aria-keyshortcuts="ArrowRight">
+            aria-keyshortcuts="ArrowRight"
+          >
             ›
           </button>
         </div>
-        
+
         <div class="header-right">
-          <button 
-            class="today-btn"
-            (click)="goToToday()"
-            [attr.aria-label]="'Go to today'">
+          <button class="today-btn" (click)="goToToday()" [attr.aria-label]="'Go to today'">
             امروز
           </button>
         </div>
       </div>
-      
+
       <div class="calendar-days" role="rowgroup">
-        <div 
+        <div
           class="calendar-weekday"
           role="columnheader"
           *ngFor="let day of weekDays"
-          [attr.aria-label]="getWeekDayFullName(day)">
+          [attr.aria-label]="getWeekDayFullName(day)"
+        >
           {{ day }}
         </div>
-        
-        <div 
+
+        <div
           class="calendar-day other-month"
           role="gridcell"
           aria-hidden="true"
-          *ngFor="let empty of previousMonthEmptyDays">
-        </div>
-        
-        <div 
+          *ngFor="let empty of previousMonthEmptyDays"
+        ></div>
+
+        <div
           class="calendar-day"
           role="gridcell"
           [attr.tabindex]="isDisabled(date) ? -1 : 0"
@@ -80,232 +92,235 @@ import { DateRange, SelectionMode } from '../../core/models/jalali-date.model';
           [attr.aria-label]="getDateAriaLabel(date)"
           (click)="selectDate(date)"
           (keydown)="onDayKeydown($event, date)"
-          *ngFor="let date of currentMonthDates">
+          *ngFor="let date of currentMonthDates"
+        >
           <span class="day-number">{{ getDayNumber(date) }}</span>
           <span class="holiday-dot" *ngIf="isHoliday(date)" aria-hidden="true"></span>
         </div>
-        
-        <div 
+
+        <div
           class="calendar-day other-month"
           role="gridcell"
           aria-hidden="true"
-          *ngFor="let empty of nextMonthEmptyDays">
-        </div>
+          *ngFor="let empty of nextMonthEmptyDays"
+        ></div>
       </div>
     </div>
   `,
-  styles: [`
-    .calendar-container {
-      background: var(--background);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    }
-    
-    .calendar-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border-color);
-    }
-    
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    
-    .nav-btn {
-      background: var(--background-light);
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      color: var(--text-color);
-      font-size: 16px;
-      transition: all 0.2s;
-      
-      &:hover {
-        background: var(--secondary-color);
-        color: white;
-        border-color: var(--secondary-color);
+  styles: [
+    `
+      .calendar-container {
+        background: var(--background);
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
       }
-    }
-    
-    .current-month {
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--text-color);
-    }
-    
-    .current-year {
-      font-size: 18px;
-      color: var(--text-muted);
-    }
-    
-    .header-right {
-      display: flex;
-      align-items: center;
-    }
-    
-    .today-btn {
-      background: var(--primary-color);
-      color: white;
-      border: none;
-      border-radius: 6px;
-      padding: 8px 16px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.2s;
-      
-      &:hover {
-        background: var(--secondary-color);
+
+      .calendar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border-color);
       }
-    }
-    
-    .calendar-days {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-    }
-    
-    .calendar-day {
-      aspect-ratio: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      background: var(--background);
-      cursor: pointer;
-      transition: all 0.2s;
-      position: relative;
-      
-      &.header {
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .nav-btn {
+        background: var(--background-light);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--text-color);
+        font-size: 16px;
+        transition: all 0.2s;
+
+        &:hover {
+          background: var(--secondary-color);
+          color: white;
+          border-color: var(--secondary-color);
+        }
+      }
+
+      .current-month {
+        font-size: 18px;
         font-weight: 600;
         color: var(--text-color);
-        background: var(--background-light);
-        border: none;
-        cursor: default;
-        padding: 8px;
       }
-      
-      &.other-month {
-        background: var(--background-light);
-        border: none;
-        cursor: default;
+
+      .current-year {
+        font-size: 18px;
         color: var(--text-muted);
       }
-      
-      &.today {
-        border-color: var(--primary-color);
-        background: rgba(59, 130, 246, 0.1);
-        font-weight: 600;
+
+      .header-right {
+        display: flex;
+        align-items: center;
       }
-      
-      &.selected {
+
+      .today-btn {
         background: var(--primary-color);
         color: white;
-        border-color: var(--primary-color);
-      }
-
-      &.in-range {
-        background: rgba(59, 130, 246, 0.12);
-        border-color: rgba(59, 130, 246, 0.25);
-      }
-
-      &.range-start,
-      &.range-end {
-        background: var(--primary-color);
-        color: white;
-        border-color: var(--primary-color);
-      }
-
-      &.disabled {
-        opacity: 0.45;
-        cursor: not-allowed;
-        transform: none !important;
-        box-shadow: none !important;
-      }
-      
-      &.holiday {
-        border-color: var(--accent-color);
-        background: rgba(245, 158, 11, 0.1);
-      }
-      
-      &.weekend {
-        background: rgba(239, 68, 68, 0.1);
-        border-color: var(--error-color);
-      }
-      
-      &.official-holiday {
-        background: rgba(59, 130, 246, 0.15);
-        border-color: var(--primary-color);
-      }
-      
-      &.non-official-holiday {
-        background: rgba(245, 158, 11, 0.1);
-        border-color: var(--accent-color);
-      }
-      
-      &:hover:not(.header):not(.other-month) {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      }
-    }
-    
-    .day-number {
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--text-color);
-      
-      .selected & {
-        color: white;
-      }
-    }
-    
-    .holiday-dot {
-      width: 4px;
-      height: 4px;
-      background: var(--accent-color);
-      border-radius: 50%;
-      margin-top: 4px;
-    }
-    
-    @media (max-width: 600px) {
-      .calendar-container {
-        padding: 12px;
-      }
-      
-      .calendar-header {
-        flex-direction: column;
-        gap: 12px;
-        text-align: center;
-      }
-      
-      .header-left {
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-      
-      .current-month,
-      .current-year {
-        font-size: 16px;
-      }
-      
-      .day-number {
+        border: none;
+        border-radius: 6px;
+        padding: 8px 16px;
         font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+
+        &:hover {
+          background: var(--secondary-color);
+        }
       }
-    }
-  `]
+
+      .calendar-days {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 8px;
+      }
+
+      .calendar-day {
+        aspect-ratio: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        background: var(--background);
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+
+        &.header {
+          font-weight: 600;
+          color: var(--text-color);
+          background: var(--background-light);
+          border: none;
+          cursor: default;
+          padding: 8px;
+        }
+
+        &.other-month {
+          background: var(--background-light);
+          border: none;
+          cursor: default;
+          color: var(--text-muted);
+        }
+
+        &.today {
+          border-color: var(--primary-color);
+          background: rgba(59, 130, 246, 0.1);
+          font-weight: 600;
+        }
+
+        &.selected {
+          background: var(--primary-color);
+          color: white;
+          border-color: var(--primary-color);
+        }
+
+        &.in-range {
+          background: rgba(59, 130, 246, 0.12);
+          border-color: rgba(59, 130, 246, 0.25);
+        }
+
+        &.range-start,
+        &.range-end {
+          background: var(--primary-color);
+          color: white;
+          border-color: var(--primary-color);
+        }
+
+        &.disabled {
+          opacity: 0.45;
+          cursor: not-allowed;
+          transform: none !important;
+          box-shadow: none !important;
+        }
+
+        &.holiday {
+          border-color: var(--accent-color);
+          background: rgba(245, 158, 11, 0.1);
+        }
+
+        &.weekend {
+          background: rgba(239, 68, 68, 0.1);
+          border-color: var(--error-color);
+        }
+
+        &.official-holiday {
+          background: rgba(59, 130, 246, 0.15);
+          border-color: var(--primary-color);
+        }
+
+        &.non-official-holiday {
+          background: rgba(245, 158, 11, 0.1);
+          border-color: var(--accent-color);
+        }
+
+        &:hover:not(.header):not(.other-month) {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+      }
+
+      .day-number {
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--text-color);
+
+        .selected & {
+          color: white;
+        }
+      }
+
+      .holiday-dot {
+        width: 4px;
+        height: 4px;
+        background: var(--accent-color);
+        border-radius: 50%;
+        margin-top: 4px;
+      }
+
+      @media (max-width: 600px) {
+        .calendar-container {
+          padding: 12px;
+        }
+
+        .calendar-header {
+          flex-direction: column;
+          gap: 12px;
+          text-align: center;
+        }
+
+        .header-left {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .current-month,
+        .current-year {
+          font-size: 16px;
+        }
+
+        .day-number {
+          font-size: 14px;
+        }
+      }
+    `,
+  ],
 })
 export class JalaliCalendarComponent implements OnInit, OnChanges, AfterViewInit {
   @Input() calendarType: 'jalali' | 'gregorian' | 'hijri' = 'jalali';
@@ -330,8 +345,8 @@ export class JalaliCalendarComponent implements OnInit, OnChanges, AfterViewInit
 
   constructor(
     private jalaliDateService: JalaliDateService,
-    private holidaysService: HolidaysService
-  ) { }
+    private holidaysService: HolidaysService,
+  ) {}
 
   ngOnInit() {
     this.goToDate(this.selectedDate || this.jalaliDateService.today());
@@ -430,8 +445,18 @@ export class JalaliCalendarComponent implements OnInit, OnChanges, AfterViewInit
       this.generateJalaliDates();
     } else if (this.calendarType === 'gregorian') {
       this.currentMonthName = [
-        'ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن',
-        'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر'
+        'ژانویه',
+        'فوریه',
+        'مارس',
+        'آوریل',
+        'مه',
+        'ژوئن',
+        'ژوئیه',
+        'اوت',
+        'سپتامبر',
+        'اکتبر',
+        'نوامبر',
+        'دسامبر',
       ][this.currentMonth - 1];
       this.generateGregorianDates();
     } else {
@@ -442,14 +467,24 @@ export class JalaliCalendarComponent implements OnInit, OnChanges, AfterViewInit
   }
 
   generateHijriDates() {
-    const daysInMonth = this.jalaliDateService.getDaysInHijriMonth(this.currentYear, this.currentMonth);
-    const firstDay = this.jalaliDateService.getFirstDayOfHijriMonth(this.currentYear, this.currentMonth);
+    const daysInMonth = this.jalaliDateService.getDaysInHijriMonth(
+      this.currentYear,
+      this.currentMonth,
+    );
+    const firstDay = this.jalaliDateService.getFirstDayOfHijriMonth(
+      this.currentYear,
+      this.currentMonth,
+    );
 
     this.previousMonthEmptyDays = Array(firstDay).fill(0);
     this.currentMonthDates = [];
 
     for (let day = 1; day <= daysInMonth; day++) {
-      const gregorianDate = this.jalaliDateService.hijriToGregorian(this.currentYear, this.currentMonth, day);
+      const gregorianDate = this.jalaliDateService.hijriToGregorian(
+        this.currentYear,
+        this.currentMonth,
+        day,
+      );
       this.currentMonthDates.push(gregorianDate);
     }
 
@@ -459,15 +494,27 @@ export class JalaliCalendarComponent implements OnInit, OnChanges, AfterViewInit
   }
 
   generateJalaliDates() {
-    const daysInMonth = this.jalaliDateService.getDaysInJalaliMonth(this.currentYear, this.currentMonth);
-    const firstDay = this.jalaliDateService.getFirstDayOfJalaliMonth(this.currentYear, this.currentMonth);
+    const daysInMonth = this.jalaliDateService.getDaysInJalaliMonth(
+      this.currentYear,
+      this.currentMonth,
+    );
+    const firstDay = this.jalaliDateService.getFirstDayOfJalaliMonth(
+      this.currentYear,
+      this.currentMonth,
+    );
 
     this.previousMonthEmptyDays = Array(firstDay).fill(0);
     this.currentMonthDates = [];
 
     for (let day = 1; day <= daysInMonth; day++) {
-      const gregorianDate = this.jalaliDateService.jalaliToGregorian(this.currentYear, this.currentMonth, day);
-      this.currentMonthDates.push(new Date(gregorianDate.year, gregorianDate.month - 1, gregorianDate.day));
+      const gregorianDate = this.jalaliDateService.jalaliToGregorian(
+        this.currentYear,
+        this.currentMonth,
+        day,
+      );
+      this.currentMonthDates.push(
+        new Date(gregorianDate.year, gregorianDate.month - 1, gregorianDate.day),
+      );
     }
 
     const totalDays = firstDay + daysInMonth;
@@ -486,7 +533,7 @@ export class JalaliCalendarComponent implements OnInit, OnChanges, AfterViewInit
       this.currentMonthDates.push(new Date(this.currentYear, this.currentMonth - 1, day));
     }
 
-    const totalDays = (firstDay + 1) % 7 + daysInMonth;
+    const totalDays = ((firstDay + 1) % 7) + daysInMonth;
     const nextMonthDays = totalDays % 7 === 0 ? 0 : 7 - (totalDays % 7);
     this.nextMonthEmptyDays = Array(nextMonthDays).fill(0);
   }
@@ -505,7 +552,7 @@ export class JalaliCalendarComponent implements OnInit, OnChanges, AfterViewInit
 
   isSelected(date: Date): boolean {
     if (this.selectionMode === 'multiple') {
-      return (this.selectedDates || []).some(d => this.jalaliDateService.isSameDay(d, date));
+      return (this.selectedDates || []).some((d) => this.jalaliDateService.isSameDay(d, date));
     }
 
     if (this.selectionMode === 'range') {
@@ -581,13 +628,13 @@ export class JalaliCalendarComponent implements OnInit, OnChanges, AfterViewInit
 
   getWeekDayFullName(shortName: string): string {
     const dayNames: Record<string, string> = {
-      'sh': 'Saturday',
-      'y': 'Sunday', 
-      'd': 'Monday',
-      's': 'Tuesday',
-      'ch': 'Wednesday',
-      'p': 'Thursday',
-      'j': 'Friday'
+      sh: 'Saturday',
+      y: 'Sunday',
+      d: 'Monday',
+      s: 'Tuesday',
+      ch: 'Wednesday',
+      p: 'Thursday',
+      j: 'Friday',
     };
     return dayNames[shortName] || shortName;
   }
@@ -595,7 +642,7 @@ export class JalaliCalendarComponent implements OnInit, OnChanges, AfterViewInit
   getDateAriaLabel(date: Date): string {
     const dayNumber = this.getDayNumber(date);
     const parts: string[] = [`${dayNumber} ${this.currentMonthName} ${this.currentYear}`];
-    
+
     if (this.isToday(date)) {
       parts.push('Today');
     }
@@ -608,17 +655,17 @@ export class JalaliCalendarComponent implements OnInit, OnChanges, AfterViewInit
     if (this.isDisabled(date)) {
       parts.push('Disabled');
     }
-    
+
     return parts.join(', ');
   }
 
   onDayKeydown(event: KeyboardEvent, date: Date) {
     if (this.isDisabled(date)) return;
-    
-    const currentIndex = this.currentMonthDates.findIndex(d => 
-      this.jalaliDateService.isSameDay(d, date)
+
+    const currentIndex = this.currentMonthDates.findIndex((d) =>
+      this.jalaliDateService.isSameDay(d, date),
     );
-    
+
     switch (event.key) {
       case 'Enter':
       case ' ':
@@ -659,4 +706,3 @@ export class JalaliCalendarComponent implements OnInit, OnChanges, AfterViewInit
     }
   }
 }
-

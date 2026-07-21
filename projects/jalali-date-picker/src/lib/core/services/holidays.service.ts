@@ -3,11 +3,10 @@ import { JalaliDateService } from './jalali-date.service';
 import { DayInfo } from '../models/jalali-date.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class HolidaysService {
-
-  constructor(private jalaliDateService: JalaliDateService) { }
+  constructor(private jalaliDateService: JalaliDateService) {}
 
   /**
    * دریافت اطلاعات روز شامل تعطیلات
@@ -41,8 +40,10 @@ export class HolidaysService {
 
     for (let day = 1; day <= daysInMonth; day++) {
       const date = this.jalaliDateService.jalaliToGregorian(year, month, day);
-      const dayInfo = this.jalaliDateService.getDayInfo(new Date(date.year, date.month - 1, date.day));
-      
+      const dayInfo = this.jalaliDateService.getDayInfo(
+        new Date(date.year, date.month - 1, date.day),
+      );
+
       if (dayInfo.isHoliday) {
         holidays.push(new Date(date.year, date.month - 1, date.day));
       }
@@ -82,7 +83,7 @@ export class HolidaysService {
     return {
       isHoliday: dayInfo.isHoliday,
       holidayType: dayInfo.holidayType,
-      events: dayInfo.events
+      events: dayInfo.events,
     };
   }
 

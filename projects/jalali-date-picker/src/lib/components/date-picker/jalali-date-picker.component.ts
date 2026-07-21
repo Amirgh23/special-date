@@ -66,7 +66,8 @@ import { ThemeSelectorComponent } from '../theme-selector/theme-selector.compone
       [style.--text-muted]="textMuted"
       role="application"
       [attr.aria-label]="'Date picker'"
-      [attr.aria-expanded]="isCalendarVisible">
+      [attr.aria-expanded]="isCalendarVisible"
+    >
       <!-- input field -->
       <div class="date-input-container">
         <input
@@ -81,46 +82,56 @@ import { ThemeSelectorComponent } from '../theme-selector/theme-selector.compone
           readonly
           [attr.aria-label]="'Selected date: ' + formattedDate"
           aria-haspopup="dialog"
-          [attr.aria-expanded]="isCalendarVisible" />
-        <button 
-          class="date-input-btn" 
+          [attr.aria-expanded]="isCalendarVisible"
+        />
+        <button
+          class="date-input-btn"
           (click)="toggleCalendar()"
           [attr.aria-label]="isCalendarVisible ? 'Close calendar' : 'Open calendar'"
           [attr.aria-expanded]="isCalendarVisible"
-          aria-haspopup="dialog">📅</button>
+          aria-haspopup="dialog"
+        >
+          📅
+        </button>
       </div>
 
       <!-- calendar popup -->
-      <div 
-        #calendarPopup 
-        class="calendar-popup" 
-        [class.visible]="isCalendarVisible" 
-        [style.top]="popupPosition.top" 
+      <div
+        #calendarPopup
+        class="calendar-popup"
+        [class.visible]="isCalendarVisible"
+        [style.top]="popupPosition.top"
         [style.left]="popupPosition.left"
         role="dialog"
         [attr.aria-modal]="isCalendarVisible"
         [attr.aria-label]="'Calendar'"
-        [attr.aria-hidden]="!isCalendarVisible">
+        [attr.aria-hidden]="!isCalendarVisible"
+      >
         <!-- calendar switch -->
         <div class="calendar-header">
           <jalali-calendar-switch
             [calendarType]="calendarType"
-            (calendarChange)="onCalendarChange($event)"></jalali-calendar-switch>
+            (calendarChange)="onCalendarChange($event)"
+          ></jalali-calendar-switch>
 
-          <button 
-            class="theme-btn" 
+          <button
+            class="theme-btn"
             (click)="toggleThemeSelector()"
             [attr.aria-label]="'Theme settings'"
             [attr.aria-expanded]="isThemeSelectorVisible"
-            aria-haspopup="menu">🎨</button>
+            aria-haspopup="menu"
+          >
+            🎨
+          </button>
         </div>
 
         <!-- theme selector -->
-        <div 
-          class="theme-panel" 
+        <div
+          class="theme-panel"
           [class.visible]="isThemeSelectorVisible"
           role="menu"
-          [attr.aria-hidden]="!isThemeSelectorVisible">
+          [attr.aria-hidden]="!isThemeSelectorVisible"
+        >
           <jalali-theme-selector></jalali-theme-selector>
           <jalali-color-picker></jalali-color-picker>
         </div>
@@ -135,14 +146,16 @@ import { ThemeSelectorComponent } from '../theme-selector/theme-selector.compone
           [minDate]="minDate"
           [maxDate]="maxDate"
           (dateSelect)="onDateSelect($event)"
-          (monthChange)="onMonthChange($event)"></jalali-calendar>
+          (monthChange)="onMonthChange($event)"
+        ></jalali-calendar>
       </div>
 
       <!-- day info modal - rendered outside popup for proper stacking -->
       <jalali-day-info-modal
         *ngIf="selectedDayInfo"
         [dayInfo]="selectedDayInfo"
-        (closed)="selectedDayInfo = null"></jalali-day-info-modal>
+        (closed)="selectedDayInfo = null"
+      ></jalali-day-info-modal>
     </div>
   `,
   styles: [
@@ -215,7 +228,10 @@ import { ThemeSelectorComponent } from '../theme-selector/theme-selector.compone
         visibility: hidden;
         pointer-events: none;
         transform: translateY(-10px) scale(0.95);
-        transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+        transition:
+          opacity 0.2s ease,
+          visibility 0.2s ease,
+          transform 0.2s ease;
         will-change: transform, opacity;
       }
 
@@ -353,20 +369,18 @@ export class JalaliDatePickerComponent implements OnInit, ControlValueAccessor {
 
   constructor(
     private jalaliDateService: JalaliDateService,
-    private themeService: ThemeService
+    private themeService: ThemeService,
   ) {
     this.currentTheme = this.themeService.getCurrentTheme();
     this.currentPalette = this.themeService.getCurrentPalette();
 
-    this.themeService.currentTheme$
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(theme => {
-        this.currentTheme = theme;
-      });
+    this.themeService.currentTheme$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((theme) => {
+      this.currentTheme = theme;
+    });
 
     this.themeService.colorPalette$
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(palette => {
+      .subscribe((palette) => {
         this.currentPalette = palette;
       });
   }
@@ -396,7 +410,13 @@ export class JalaliDatePickerComponent implements OnInit, ControlValueAccessor {
   // ControlValueAccessor
   writeValue(value: DatePickerValue): void {
     if (this.selectionMode === 'range') {
-      if (value && typeof value === 'object' && !Array.isArray(value) && 'start' in value && 'end' in value) {
+      if (
+        value &&
+        typeof value === 'object' &&
+        !Array.isArray(value) &&
+        'start' in value &&
+        'end' in value
+      ) {
         this.selectedRange = value as DateRange;
       } else {
         this.selectedRange = { start: null, end: null };
@@ -484,7 +504,7 @@ export class JalaliDatePickerComponent implements OnInit, ControlValueAccessor {
     setTimeout(() => {
       const inputContainer = this.elementRef.nativeElement.querySelector('.date-input-container');
       const popup = this.elementRef.nativeElement.querySelector('.calendar-popup');
-      
+
       if (!inputContainer || !popup) return;
 
       const inputRect = inputContainer.getBoundingClientRect();
@@ -511,7 +531,7 @@ export class JalaliDatePickerComponent implements OnInit, ControlValueAccessor {
 
       this.popupPosition = {
         top: `${top}px`,
-        left: `${left}px`
+        left: `${left}px`,
       };
     }, 0);
   }
@@ -550,8 +570,10 @@ export class JalaliDatePickerComponent implements OnInit, ControlValueAccessor {
 
     if (this.selectionMode === 'multiple') {
       const prev = this.selectedDates ?? [];
-      const exists = prev.some(d => this.jalaliDateService.isSameDay(d, date));
-      const next = exists ? prev.filter(d => !this.jalaliDateService.isSameDay(d, date)) : [...prev, date];
+      const exists = prev.some((d) => this.jalaliDateService.isSameDay(d, date));
+      const next = exists
+        ? prev.filter((d) => !this.jalaliDateService.isSameDay(d, date))
+        : [...prev, date];
       this.selectedDates = next;
       this.multipleSelect.emit(next);
       this.onChange(next);
@@ -595,7 +617,7 @@ export class JalaliDatePickerComponent implements OnInit, ControlValueAccessor {
     const target = event.target as HTMLElement;
     const container = this.elementRef.nativeElement.querySelector('.date-picker-container');
     const popup = this.elementRef.nativeElement.querySelector('.calendar-popup');
-    
+
     if (container && !container.contains(target) && popup && !popup.contains(target)) {
       this.isCalendarVisible = false;
       this.isThemeSelectorVisible = false;

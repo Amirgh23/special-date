@@ -26,7 +26,7 @@
   --border-color: #dee2e6;
   --hover-bg: #f8f9fa;
   --focus-ring: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
-  
+
   /* Spacing */
   --spacing-0: 0;
   --spacing-1: 0.25rem;
@@ -36,23 +36,23 @@
   --spacing-5: 1.25rem;
   --spacing-6: 1.5rem;
   --spacing-8: 2rem;
-  
+
   /* Border Radius */
   --border-radius: 6px;
   --border-radius-sm: 4px;
   --border-radius-lg: 8px;
-  
+
   /* Shadows */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-  
+
   /* Transitions */
   --transition-duration: 0.2s;
   --transition-timing: cubic-bezier(0.4, 0, 0.2, 1);
-  
+
   /* Z-Index Scale */
   --z-index-base: 1;
   --z-index-dropdown: 1000;
@@ -62,9 +62,17 @@
   --z-index-modal: 1050;
   --z-index-popover: 1060;
   --z-index-tooltip: 1070;
-  
+
   /* Font */
-  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family:
+    'Vazirmatn',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
@@ -84,7 +92,7 @@
     margin: 0;
     padding: 0;
   }
-  
+
   button {
     font-family: inherit;
     font-size: inherit;
@@ -94,7 +102,7 @@
     background: none;
     outline: none;
   }
-  
+
   input {
     font-family: inherit;
     font-size: inherit;
@@ -133,23 +141,24 @@
   color: var(--text-color);
   font-size: 1rem;
   line-height: 1.5;
-  transition: border-color var(--transition-duration) var(--transition-timing),
-              box-shadow var(--transition-duration) var(--transition-timing);
-  
+  transition:
+    border-color var(--transition-duration) var(--transition-timing),
+    box-shadow var(--transition-duration) var(--transition-timing);
+
   &::placeholder {
     color: var(--text-color-secondary);
     opacity: 0.6;
   }
-  
+
   &:hover:not(:disabled) {
     border-color: var(--primary-color);
   }
-  
+
   &:focus {
     border-color: var(--primary-color);
     box-shadow: var(--focus-ring);
   }
-  
+
   &:disabled {
     background: var(--surface-100);
     color: var(--text-color-secondary);
@@ -173,14 +182,15 @@
   justify-content: center;
   color: var(--text-color-secondary);
   border-radius: var(--border-radius);
-  transition: background-color var(--transition-duration) var(--transition-timing),
-              color var(--transition-duration) var(--transition-timing);
-  
+  transition:
+    background-color var(--transition-duration) var(--transition-timing),
+    color var(--transition-duration) var(--transition-timing);
+
   &:hover {
     background: var(--hover-bg);
     color: var(--primary-color);
   }
-  
+
   &:active {
     background: var(--surface-200);
   }
@@ -201,10 +211,11 @@
   visibility: hidden;
   pointer-events: none;
   transform: translateY(-8px);
-  transition: opacity var(--transition-duration) var(--transition-timing),
-              visibility var(--transition-duration) var(--transition-timing),
-              transform var(--transition-duration) var(--transition-timing);
-  
+  transition:
+    opacity var(--transition-duration) var(--transition-timing),
+    visibility var(--transition-duration) var(--transition-timing),
+    transform var(--transition-duration) var(--transition-timing);
+
   &.visible {
     opacity: 1;
     visibility: visible;
@@ -255,14 +266,15 @@
   justify-content: center;
   color: var(--text-color);
   border-radius: var(--border-radius);
-  transition: background-color var(--transition-duration) var(--transition-timing),
-              color var(--transition-duration) var(--transition-timing);
-  
+  transition:
+    background-color var(--transition-duration) var(--transition-timing),
+    color var(--transition-duration) var(--transition-timing);
+
   &:hover {
     background: var(--hover-bg);
     color: var(--primary-color);
   }
-  
+
   &:active {
     background: var(--surface-200);
   }
@@ -279,14 +291,15 @@
   font-size: 0.875rem;
   font-weight: 500;
   white-space: nowrap;
-  transition: background-color var(--transition-duration) var(--transition-timing),
-              transform var(--transition-duration) var(--transition-timing);
-  
+  transition:
+    background-color var(--transition-duration) var(--transition-timing),
+    transform var(--transition-duration) var(--transition-timing);
+
   &:hover {
     background: color-mix(in srgb, var(--primary-color) 90%, black);
     transform: translateY(-1px);
   }
-  
+
   &:active {
     transform: translateY(0);
   }
@@ -338,39 +351,40 @@
   font-size: 0.875rem;
   color: var(--text-color);
   border-radius: var(--border-radius);
-  transition: background-color var(--transition-duration) var(--transition-timing),
-              color var(--transition-duration) var(--transition-timing),
-              transform var(--transition-duration) var(--transition-timing);
+  transition:
+    background-color var(--transition-duration) var(--transition-timing),
+    color var(--transition-duration) var(--transition-timing),
+    transform var(--transition-duration) var(--transition-timing);
   cursor: pointer;
   position: relative;
-  
+
   &:hover:not(.disabled):not(.selected) {
     background: var(--hover-bg);
     transform: scale(1.05);
   }
-  
+
   &.selected {
     background: var(--primary-color);
     color: var(--primary-color-text);
     font-weight: 600;
   }
-  
+
   &.today:not(.selected) {
     border: 2px solid var(--primary-color);
     font-weight: 600;
   }
-  
+
   &.disabled {
     color: var(--text-color-secondary);
     opacity: 0.4;
     cursor: not-allowed;
-    
+
     &:hover {
       background: transparent;
       transform: none;
     }
   }
-  
+
   &.other-month {
     color: var(--text-color-secondary);
     opacity: 0.5;
@@ -405,7 +419,7 @@
   .jalali-date-picker {
     max-width: 100%;
   }
-  
+
   .jalali-date-picker .calendar-popup {
     position: fixed;
     top: 50% !important;
@@ -416,11 +430,11 @@
     max-height: calc(100vh - 2rem);
     overflow-y: auto;
   }
-  
+
   .jalali-date-picker .calendar-popup.visible {
     transform: translate(-50%, -50%);
   }
-  
+
   .jalali-date-picker .calendar-day {
     min-height: 2.25rem;
     font-size: 0.8125rem;
@@ -436,7 +450,7 @@
     box-shadow: none !important;
     border: 1px solid var(--border-color) !important;
   }
-  
+
   .jalali-date-picker .date-input-btn,
   .jalali-date-picker .nav-btn,
   .jalali-date-picker .today-btn {

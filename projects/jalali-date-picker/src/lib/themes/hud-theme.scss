@@ -1,6 +1,6 @@
 /* HUD theme with green scanline effects */
 
-[data-theme="hud"],
+[data-theme='hud'],
 .hud-theme {
   --primary-color: #00ff00;
   --secondary-color: #00cc00;
@@ -10,7 +10,7 @@
   --text-color: #00ff00;
   --text-muted: #00cc00;
   --border-color: #00ff00;
-  
+
   /* Typography */
   --font-family: 'Courier New', 'Vazirmatn', monospace;
   --font-size-base: 16px;
@@ -22,25 +22,25 @@
   --font-weight-bold: 700;
   --line-height: 1.5;
   --letter-spacing: 1px;
-  
+
   /* Spacing */
   --spacing-xs: 4px;
   --spacing-sm: 8px;
   --spacing-md: 16px;
   --spacing-lg: 24px;
   --spacing-xl: 32px;
-  
+
   /* Border radius */
   --radius-sm: 0;
   --radius-md: 0;
   --radius-lg: 0;
   --radius-xl: 0;
-  
+
   /* Transitions */
   --transition-fast: 0.1s;
   --transition-normal: 0.2s;
   --transition-slow: 0.3s;
-  
+
   /* Scanline effect */
   --scanline: repeating-linear-gradient(
     0deg,
@@ -49,46 +49,46 @@
     rgba(0, 255, 0, 0.1) 2px,
     rgba(0, 255, 0, 0.1) 4px
   );
-  
+
   /* Custom Scrollbar */
   --scrollbar-bg: rgba(0, 10, 0, 0.9);
   --scrollbar-thumb: #00ff00;
   --scrollbar-thumb-hover: #00cc00;
   --scrollbar-track: rgba(0, 20, 0, 0.5);
-  
+
   /* Apply scrollbar styles */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
-  
+
   ::-webkit-scrollbar-track {
     background: var(--scrollbar-track);
     border: 1px solid var(--border-color);
   }
-  
+
   ::-webkit-scrollbar-thumb {
     background: var(--scrollbar-thumb);
     border: 1px solid var(--border-color);
     box-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
   }
-  
+
   ::-webkit-scrollbar-thumb:hover {
     background: var(--scrollbar-thumb-hover);
     box-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
   }
-  
+
   ::-webkit-scrollbar-corner {
     background: var(--scrollbar-bg);
     border: 1px solid var(--border-color);
   }
-  
+
   /* Firefox scrollbar */
   * {
     scrollbar-width: thin;
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
-  
+
   .calendar-container {
     background: var(--background);
     border: 2px solid var(--primary-color);
@@ -96,7 +96,7 @@
     position: relative;
     overflow: hidden;
     font-family: var(--font-family);
-    
+
     &::before {
       content: '';
       position: absolute;
@@ -106,7 +106,7 @@
       z-index: 10;
     }
   }
-  
+
   .calendar-popup {
     background: var(--background);
     border: 2px solid var(--primary-color);
@@ -114,7 +114,7 @@
     position: relative;
     overflow: hidden;
     font-family: var(--font-family);
-    
+
     &::before {
       content: '';
       position: absolute;
@@ -124,7 +124,7 @@
       z-index: 10;
     }
   }
-  
+
   .date-input {
     background: var(--background);
     border: 2px solid var(--primary-color);
@@ -133,13 +133,13 @@
     font-family: var(--font-family);
     font-weight: var(--font-weight-bold);
     letter-spacing: var(--letter-spacing);
-    
+
     &:focus {
       box-shadow: 0 0 10px var(--primary-color);
       border-color: var(--accent-color);
     }
   }
-  
+
   .calendar-day {
     background: var(--background-light);
     border: 1px solid var(--border-color);
@@ -147,13 +147,13 @@
     transition: all var(--transition-normal);
     font-family: var(--font-family);
     font-weight: var(--font-weight-bold);
-    
+
     &:hover {
       background: rgba(0, 255, 0, 0.2);
       box-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
     }
   }
-  
+
   .theme-btn,
   .date-input-btn,
   .nav-btn {
@@ -162,48 +162,48 @@
     color: var(--text-color);
     font-family: var(--font-family);
     font-weight: var(--font-weight-bold);
-    
+
     &:hover {
       background: rgba(0, 255, 0, 0.2);
       box-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
     }
   }
-  
+
   .today-btn {
     background: var(--primary-color);
     color: #000;
     border: none;
     font-weight: var(--font-weight-bold);
-    
+
     &:hover {
       background: var(--accent-color);
       color: #000;
     }
   }
-  
+
   .selected {
     background: var(--primary-color);
     color: #000;
     border-color: var(--accent-color);
     box-shadow: 0 0 10px var(--accent-color);
   }
-  
+
   .holiday {
     background: rgba(255, 0, 0, 0.2);
     border-color: #ff0000;
     color: #ff0000;
   }
-  
+
   .official-holiday {
     background: rgba(0, 255, 0, 0.3);
     border-color: var(--primary-color);
     box-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
   }
-  
+
   .holiday-dot {
     background: var(--accent-color);
   }
-  
+
   /* Digital font style */
   .current-month,
   .current-year,
@@ -212,31 +212,32 @@
     font-weight: var(--font-weight-bold);
     letter-spacing: var(--letter-spacing);
   }
-  
+
   /* Theme panel scrollbar */
   .theme-panel {
     font-family: var(--font-family);
-    
+
     &::-webkit-scrollbar {
       width: 6px;
     }
-    
+
     &::-webkit-scrollbar-thumb {
       background: var(--scrollbar-thumb);
       box-shadow: 0 0 3px rgba(0, 255, 0, 0.5);
     }
   }
-  
+
   /* CRT effect */
   @keyframes crt-flicker {
-    0%, 100% {
+    0%,
+    100% {
       opacity: 1;
     }
     50% {
       opacity: 0.95;
     }
   }
-  
+
   .calendar-container,
   .calendar-popup {
     animation: crt-flicker 0.1s infinite;

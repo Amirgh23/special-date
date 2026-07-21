@@ -1,6 +1,6 @@
 /* Windows 95 retro theme with classic styling */
 
-[data-theme="win95"],
+[data-theme='win95'],
 .win95-theme {
   --primary-color: #000080;
   --secondary-color: #808080;
@@ -9,7 +9,7 @@
   --background-light: #d0d0d0;
   --text-color: #000000;
   --text-muted: #666666;
-  
+
   /* Typography */
   --font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Arial, sans-serif;
   --font-size-base: 11px;
@@ -17,27 +17,27 @@
   --font-size-lg: 12px;
   --font-weight-normal: 400;
   --font-weight-bold: 700;
-  
+
   /* Spacing */
   --spacing-xs: 2px;
   --spacing-sm: 4px;
   --spacing-md: 8px;
   --spacing-lg: 12px;
-  
+
   /* Border radius - Win95 has no rounded corners! */
   --radius-sm: 0;
   --radius-md: 0;
   --radius-lg: 0;
-  
+
   /* Transitions - very fast for retro feel */
   --transition-fast: 0.05s;
   --transition-normal: 0.1s;
-  
+
   /* Win95 3D borders */
   --border-light: #ffffff;
   --border-dark: #808080;
   --border-darkest: #000000;
-  
+
   .calendar-container {
     background: var(--background);
     border-top: 2px solid var(--border-light);
@@ -48,7 +48,7 @@
     border-radius: 0;
     padding: var(--spacing-md);
     font-family: var(--font-family);
-    
+
     /* Win95 window pattern */
     &::before {
       content: '';
@@ -61,7 +61,7 @@
       border-bottom: 1px solid var(--border-light);
     }
   }
-  
+
   .calendar-popup {
     background: var(--background);
     border-top: 3px solid var(--border-light);
@@ -72,7 +72,7 @@
     border-radius: 0;
     padding: 0;
     font-family: var(--font-family);
-    
+
     /* Title bar */
     &::before {
       content: 'تقویم';
@@ -85,7 +85,7 @@
       text-align: right;
     }
   }
-  
+
   .date-input {
     background: white;
     border-top: 2px solid var(--border-dark);
@@ -97,13 +97,13 @@
     font-family: var(--font-family);
     font-size: var(--font-size-base);
     padding: 3px 6px;
-    
+
     &:focus {
       outline: 1px dotted var(--text-color);
       outline-offset: -3px;
     }
   }
-  
+
   .calendar-day {
     background: var(--background);
     border-top: 2px solid var(--border-light);
@@ -117,12 +117,12 @@
     font-size: var(--font-size-base);
     font-weight: var(--font-weight-bold);
     min-height: 32px;
-    
+
     &:hover:not(.other-month):not(.header) {
       background: var(--background-light);
       transform: none;
     }
-    
+
     &:active:not(.other-month):not(.header) {
       border-top: 2px solid var(--border-dark);
       border-left: 2px solid var(--border-dark);
@@ -131,20 +131,20 @@
       padding-top: 2px;
       padding-left: 2px;
     }
-    
+
     &.header {
       background: var(--background);
       border: none;
       font-weight: var(--font-weight-bold);
     }
-    
+
     &.other-month {
       background: var(--background);
       color: var(--text-muted);
       border-style: dotted;
     }
   }
-  
+
   .theme-btn,
   .date-input-btn,
   .nav-btn {
@@ -160,11 +160,11 @@
     padding: 4px 12px;
     min-width: 75px;
     font-weight: var(--font-weight-bold);
-    
+
     &:hover {
       background: var(--background-light);
     }
-    
+
     &:active {
       border-top: 2px solid var(--border-darkest);
       border-left: 2px solid var(--border-darkest);
@@ -176,7 +176,7 @@
       padding-right: 10px;
     }
   }
-  
+
   .today-btn {
     background: var(--background);
     border-top: 2px solid var(--border-light);
@@ -189,11 +189,11 @@
     font-size: var(--font-size-base);
     font-weight: var(--font-weight-bold);
     padding: 4px 12px;
-    
+
     &:hover {
       background: var(--background-light);
     }
-    
+
     &:active {
       border-top: 2px solid var(--border-darkest);
       border-left: 2px solid var(--border-darkest);
@@ -201,7 +201,7 @@
       border-bottom: 2px solid var(--border-light);
     }
   }
-  
+
   .selected {
     background: var(--primary-color);
     color: white;
@@ -210,7 +210,7 @@
     border-right: 2px solid var(--border-darkest);
     border-bottom: 2px solid var(--border-darkest);
     font-weight: var(--font-weight-bold);
-    
+
     &:active {
       border-top: 2px solid var(--border-darkest);
       border-left: 2px solid var(--border-darkest);
@@ -218,29 +218,29 @@
       border-bottom: 2px solid var(--border-light);
     }
   }
-  
+
   .today {
     border: 2px dotted var(--primary-color);
     background: white;
     font-weight: var(--font-weight-bold);
   }
-  
+
   .holiday {
     background: var(--accent-color);
     color: white;
     font-weight: var(--font-weight-bold);
   }
-  
+
   .official-holiday {
     background: var(--primary-color);
     color: white;
     font-weight: var(--font-weight-bold);
   }
-  
+
   .holiday-dot {
     display: none; /* Win95 doesn't use dots, uses full background */
   }
-  
+
   .current-month,
   .current-year {
     font-family: var(--font-family);
@@ -248,31 +248,31 @@
     font-weight: var(--font-weight-bold);
     color: var(--text-color);
   }
-  
+
   /* Classic Win95 scrollbar */
   ::-webkit-scrollbar {
     width: 16px;
     height: 16px;
     background: var(--background);
   }
-  
+
   ::-webkit-scrollbar-track {
     background: var(--background);
     border-top: 1px solid var(--border-dark);
     border-left: 1px solid var(--border-dark);
   }
-  
+
   ::-webkit-scrollbar-thumb {
     background: var(--background);
     border-top: 2px solid var(--border-light);
     border-left: 2px solid var(--border-light);
     border-right: 2px solid var(--border-darkest);
     border-bottom: 2px solid var(--border-darkest);
-    
+
     &:hover {
       background: var(--background-light);
     }
-    
+
     &:active {
       border-top: 2px solid var(--border-darkest);
       border-left: 2px solid var(--border-darkest);
@@ -280,19 +280,19 @@
       border-bottom: 2px solid var(--border-light);
     }
   }
-  
+
   ::-webkit-scrollbar-button {
     background: var(--background);
     border-top: 2px solid var(--border-light);
     border-left: 2px solid var(--border-light);
     border-right: 2px solid var(--border-darkest);
     border-bottom: 2px solid var(--border-darkest);
-    
+
     &:hover {
       background: var(--background-light);
     }
   }
-  
+
   /* Window style elements */
   .calendar-header {
     background: var(--background);
@@ -300,18 +300,18 @@
     padding: var(--spacing-md);
     margin-bottom: var(--spacing-md);
   }
-  
+
   .theme-panel {
     background: var(--background);
     border-top: 2px groove var(--border-dark);
     padding: var(--spacing-md);
     margin-top: var(--spacing-md);
   }
-  
+
   .calendar-days {
     gap: 2px;
   }
-  
+
   /* Status bar style */
   .calendar-footer {
     background: var(--background);

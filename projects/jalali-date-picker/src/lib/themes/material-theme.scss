@@ -17,23 +17,23 @@
   --hover-color: rgba(25, 118, 210, 0.04);
   --selected-color: #1976d2;
   --selected-text: #ffffff;
-  
+
   /* Elevation Shadows */
   --elevation-1: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
   --elevation-2: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
   --elevation-3: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
   --elevation-4: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
-  --elevation-5: 0 19px 38px rgba(0, 0, 0, 0.30), 0 15px 12px rgba(0, 0, 0, 0.22);
-  
+  --elevation-5: 0 19px 38px rgba(0, 0, 0, 0.3), 0 15px 12px rgba(0, 0, 0, 0.22);
+
   /* Border Radius */
   --border-radius-sm: 4px;
   --border-radius-md: 4px;
   --border-radius-lg: 4px;
-  
+
   /* Transitions */
   --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  
+
   font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
   background: var(--background-color);
   color: var(--text-color);
@@ -52,22 +52,22 @@
   box-shadow: none !important;
   transition: all var(--transition-fast) !important;
   position: relative;
-  
+
   &:hover {
     background: rgba(0, 0, 0, 0.02) !important;
     border-bottom-color: rgba(0, 0, 0, 0.42) !important;
   }
-  
+
   &:focus {
     background: var(--background-light) !important;
     border-bottom-color: var(--primary-color) !important;
     outline: none !important;
-    
+
     &::after {
       transform: scaleX(1);
     }
   }
-  
+
   /* Animated underline */
   &::after {
     content: '';
@@ -80,7 +80,7 @@
     transform: scaleX(0);
     transition: transform var(--transition-fast);
   }
-  
+
   &::placeholder {
     color: var(--text-muted);
   }
@@ -95,7 +95,7 @@
   color: var(--text-muted);
   pointer-events: none;
   transition: all var(--transition-fast);
-  
+
   &.active {
     top: 4px;
     font-size: 12px;
@@ -121,15 +121,15 @@
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  
+
   &:hover {
     background: var(--hover-color) !important;
   }
-  
+
   &:active {
     background: rgba(25, 118, 210, 0.12) !important;
   }
-  
+
   /* Ripple effect */
   &::before {
     content: '';
@@ -141,9 +141,11 @@
     border-radius: 50%;
     background: rgba(25, 118, 210, 0.3);
     transform: translate(-50%, -50%);
-    transition: width 0.6s, height 0.6s;
+    transition:
+      width 0.6s,
+      height 0.6s;
   }
-  
+
   &:active::before {
     width: 200px;
     height: 200px;
@@ -164,12 +166,12 @@
   letter-spacing: 0.5px;
   box-shadow: var(--elevation-2) !important;
   transition: all var(--transition-fast) !important;
-  
+
   &:hover {
     background: #1565c0 !important;
     box-shadow: var(--elevation-3) !important;
   }
-  
+
   &:active {
     box-shadow: var(--elevation-4) !important;
   }
@@ -213,33 +215,33 @@
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  
+
   &:hover {
     background: var(--hover-color) !important;
   }
-  
+
   &.selected {
     background: var(--selected-color) !important;
     color: var(--selected-text) !important;
     font-weight: 500 !important;
     box-shadow: var(--elevation-2) !important;
   }
-  
+
   &.today {
     border: 2px solid var(--primary-color) !important;
     font-weight: 500 !important;
   }
-  
+
   &.disabled {
     color: var(--text-muted) !important;
     opacity: 0.38;
     cursor: not-allowed;
-    
+
     &:hover {
       background: transparent !important;
     }
   }
-  
+
   /* Ripple effect */
   &::before {
     content: '';
@@ -251,9 +253,11 @@
     border-radius: 50%;
     background: rgba(25, 118, 210, 0.3);
     transform: translate(-50%, -50%);
-    transition: width 0.6s, height 0.6s;
+    transition:
+      width 0.6s,
+      height 0.6s;
   }
-  
+
   &:active::before {
     width: 80px;
     height: 80px;
@@ -280,7 +284,7 @@
   font-weight: 500 !important;
   color: var(--text-color) !important;
   transition: all var(--transition-fast) !important;
-  
+
   &:hover {
     background: var(--hover-color) !important;
   }
@@ -312,12 +316,12 @@
   height: 56px !important;
   box-shadow: var(--elevation-3) !important;
   transition: all var(--transition-fast) !important;
-  
+
   &:hover {
     box-shadow: var(--elevation-4) !important;
     transform: scale(1.05);
   }
-  
+
   &:active {
     box-shadow: var(--elevation-5) !important;
   }
@@ -345,17 +349,58 @@
 
 /* Typography Scale */
 .material-theme {
-  .headline-1 { font-size: 96px; font-weight: 300; }
-  .headline-2 { font-size: 60px; font-weight: 300; }
-  .headline-3 { font-size: 48px; font-weight: 400; }
-  .headline-4 { font-size: 34px; font-weight: 400; }
-  .headline-5 { font-size: 24px; font-weight: 400; }
-  .headline-6 { font-size: 20px; font-weight: 500; }
-  .subtitle-1 { font-size: 16px; font-weight: 400; }
-  .subtitle-2 { font-size: 14px; font-weight: 500; }
-  .body-1 { font-size: 16px; font-weight: 400; }
-  .body-2 { font-size: 14px; font-weight: 400; }
-  .button-text { font-size: 14px; font-weight: 500; text-transform: uppercase; }
-  .caption { font-size: 12px; font-weight: 400; }
-  .overline { font-size: 10px; font-weight: 400; text-transform: uppercase; }
+  .headline-1 {
+    font-size: 96px;
+    font-weight: 300;
+  }
+  .headline-2 {
+    font-size: 60px;
+    font-weight: 300;
+  }
+  .headline-3 {
+    font-size: 48px;
+    font-weight: 400;
+  }
+  .headline-4 {
+    font-size: 34px;
+    font-weight: 400;
+  }
+  .headline-5 {
+    font-size: 24px;
+    font-weight: 400;
+  }
+  .headline-6 {
+    font-size: 20px;
+    font-weight: 500;
+  }
+  .subtitle-1 {
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .subtitle-2 {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .body-1 {
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .body-2 {
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .button-text {
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+  .caption {
+    font-size: 12px;
+    font-weight: 400;
+  }
+  .overline {
+    font-size: 10px;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
 }

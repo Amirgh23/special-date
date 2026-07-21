@@ -12,7 +12,7 @@
   --text-color: #f5deb3;
   --text-muted: #f5deb399;
   --border-color: #8b45134d;
-  
+
   font-family: 'Cinzel', serif;
   background: var(--background-color);
   color: var(--text-color);
@@ -29,12 +29,11 @@
   color: var(--text-color) !important;
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
   transition: all 0.3s ease !important;
-  
+
   &:hover {
     border-color: var(--primary-color) !important;
-    
   }
-  
+
   &:focus {
     border-color: var(--accent-color) !important;
     box-shadow: 0 0 0 3px #8b451333 !important;
@@ -56,13 +55,13 @@
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
   transition: all 0.2s ease !important;
   cursor: pointer;
-  
+
   &:hover {
     background: var(--secondary-color) !important;
-    
+
     transform: translateY(-2px);
   }
-  
+
   &:active {
     transform: translateY(0);
   }
@@ -79,10 +78,9 @@
   color: #ffffff !important;
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
   transition: all 0.3s ease !important;
-  
+
   &:hover {
     transform: translateY(-3px) scale(1.05);
-    
   }
 }
 
@@ -107,30 +105,30 @@
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
   transition: all 0.2s ease !important;
   cursor: pointer;
-  
+
   &:hover {
     background: var(--primary-color) !important;
     color: #ffffff !important;
-    
+
     transform: scale(1.1);
   }
-  
+
   &.selected {
     background: var(--accent-color) !important;
     color: #ffffff !important;
     font-weight: 700 !important;
     box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
   }
-  
+
   &.today {
     border: 2px solid var(--primary-color) !important;
     font-weight: 700 !important;
   }
-  
+
   &.disabled {
     opacity: 0.4;
     cursor: not-allowed;
-    
+
     &:hover {
       transform: none;
       background: rgba(0, 0, 0, 0.03) !important;
@@ -158,7 +156,7 @@
   font-weight: 700 !important;
   color: #ffffff !important;
   transition: all 0.2s ease !important;
-  
+
   &:hover {
     background: var(--secondary-color) !important;
   }

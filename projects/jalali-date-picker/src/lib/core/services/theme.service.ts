@@ -12,7 +12,7 @@ import {
 } from '../models/theme.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ThemeService {
   private currentTheme = new BehaviorSubject<ThemeConfig>(DEFAULT_THEME);
@@ -48,7 +48,7 @@ export class ThemeService {
         }
 
         if (themeName) {
-          const found = ALL_THEMES.find(t => t.name === themeName);
+          const found = ALL_THEMES.find((t) => t.name === themeName);
           if (found) {
             this.currentTheme.next(found);
           }
@@ -131,16 +131,16 @@ export class ThemeService {
     const current = this.getCurrentTheme();
     if (current.isDark) {
       // تغییر به تم روشن
-      const lightTheme = ALL_THEMES.find(t => t.name === 'light') || DEFAULT_THEME;
+      const lightTheme = ALL_THEMES.find((t) => t.name === 'light') || DEFAULT_THEME;
       this.setTheme(lightTheme);
     } else {
       // تغییر به تم تاریک
-      const darkTheme = ALL_THEMES.find(t => t.name === 'dark') || {
+      const darkTheme = ALL_THEMES.find((t) => t.name === 'dark') || {
         ...DEFAULT_THEME,
         name: 'dark',
         displayName: 'تم تاریک',
         isDark: true,
-        colors: DEFAULT_DARK_PALETTE
+        colors: DEFAULT_DARK_PALETTE,
       };
       this.setTheme(darkTheme);
     }
@@ -153,7 +153,7 @@ export class ThemeService {
     const currentPalette = this.getCurrentPalette();
     this.setPalette({
       ...currentPalette,
-      primary: color
+      primary: color,
     });
   }
 
@@ -164,7 +164,7 @@ export class ThemeService {
     const currentPalette = this.getCurrentPalette();
     this.setPalette({
       ...currentPalette,
-      secondary: color
+      secondary: color,
     });
   }
 
@@ -175,7 +175,7 @@ export class ThemeService {
     const currentPalette = this.getCurrentPalette();
     this.setPalette({
       ...currentPalette,
-      accent: color
+      accent: color,
     });
   }
 
