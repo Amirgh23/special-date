@@ -1,3 +1,7 @@
+# English Overview
+
+This repository contains the source code and documentation for Amirgh23's **special-date** project. Follow the English sections and commands below for setup and usage.
+
 # 📅 Jalali Date Picker - Professional Angular Component Library
 
 <div align="center">
@@ -269,3 +273,9 @@ MIT License - [LICENSE](./LICENSE)
 [⭐ Star on GitHub](https://github.com/your-repo) • [🐦 Follow on Twitter](https://twitter.com/your-handle)
 
 </div>
+
+---
+
+## فارسی
+
+این مخزن شامل کد و مستندات پروژهٔ **special-date** است. برای نصب، اجرا و جزئیات فنی، دستورهای بخش انگلیسی را دنبال کنید.
